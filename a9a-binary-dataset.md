@@ -34,13 +34,13 @@ source /home/myui/tmp/define-all.hive;
 
 Create external table a9atrain (
   rowid int,
-  label int,
+  label float,
   features ARRAY<STRING>
 ) ROW FORMAT DELIMITED FIELDS TERMINATED BY '\t' COLLECTION ITEMS TERMINATED BY "," STORED AS TEXTFILE LOCATION '/dataset/a9a/train';
 
 Create external table a9atest (
   rowid int, 
-  label int,
+  label float,
   features ARRAY<STRING>
 ) ROW FORMAT DELIMITED FIELDS TERMINATED BY '\t' COLLECTION ITEMS TERMINATED BY "," STORED AS TEXTFILE LOCATION '/dataset/a9a/test';
 
