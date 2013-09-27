@@ -2,7 +2,7 @@ http://www.csie.ntu.edu.tw/~cjlin/libsvmtools/datasets/regression.html#E2006-tfi
 
 Prerequisite
 * [target/hivemall.jar](https://github.com/myui/hivemall/tree/master/target/hivemall.jar)
-* [scripts/conv.awk](https://github.com/myui/hivemall/tree/master/scripts/conv.awk)
+* [scripts/misc/conv.awk](https://github.com/myui/hivemall/tree/master/scripts/misc/conv.awk)
 * [scripts/ddl/define-all.hive](https://github.com/myui/hivemall/tree/master/scripts/ddl/define-all.hive)
 
 ---
