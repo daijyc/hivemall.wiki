@@ -1,5 +1,5 @@
 Preparation
-=========
+-----------
 
 ## UDF preparation
 ```
@@ -13,7 +13,7 @@ source /home/myui/tmp/define-all.hive;
 #[Perceptron]
 
 Training
-========
+--------
 
 ## model building
 ```
@@ -134,7 +134,7 @@ drop view news20b_pa_submit1;
 #[Passive Aggressive (PA1)]
 
 Training
-======
+--------
 
 ## model building
 ```
@@ -196,7 +196,7 @@ drop view news20b_pa1_submit1;
 #[Passive Aggressive (PA2)]
 
 Training
-======
+--------
 
 ## model building
 ```
