@@ -56,8 +56,7 @@ from
     on (t.rowid = pd.rowid);
 
 select avg(actual), avg(predicted) from e2006tfidf_pa1a_submit;
-> -3.8200363760415414     -3.5956756826851337
-> -3.8200363760415414     -3.570889860115619
+> -3.8200363760415414     -3.914157311980147
 set hivevar:mean_actual=-3.8200363760415414;
 
 select 
@@ -68,7 +67,7 @@ select
 from 
    e2006tfidf_pa1a_submit;
 ```
-> 0.38127843685010177     0.14537324640685706     0.24061644692412207    0.4971340056936787
+> 0.38561611819326025     0.14869979061043848     0.2469125921658326      0.48562703312558864
 ---
 #[PA2a]
 
@@ -105,7 +104,7 @@ group by
 
 ## evaluation
 ```
-create or replace view e2006tfidf_pa2a_submit as
+create table e2006tfidf_pa2a_submit as
 select 
   t.target as actual, 
   pd.predicted as predicted
@@ -121,10 +120,9 @@ set hivevar:mean_actual=-3.8200363760415414;
 select 
    sqrt(sum(pow(predicted - actual,2.0))/count(1)) as RMSE, 
    sum(pow(predicted - actual,2.0))/count(1) as MSE, 
-   sum(pow(ln(predicted) - ln(actual),2.0))/count(1) as lnMSE, 
    sum(abs(predicted - actual))/count(1) as MAE,
    1 - sum(pow(actual - predicted,2.0)) / sum(pow(actual - ${mean_actual},2.0)) as R2
 from 
    e2006tfidf_pa2a_submit;
 ```
-> 0.38014114694950535     0.1445072916040854      NULL    0.2389345163408541     0.5001294621045604
+> 0.38014114694950535     0.1445072916040854      0.2389345163408541     0.5001294621045604
