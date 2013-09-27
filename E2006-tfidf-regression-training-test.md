@@ -8,26 +8,7 @@ http://www.csie.ntu.edu.tw/~cjlin/libsvmtools/datasets/regression.html#E2006-tfi
 delete jar /home/myui/tmp/hivemall.jar;
 add jar /home/myui/tmp/hivemall.jar;
 
-drop temporary function concat_array;
-create temporary function concat_array as 'hivemall.tools.array.ConcatArrayUDF';
-
-drop temporary function logress;
-create temporary function logress as 'hivemall.regression.LogressUDTF';
-
-drop temporary function logress_iter;
-create temporary function logress_iter as 'hivemall.regression.LogressIterUDTF';
-
-drop temporary function pa1_regress;
-create temporary function pa1_regress as 'hivemall.regression.PassiveAggressiveRegressionUDTF';
-
-drop temporary function pa1a_regress;
-create temporary function pa1a_regress as 'hivemall.regression.PassiveAggressiveRegressionUDTF$PA1a';
-
-drop temporary function pa2_regress;
-create temporary function pa2_regress as 'hivemall.regression.PassiveAggressiveRegressionUDTF$PA2';
-
-drop temporary function pa2a_regress;
-create temporary function pa2a_regress as 'hivemall.regression.PassiveAggressiveRegressionUDTF$PA2a';
+source /home/myui/tmp/define-all.hive;
 ```
 
 ---
@@ -42,7 +23,7 @@ select
  cast(avg(weight) as float) as weight
 from 
  (select 
-     pa1a_regress(concat_array(features,array("bias:1")),target) as (feature,weight)
+     pa1a_regress(addBias(features),target) as (feature,weight)
   from 
      e2006tfidf_train_x3
  ) t 
@@ -66,12 +47,12 @@ group by
 
 ## evaluation
 ```
-create or replace view  e2006tfidf_pa1a_submit as
+create or replace view e2006tfidf_pa1a_submit as
 select 
   t.target as actual, 
   pd.predicted as predicted
 from 
-  e2006tfidf_test  t JOIN e2006tfidf_pa1a_predict pd 
+  e2006tfidf_test t JOIN e2006tfidf_pa1a_predict pd 
     on (t.rowid = pd.rowid);
 
 select avg(actual), avg(predicted) from e2006tfidf_pa1a_submit;
@@ -102,7 +83,7 @@ select
  cast(avg(weight) as float) as weight
 from 
  (select 
-     pa2a_regress(concat_array(features,array("bias:1")),target) as (feature,weight)
+     pa2a_regress(addBias(features),target) as (feature,weight)
   from 
      e2006tfidf_train_x3
  ) t 
@@ -131,7 +112,7 @@ select
   t.target as actual, 
   pd.predicted as predicted
 from 
-  e2006tfidf_test  t JOIN e2006tfidf_pa2a_predict pd 
+  e2006tfidf_test t JOIN e2006tfidf_pa2a_predict pd 
     on (t.rowid = pd.rowid);
 
 select avg(actual), avg(predicted) from e2006tfidf_pa2a_submit;
