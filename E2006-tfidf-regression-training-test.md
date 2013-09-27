@@ -47,7 +47,7 @@ group by
 
 ## evaluation
 ```
-create or replace view e2006tfidf_pa1a_submit as
+create table e2006tfidf_pa1a_submit as
 select 
   t.target as actual, 
   pd.predicted as predicted
@@ -56,8 +56,7 @@ from
     on (t.rowid = pd.rowid);
 
 select avg(actual), avg(predicted) from e2006tfidf_pa1a_submit;
-> -3.8200363760415414     -3.894929077089026
-> -3.8200363760415414     -3.6001202111977206
+> -3.8200363760415414     -3.6244260297616155
 
 set hivevar:mean_actual=-3.8200363760415414;
 
@@ -72,6 +71,7 @@ from
 ```
 > 0.38127843685010177     0.14537324640685706     NULL    0.24061644692412207    0.4971340056936787
 > 0.4336182200627099      0.1880247607703527      NULL    0.29854138263448965    0.3495965687223467
+> 0.4219125153304601      0.17801017059247573     NULL    0.28440542428417415    0.3842384094450485
 
 ---
 #[PA2a]
