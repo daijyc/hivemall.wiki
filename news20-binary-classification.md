@@ -1,6 +1,3 @@
-Preparation
------------
-
 ## UDF preparation
 ```
 delete jar /home/myui/tmp/hivemall.jar;
@@ -11,9 +8,6 @@ source /home/myui/tmp/define-all.hive;
 
 ---
 #[Perceptron]
-
-Training
---------
 
 ## model building
 ```
@@ -133,9 +127,6 @@ drop view news20b_pa_submit1;
 ---
 #[Passive Aggressive (PA1)]
 
-Training
---------
-
 ## model building
 ```
 drop table news20b_pa1_model1;
@@ -194,9 +185,6 @@ drop view news20b_pa1_submit1;
 
 ---
 #[Passive Aggressive (PA2)]
-
-Training
---------
 
 ## model building
 ```
