@@ -63,7 +63,7 @@ create or replace view e2006tfidf_train_scaled
 as
 select 
   rowid,
-  zscore(target, ${min_target}, ${max_target}) as target, 
+  rescale(target, ${min_target}, ${max_target}) as target, 
   features
 from 
   e2006tfidf_train;
