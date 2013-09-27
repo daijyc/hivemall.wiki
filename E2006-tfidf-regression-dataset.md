@@ -6,8 +6,6 @@ Prerequisite
 * [conv.awk](https://github.com/myui/hivemall/tree/master/scripts/misc/conv.awk)
 * [define-all.hive](https://github.com/myui/hivemall/tree/master/scripts/ddl/define-all.hive)
 
----
-
 Data preparation
 ================
 
