@@ -70,7 +70,7 @@ from
 ```
 
 ```
--- set mapred.reduce.tasks=32;
+set mapred.reduce.tasks=32;
 set hivevar:xtimes=3;
 create or replace view e2006tfidf_train_x3 as 
 select * from (
