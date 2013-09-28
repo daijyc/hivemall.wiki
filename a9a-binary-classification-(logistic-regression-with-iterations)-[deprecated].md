@@ -51,7 +51,7 @@ create or replace view a9a_predict1
 as
 select
   t.rowid, 
-  CAST(1.0 / ( 1.0 + exp(-sum(m.weight))) AS FLOAT) as prob, -- sigmoid(m.weight)
+  sigmoid(sum(m.weight)) as prob,
   sum(m.weight) as total_weight,
   CAST((case when sum(m.weight) > 0.0 then 1.0 else 0.0 end) as FLOAT) as label
 from 
@@ -122,7 +122,7 @@ create or replace view a9a_predict2
 as
 select
   t.rowid,
-  CAST(1.0 / ( 1.0 + exp(-sum(m.weight))) AS FLOAT) as prob,
+  sigmoid(sum(m.weight)) as prob,
   sum(m.weight) as total_weight,
   CAST((case when sum(m.weight) > 0.0 then 1.0 else 0.0 end) as FLOAT) as label
 from 
