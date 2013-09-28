@@ -2,7 +2,7 @@ Get the news20b dataset.
 http://www.csie.ntu.edu.tw/~cjlin/libsvmtools/datasets/binary.html#news20.binary
 
 ```
-$ cat conv.awk
+cat conv.awk
 BEGIN{ FS=" " }
 {
     label=$1;
@@ -15,11 +15,11 @@ BEGIN{ FS=" " }
 }
 END{}
 
-$ sort -R news20.binary > news20.random
-$ head -15000 news20.random > news20.train
-$ tail -4996 news20.random > news20.test
-$ gawk -f conv.awk news20.train > news20.train.t
-$ gawk -f conv.awk news20.test > news20.test.t
+sort -R news20.binary > news20.random
+head -15000 news20.random > news20.train
+tail -4996 news20.random > news20.test
+gawk -f conv.awk news20.train > news20.train.t
+gawk -f conv.awk news20.test > news20.test.t
 ```
 
 ## Putting data on HDFS
