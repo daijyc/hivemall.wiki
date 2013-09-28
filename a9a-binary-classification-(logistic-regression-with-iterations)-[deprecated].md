@@ -43,7 +43,7 @@ from
  ) t 
 group by feature;
 ```
-_"Note that -total_steps" option is optional for logress() function._
+_"-total_steps" option is optional for logress() function._
 
 ## prediction
 ```
