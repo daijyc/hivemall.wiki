@@ -8,6 +8,7 @@ add jar /home/myui/tmp/hivemall.jar;
 
 source /home/myui/tmp/define-all.hive;
 
+-- replace binary PA2 with multi-class PA2
 drop temporary function train_pa2;
 create temporary function train_pa2 as 'hivemall.classifier.multiclass.MulticlassPassiveAggressiveUDTF$PA2';
 ```
