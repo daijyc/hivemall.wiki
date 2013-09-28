@@ -19,7 +19,7 @@ source /home/myui/tmp/define-all.hive;
 
 ```
 select count(1) from a9atrain;
--- set total_steps ideally be "count(1) / map" tasks
+-- set total_steps ideally be "count(1) / #map tasks"
 set hivevar:total_steps="32561";
 
 select count(1) from a9atest;
