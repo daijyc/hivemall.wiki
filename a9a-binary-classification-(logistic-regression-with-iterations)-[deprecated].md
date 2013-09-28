@@ -23,8 +23,9 @@ set hivevar:total_steps="32561";
 
 select count(1) from a9atest;
 set hivevar:num_test_instances=16281;
-
 ```
+
+_"-total_steps" option is optional for logress() function._
 
 1st training iteration
 --------------------------
