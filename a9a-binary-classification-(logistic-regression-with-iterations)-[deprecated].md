@@ -2,8 +2,7 @@ a9a
 ===
 http://www.csie.ntu.edu.tw/~cjlin/libsvmtools/datasets/binary.html#a9a
 
-_Training with iterations is OBSOLUTE in Hivemall._
-
+_Training with iterations is OBSOLUTE in Hivemall._  
 _Using amplifier and shuffling inputs is RECOMMENDED in Hivemall._
 
 ---
