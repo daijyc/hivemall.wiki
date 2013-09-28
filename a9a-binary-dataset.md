@@ -10,7 +10,7 @@ preparation
 ```
 cd /mnt/archive/datasets/classification/a9a
 awk -f conv.awk a9a | sed -e "s/\+1/1/" | sed -e "s/\-1/0/" > a9a.train
-awk -f conv.awk a9a | sed -e "s/\+1/1/" | sed -e "s/\-1/0/" > a9a.test
+awk -f conv.awk a9a.t | sed -e "s/\+1/1/" | sed -e "s/\-1/0/" > a9a.test
 ```
 
 ## Putting data on HDFS
