@@ -6,17 +6,10 @@ Preparation
 delete jar /home/myui/tmp/hivemall.jar;
 add jar /home/myui/tmp/hivemall.jar;
 
+source /home/myui/tmp/define-all.hive;
+
 drop temporary function train_pa2;
 create temporary function train_pa2 as 'hivemall.classifier.multiclass.MulticlassPassiveAggressiveUDTF$PA2';
-
-drop temporary function addBias;
-create temporary function addBias as 'hivemall.ftvec.FtvecAddBiasUDF';
-
-drop temporary function maxrow;
-create temporary function maxrow as 'hivemall.ensemble.MaxRowUDAF';
-
-drop temporary function voted_avg;
-create temporary function voted_avg as 'hivemall.ensemble.bagging.VotedAvgUDAF';
 ```
 
 ---
