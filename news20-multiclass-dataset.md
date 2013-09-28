@@ -35,11 +35,7 @@ use news20;
 delete jar /home/myui/tmp/hivemall.jar;
 add jar /home/myui/tmp/hivemall.jar;
 
-drop temporary function addBias;
-create temporary function addBias as 'hivemall.ftvec.FtvecAddBiasUDF';
-
-drop temporary function amplify;
-create temporary function amplify as 'hivemall.ftvec.AmplifierUDTF';
+source /home/myui/tmp/define-all.hive;
 
 Create external table news20mc_train (
   rowid int,
