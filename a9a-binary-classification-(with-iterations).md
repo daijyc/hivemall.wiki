@@ -2,6 +2,10 @@ a9a
 ===
 http://www.csie.ntu.edu.tw/~cjlin/libsvmtools/datasets/binary.html#a9a
 
+_Training with iterations is OBSOLUTE for Hivemall._
+
+_Using amplifier and shuffling inputs is RECOMMENDED in Hivemall._
+
 ---
 
 ## UDF preparation
