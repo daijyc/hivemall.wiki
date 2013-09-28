@@ -56,8 +56,8 @@ select target from e2006tfidf_test
 > -7.899578       -0.51940954
 
 ```
-set hivevar:min_target=cast(-7.899578 as float);
-set hivevar:max_target=cast(-0.51940954 as float);
+set hivevar:min_target=-7.899578;
+set hivevar:max_target=-0.51940954;
 
 create or replace view e2006tfidf_train_scaled 
 as
