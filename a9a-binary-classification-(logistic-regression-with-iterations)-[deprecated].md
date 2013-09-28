@@ -8,6 +8,8 @@ _Using amplifier and shuffling inputs is RECOMMENDED in Hivemall._
 ---
 
 ## UDF preparation
+
+
 ```
 delete jar /home/myui/tmp/hivemall.jar;
 add jar /home/myui/tmp/hivemall.jar;
