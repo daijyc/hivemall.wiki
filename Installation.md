@@ -12,8 +12,8 @@ Installation
 ```
 $ hive
 
-add jar /home/myui/tmp/hivemall.jar;
-source /home/myui/tmp/define-all.hive;
+add jar /tmp/hivemall.jar;
+source /tmp/define-all.hive;
 ```
 
 That's all :-)
