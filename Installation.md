@@ -16,4 +16,4 @@ add jar /home/myui/tmp/hivemall.jar;
 source /home/myui/tmp/define-all.hive;
 ```
 
-That's all :-) Enjoy!
+That's all :-)
