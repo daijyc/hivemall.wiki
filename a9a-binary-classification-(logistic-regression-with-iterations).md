@@ -44,6 +44,7 @@ from
 group by feature;
 ```
 _"-total_steps" option is optional for logress() function._
+_I recommend you NOT to use options (e.g., total_steps and eta0) if you are not familiar with those options. Hivemall then uses an autonomic ETA (learning rate) estimator._
 
 ## prediction
 ```
