@@ -115,6 +115,7 @@ from
  ) t 
 group by feature;
 ```
+_Default eta0 is 0.1._
 
 ## prediction
 ```
