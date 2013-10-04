@@ -23,8 +23,8 @@ _Tokens are actually not used in this example. Try using them on your own._
 ---
 
 ```sql
-create database kddtrack2;
-use kddtrack2;
+create database kdd12track2;
+use kdd12track2;
 
 Create external table training (
   RowID BIGINT,
