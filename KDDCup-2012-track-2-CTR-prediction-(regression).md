@@ -119,7 +119,7 @@ group by
 order by 
   rowid ASC;
 ```
-_The "prob" of PA can be used only for ranking. A higher weight means much likely to be clicked. Note that AUC is sort a measure for evaluating ranking accuracy._
+_The "prob" of PA can be used only for ranking and can have a negative value. A higher weight means much likely to be clicked. Note that AUC is sort a measure for evaluating ranking accuracy._
 
 ## Evaluation
 
