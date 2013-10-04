@@ -26,8 +26,9 @@ _Tokens are actually not used in this example. Try using them on your own._
 create database kdd12track2;
 use kdd12track2;
 
-add jar /home/myui/tmp/hivemall.jar;
-source /home/myui/tmp/define-all.hive;
+delete jar /tmp/hivemall.jar;
+add jar /tmp/hivemall.jar;
+source /tmp/define-all.hive;
 
 Create external table training (
   RowID BIGINT,
