@@ -206,4 +206,4 @@ from
   testing2 
   LATERAL VIEW explode(features) t AS feature;
 ```
-_Caution: Joining between training/testing table and user table takes a long time._
+_Caution: Joining between training table and user table takes a long time._
