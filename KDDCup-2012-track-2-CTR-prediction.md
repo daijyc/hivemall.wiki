@@ -17,11 +17,13 @@ Logistic Regression
 ===============
 
 ## Training
-```
+```sql
 select count(1) from training_rcfile;
-> 235582879 
-> 235582879 / 56 (mappers) = 4206837
+```
+> 235582879  
+235582879 / 56 (mappers) = 4206837
 
+```sql
 set hivevar:total_steps=5000000;
 
 drop table lr_model;
