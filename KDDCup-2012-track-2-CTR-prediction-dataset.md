@@ -190,8 +190,15 @@ SET hive.exec.compress.output=true;
 
 INSERT OVERWRITE TABLE training_rcfile 
 select transform(*) 
+  ROW FORMAT DELIMITED
+     FIELDS TERMINATED BY "\t"
+     LINES TERMINATED BY "\n"
 using 'gawk -f kddconv.awk' 
   as (rowid BIGINT, label FLOAT, features ARRAY<INT>)
+  ROW FORMAT DELIMITED
+     FIELDS TERMINATED BY "\t"
+     COLLECTION ITEMS TERMINATED BY ","
+     LINES TERMINATED BY "\n"
 from training2
 CLUSTER BY CAST(rand(47) * 100 as INT), CAST(rand(49) * 100 as INT), CAST(rand(50) * 100 as INT);
 
