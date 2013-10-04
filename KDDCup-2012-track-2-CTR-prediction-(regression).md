@@ -64,6 +64,8 @@ order by
 ```
 ## Evaluation
 
+[scoreKDD.py](https://github.com/myui/hivemall/blob/master/examples/kdd2012track2/scoreKDD.py)
+
 ```sh
 hadoop fs -getmerge /user/hive/warehouse/kdd12track2.db/lr_predict lr_predict.tbl
 
@@ -122,8 +124,6 @@ order by
 _The "prob" of PA can be used only for ranking and can have a negative value. A higher weight means much likely to be clicked. Note that AUC is sort a measure for evaluating ranking accuracy._
 
 ## Evaluation
-
-[scoreKDD.py](https://github.com/myui/hivemall/blob/master/examples/kdd2012track2/scoreKDD.py)
 
 ```sh
 hadoop fs -getmerge /user/hive/warehouse/kdd12track2.db/pa_predict pa_predict.tbl
