@@ -183,6 +183,7 @@ create table training_rcfile (
 ROW FORMAT SERDE "org.apache.hadoop.hive.serde2.columnar.ColumnarSerDe"
 STORED AS RCFile;
 ```
+_Caution: Joining between training table and user table takes a long time._
 
 [kddconv.awk](https://github.com/myui/hivemall/blob/master/examples/kdd2012track2/kddconv.awk)
 
@@ -218,4 +219,4 @@ from
   testing2 
   LATERAL VIEW explode(features) t AS feature;
 ```
-_Caution: Joining between training table and user table takes a long time._
+_Caution: We recommend you to set "mapred.reduce.tasks" in the above example._
