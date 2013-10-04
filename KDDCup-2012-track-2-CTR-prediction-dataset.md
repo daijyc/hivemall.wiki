@@ -185,6 +185,7 @@ STORED AS RCFile;
 add file /tmp/kddconv.awk;
 SET hive.exec.compress.output=true;
 -- SET hive.io.rcfile.record.buffer.size=33554432;
+-- SET mapred.reduce.tasks=64;
 
 INSERT OVERWRITE TABLE training_rcfile 
 select transform(*) 
@@ -194,6 +195,7 @@ from training2
 CLUSTER BY CAST(rand(47) * 100 as INT), CAST(rand(49) * 100 as INT), CAST(rand(50) * 100 as INT);
 
 SET hive.exec.compress.output=false;
+SET mapred.reduce.tasks=-1;
 
 create table testing_exploded as
 select 
