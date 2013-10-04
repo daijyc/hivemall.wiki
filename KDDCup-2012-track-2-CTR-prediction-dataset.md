@@ -174,15 +174,24 @@ from
 ) t1
 ) t2;
 
-add file /tmp/kddconv.awk;
+create table training_rcfile (
+ rowid bigint,
+ label float,
+ features array<int>
+) 
+ROW FORMAT SERDE "org.apache.hadoop.hive.serde2.columnar.ColumnarSerDe"
+STORED AS RCFile;
 
-create table training3
-as
+add file /tmp/kddconv.awk;
+-- SET hive.exec.compress.output=true;
+-- SET hive.io.rcfile.record.buffer.size=33554432;
+INSERT OVERWRITE TABLE training_rcfile 
 select transform(*) 
 using 'gawk -f kddconv.awk' 
   as (rowid BIGINT, label FLOAT, features ARRAY<INT>)
 from training2
 CLUSTER BY CAST(rand(47) * 100 as INT), CAST(rand(49) * 100 as INT), CAST(rand(50) * 100 as INT);
+-- SET hive.exec.compress.output=false;
 
 create table testing_exploded as
 select 
