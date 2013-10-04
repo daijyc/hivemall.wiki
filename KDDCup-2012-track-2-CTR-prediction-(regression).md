@@ -119,6 +119,8 @@ group by
 order by 
   rowid ASC;
 ```
+_Prob is PA can be used only for ranking. A higher weight means much likely to be clicked. Note that AUC is a measure for evaluating ranking accuracy._
+
 ## Evaluation
 
 [scoreKDD.py](https://github.com/myui/hivemall/blob/master/examples/kdd2012track2/scoreKDD.py)
