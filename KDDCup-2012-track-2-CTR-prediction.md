@@ -118,6 +118,8 @@ order by
 ```
 ## Evaluation
 
+[scoreKDD.py](https://github.com/myui/hivemall/blob/master/examples/kdd2012track2/scoreKDD.py)
+
 ```sh
 hadoop fs -getmerge /user/hive/warehouse/kdd12track2.db/pa_predict pa_predict.tbl
 
