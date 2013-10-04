@@ -20,7 +20,8 @@ Logistic Regression
 ```sql
 select count(1) from training_rcfile;
 ```
-> 235582879  
+> 235582879
+
 235582879 / 56 (mappers) = 4206837
 
 ```sql
