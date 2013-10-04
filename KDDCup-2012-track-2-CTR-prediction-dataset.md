@@ -21,11 +21,6 @@ http://www.kddcup2012.org/c/kddcup2012-track2
 _Tokens are actually not used in this example. Try using them on your own._
 
 ---
-## Prerequisite
-
-[kddconv.awk](https://github.com/myui/hivemall/blob/master/examples/kdd2012track2/kddconv.awk)
-
----
 
 ```sql
 create database kdd12track2;
@@ -187,9 +182,11 @@ create table training_rcfile (
 ) 
 ROW FORMAT SERDE "org.apache.hadoop.hive.serde2.columnar.ColumnarSerDe"
 STORED AS RCFile;
+```
 
-add file /tmp/kddconv.awk;
+add file /tmp/[kddconv.awk](https://github.com/myui/hivemall/blob/master/examples/kdd2012track2/kddconv.awk);
 
+```sql
 SET hive.exec.compress.output=true;
 -- SET hive.io.rcfile.record.buffer.size=33554432;
 -- SET mapred.reduce.tasks=64;
