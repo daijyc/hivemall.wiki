@@ -119,7 +119,7 @@ group by
 order by 
   rowid ASC;
 ```
-_Prob is PA can be used only for ranking. A higher weight means much likely to be clicked. Note that AUC is a measure for evaluating ranking accuracy._
+_Prob is PA can be used only for ranking. A higher weight means much likely to be clicked. Note that AUC is sort a measure for evaluating ranking accuracy._
 
 ## Evaluation
 
