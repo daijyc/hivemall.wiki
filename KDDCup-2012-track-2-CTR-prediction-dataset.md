@@ -183,7 +183,7 @@ create table training_rcfile (
 ROW FORMAT SERDE "org.apache.hadoop.hive.serde2.columnar.ColumnarSerDe"
 STORED AS RCFile;
 ```
-_Caution: Joining between training table and user table takes a long time._
+_Caution: Joining between training table and user table takes a long time. Consider not to use gender and age and avoid joins if your Hadoop cluster is small._
 
 [kddconv.awk](https://github.com/myui/hivemall/blob/master/examples/kdd2012track2/kddconv.awk)
 
