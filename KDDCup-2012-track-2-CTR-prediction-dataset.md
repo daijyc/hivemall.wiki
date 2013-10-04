@@ -100,7 +100,7 @@ hadoop fs -put - /kddcup2012/track2/testing/test.tsv
 hadoop fs -put userid_profile.txt /kddcup2012/track2/user/user.tsv
 
 gawk '{print NR","$0;}' KDD_Track2_solution.csv | \
-hadoop fs -put - /kddcup2012/track2/solution/solution.tsv
+hadoop fs -put - /kddcup2012/track2/solution/solution.csv
 
 hadoop fs -put  queryid_tokensid.txt /kddcup2012/track2/query/tokensid.tsv
 hadoop fs -put purchasedkeywordid_tokensid.txt /kddcup2012/track2/keyword/tokensid.tsv
