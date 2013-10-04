@@ -183,6 +183,7 @@ ROW FORMAT SERDE "org.apache.hadoop.hive.serde2.columnar.ColumnarSerDe"
 STORED AS RCFile;
 
 add file /tmp/kddconv.awk;
+
 SET hive.exec.compress.output=true;
 -- SET hive.io.rcfile.record.buffer.size=33554432;
 -- SET mapred.reduce.tasks=64;
