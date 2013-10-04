@@ -107,3 +107,86 @@ hadoop fs -put purchasedkeywordid_tokensid.txt /kddcup2012/track2/keyword/tokens
 hadoop fs -put titleid_tokensid.txt /kddcup2012/track2/title/tokensid.tsv
 hadoop fs -put descriptionid_tokensid.txt /kddcup2012/track2/description/tokensid.tsv
 ```
+
+```sql
+create or replace view training2 as
+select
+  rowid,
+  clicks,
+  (impression - clicks) as noclick,
+  mhash(concat("1:", displayurl)) as displayurl, 
+  mhash(concat("2:", adid)) as adid, 
+  mhash(concat("3:", advertiserid)) as advertiserid, 
+  mhash(concat("4:", depth)) as depth, 
+  mhash(concat("5:", position)) as position, 
+  mhash(concat("6:", queryid)) as queryid, 
+  mhash(concat("7:", keywordid)) as keywordid, 
+  mhash(concat("8:", titleid)) as titleid, 
+  mhash(concat("9:", descriptionid)) as descriptionid, 
+  mhash(concat("10:", userid)) as userid, 
+  mhash(concat("11:", COALESCE(gender,"0"))) as gender, 
+  mhash(concat("12:", COALESCE(age,"-1"))) as age, 
+  -1 as bias
+from (
+select
+  t.*,
+  u.gender,
+  u.age
+from 
+  training t 
+  LEFT OUTER JOIN user u 
+    on t.userid = u.userid
+) t;
+
+create or replace view testing2 as
+select
+  rowid, 
+  array(displayurl, adid, advertiserid, depth, position, queryid, keywordid, titleid, descriptionid, userid, gender, age, bias) 
+    as features
+from (
+select
+  rowid,
+  mhash(concat("1:", displayurl)) as displayurl, 
+  mhash(concat("2:", adid)) as adid, 
+  mhash(concat("3:", advertiserid)) as advertiserid, 
+  mhash(concat("4:", depth)) as depth, 
+  mhash(concat("5:", position)) as position, 
+  mhash(concat("6:", queryid)) as queryid, 
+  mhash(concat("7:", keywordid)) as keywordid, 
+  mhash(concat("8:", titleid)) as titleid, 
+  mhash(concat("9:", descriptionid)) as descriptionid, 
+  mhash(concat("10:", userid)) as userid, 
+  mhash(concat("11:", COALESCE(gender,"0"))) as gender, 
+  mhash(concat("12:", COALESCE(age,"-1"))) as age, 
+  -1 as bias
+from (
+select
+  t.*,
+  u.gender,
+  u.age
+from 
+  testing t 
+  LEFT OUTER JOIN user u 
+    on t.userid = u.userid
+) t1
+) t2;
+
+add file /tmp/kddconv.awk;
+
+create table training3
+as
+select transform(*) 
+using 'gawk -f kddconv.awk' 
+  as (rowid BIGINT, label FLOAT, features ARRAY<INT>)
+from training2
+CLUSTER BY CAST(rand(47) * 100 as INT), CAST(rand(49) * 100 as INT), CAST(rand(50) * 100 as INT);
+
+create table testing_exploded as
+select 
+  rowid,
+  feature
+from 
+  testing2 
+  LATERAL VIEW explode(features) t AS feature;
+```
+_Caution: Joining between training/testing table and user table takes a long time._
