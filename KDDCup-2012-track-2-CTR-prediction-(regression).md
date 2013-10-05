@@ -94,7 +94,7 @@ select
  cast(avg(weight) as float) as weight
 from 
  (select 
-     pa2a_regress(features,label) as (feature,weight)
+     pa1a_regress(features,label) as (feature,weight)
   from 
      training_rcfile
  ) t 
