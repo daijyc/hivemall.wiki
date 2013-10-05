@@ -100,7 +100,7 @@ from
  ) t 
 group by feature;
 ```
-_ PA1a is recommended when using PA for regression._
+_PA1a is recommended when using PA for regression._
 
 ## Prediction
 ```
