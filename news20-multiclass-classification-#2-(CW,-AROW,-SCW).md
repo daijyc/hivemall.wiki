@@ -21,9 +21,6 @@ source /home/myui/tmp/define-all.hive;
 ---
 #[CW]
 
-Training
-======
-
 ## training
 ```sql
 drop table news20mc_cw_model1;
@@ -97,9 +94,6 @@ drop view news20mc_cw_submit1;
 
 ---
 #[AROW]
-
-Training
-======
 
 ## training
 ```sql
@@ -175,9 +169,6 @@ drop view news20mc_arow_submit1;
 ---
 #[SCW1]
 
-Training
-======
-
 ## training
 ```sql
 drop table news20mc_scw_model1;
@@ -251,9 +242,6 @@ drop view news20mc_scw_submit1;
 
 ---
 #[SCW2]
-
-Training
-======
 
 ## training
 ```sql
