@@ -247,3 +247,16 @@ drop table news20b_scw2_model1;
 drop view news20b_scw2_predict1;
 drop view news20b_scw2_submit1;
 ```
+
+--
+
+| Algorithm | Accuracy |
+|:-----------|------------:|
+| Perceptron | 0.9459567654123299 |
+| SCW2 | 0.9579663730984788 |
+| PA2 | 0.9597678142514011 |
+| PA1 | 0.9601681345076061 |
+| PA | 0.9603682946357086 |
+| CW | 0.9655724579663731 |
+| AROW | 0.9659727782225781 |
+| SCW1 | 0.9661729383506805 |
