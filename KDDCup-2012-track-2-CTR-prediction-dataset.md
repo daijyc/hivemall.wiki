@@ -16,7 +16,7 @@ http://www.kddcup2012.org/c/kddcup2012-track2
 | training.txt | 9.9GB | 149,639,105 |
 | serid_profile.txt | 283MB | 23,669,283 |
 
-![tables](https://raw.github.com/myui/hivemall/master/examples/kdd2012track2/tables.png)
+![tables](https://raw.github.com/myui/hivemall/master/resources/examples/kddtrack2/tables.png)
 
 _Tokens are actually not used in this example. Try using them on your own._
 
@@ -185,7 +185,7 @@ STORED AS RCFile;
 ```
 _Caution: Joining between training table and user table takes a long time. Consider not to use gender and age and avoid joins if your Hadoop cluster is small._
 
-[kddconv.awk](https://github.com/myui/hivemall/blob/master/examples/kdd2012track2/kddconv.awk)
+[kddconv.awk](https://github.com/myui/hivemall/blob/master/resources/examples/kddtrack2/kddconv.awk)
 
 ```sql
 add file /tmp/kddconv.awk;
