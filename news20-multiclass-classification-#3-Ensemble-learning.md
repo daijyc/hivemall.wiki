@@ -127,24 +127,24 @@ select
   rowid, 
   m.col1 as label
 from (
-select
-  rowid, 
-  maxrow(cnt, label) as m
-from (
-select
-  rowid,
-  label,
-  count(1) as cnt
-from (
-  select * from news20mc_arow_predict1
-  union all
-  select * from news20mc_scw2_predict1
-  union all
-  select * from news20mc_cw_predict1
-) t1
-group by rowid, label
-) t2
-group by rowid
+  select
+    rowid, 
+    maxrow(cnt, label) as m
+  from (
+    select
+      rowid,
+      label,
+      count(1) as cnt
+    from (
+      select * from news20mc_arow_predict1
+      union all
+      select * from news20mc_scw2_predict1
+      union all
+      select * from news20mc_cw_predict1
+    ) t1
+    group by rowid, label
+  ) t2
+  group by rowid
 ) t3;
 ```
 
