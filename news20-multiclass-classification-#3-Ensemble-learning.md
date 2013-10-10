@@ -1,3 +1,4 @@
+This example shows how to run ensemble learning in Hivemall.   
 Two heads are better than one? Let's verify it by ensemble learning.
 
 ---
