@@ -10,7 +10,7 @@ add jar /home/myui/tmp/hivemall.jar;
 source /home/myui/tmp/define-all.hive;
 ```
 
-Model ensemble/mixing
+[Case1] Model ensemble/mixing
 =======================
 
 ## training
@@ -115,7 +115,7 @@ Unfortunately, too many cooks spoil the broth in this case :-(
 
 ---
 
-Prediction ensemble
+[Case2] Prediction ensemble
 =================
 
 ## prediction
