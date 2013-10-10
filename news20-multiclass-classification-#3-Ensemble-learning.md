@@ -1,4 +1,4 @@
-Two heads are better than one? Let's verify it by model ensembling.
+Two heads are better than one? Let's verify it by ensemble learning.
 
 ---
 
@@ -10,7 +10,7 @@ add jar /home/myui/tmp/hivemall.jar;
 source /home/myui/tmp/define-all.hive;
 ```
 
-Model ensembling/mixing
+Model ensemble/mixing
 =======================
 
 ## training
@@ -115,7 +115,7 @@ Unfortunately, too many cooks spoil the broth in this case :-(
 
 ---
 
-Prediction ensembling
+Prediction ensemble
 =================
 
 ## prediction
