@@ -10,8 +10,8 @@ add jar /home/myui/tmp/hivemall.jar;
 source /home/myui/tmp/define-all.hive;
 ```
 
-Model ensembling
-=================
+Model ensembling/mixing
+=======================
 
 ## training
 ```sql
