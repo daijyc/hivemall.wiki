@@ -260,3 +260,5 @@ drop view news20b_scw2_submit1;
 | CW | 0.9655724579663731 |
 | AROW | 0.9659727782225781 |
 | SCW1 | 0.9661729383506805 |
+
+My recommendation is AROW for classification.
