@@ -12,7 +12,7 @@ source /home/myui/tmp/define-all.hive;
 drop temporary function train_pa2;
 create temporary function train_pa2 as 'hivemall.classifier.multiclass.MulticlassPassiveAggressiveUDTF$PA2';
 ```
-_You can use train__multiclass__pa2 instead of train__pa2 here._
+You can use train_multiclass_pa2 instead of train_pa2 here.
 
 ---
 #[Passive Aggressive (PA2)]
