@@ -1,3 +1,5 @@
+A one-vs-the-rest classifier use the binary classifier for each class.
+
 ## UDF preparation
 ```sql
 delete jar /home/myui/tmp/hivemall.jar;
