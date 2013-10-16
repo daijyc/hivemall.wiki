@@ -103,7 +103,8 @@ select
   -1 as bias,
   substr(label,0,length(label)-1) as label
 from training_raw2
-) t;
+) t
+CLUSTER BY CAST(rand(47) * 100 as INT), CAST(rand(49) * 100 as INT), CAST(rand(50) * 100 as INT);
 
 create or replace view testing2
 as
