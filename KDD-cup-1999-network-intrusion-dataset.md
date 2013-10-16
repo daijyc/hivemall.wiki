@@ -1,4 +1,4 @@
-Download [kddcup.data.gz](http://kdd.ics.uci.edu/databases/kddcup99/kddcup.data.gz), [kddcup.data_10_percent.gz](http://kdd.ics.uci.edu/databases/kddcup99/kddcup.data_10_percent.gz) and [corrected.gz](http://kdd.ics.uci.edu/databases/kddcup99/corrected.gz) from [KDD Cup 1999 Data](http://kdd.ics.uci.edu/databases/kddcup99/kddcup99.html).
+Download [kddcup.data.gz](http://kdd.ics.uci.edu/databases/kddcup99/kddcup.data.gz), [kddcup.data_10_percent.gz](http://kdd.ics.uci.edu/databases/kddcup99/kddcup.data_10_percent.gz), and [corrected.gz](http://kdd.ics.uci.edu/databases/kddcup99/corrected.gz) from [KDD Cup 1999 Data](http://kdd.ics.uci.edu/databases/kddcup99/kddcup99.html).
 
 ---
 
