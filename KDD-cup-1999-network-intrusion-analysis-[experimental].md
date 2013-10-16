@@ -1,5 +1,8 @@
 CAUTION: Anomaly detection is not yet supported in the release/master branch.
 
+---
+
+## Preparation
 ```
 delete jar /home/myui/tmp/hivemall.jar;
 add jar /home/myui/tmp/hivemall.jar;
