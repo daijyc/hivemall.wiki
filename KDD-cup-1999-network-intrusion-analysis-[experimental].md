@@ -96,8 +96,11 @@ select count(1) from pa2_anomalies2;
 ```
 > 203281
 
+```sql
 select count(1) from pa2_anomalies2 where label != "normal";
+```
 > 168091
+_Found 168091 of 250436 (67.12%)_
 
 ```sql
 select
@@ -133,3 +136,5 @@ where
   p.label != "normal" and t.logged_in = 1;
 ```
 > 4060
+
+_Found 4060 of 11031 intrusions (36.8%)_
