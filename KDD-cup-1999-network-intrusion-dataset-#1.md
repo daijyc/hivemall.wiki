@@ -159,33 +159,6 @@ awk 'BEGIN{ FS=","; OFS=","; } { print NR, $0; }' corrected |
 hadoop fs -put - /dataset/kddcup99/testing/corrected.csv
 ```
 
-## Stats of the dataset
-```sql
-select count(1) from training_raw;
-> 4898431
-
-select count(1) from training_raw where label != "normal.";
-> 3925650
--- The original data set has 3,925,651 attacks (80.1%) out of 4,898,431 records!!
-
-select count(1) from training_raw where logged_in = 1;
-> 703067
-
--- #instrusions
-select count(1) from training_raw where logged_in = 1 and label != "normal.";
-> 3377
-
-select count(1) from testing_raw;
-> 311029
-
-select count(1) from testing_raw where label != "normal."
-> 250436
-
--- #instrusions 11031 / 311029 = 0.03546..
-select count(1) from testing_raw where logged_in = 1 and label != "normal."
-> 11031
-```
-
 ```sql
 create or replace view training
 as
