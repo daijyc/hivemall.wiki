@@ -21,6 +21,7 @@ select count(1) from testing_raw where label != "normal."
 > 250436
 
 -- #instrusions 11031 / 311029 = 0.03546..
+-- 3.5466% is intrusion in the test dataset.
 select count(1) from testing_raw where logged_in = 1 and label != "normal."
 > 11031
 ```
@@ -46,6 +47,7 @@ select * from training_raw_norm TABLESAMPLE(996623 ROWS)
 select count(1) from training_raw2;
 > 976158
 -- 972781 + 3377 = 976158
+-- 3377 / 976158 * 100 = 0.346% is intrusion in the training dataset
 ```
 
 ```sql
