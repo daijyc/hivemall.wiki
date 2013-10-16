@@ -166,8 +166,7 @@ select count(1) from training_raw;
 
 select count(1) from training_raw where label != "normal.";
 > 3925650
-
--- The original data set has 3,925,651 attacks (80.1%) out of 4,898,431 records.
+-- The original data set has 3,925,651 attacks (80.1%) out of 4,898,431 records!!
 
 select count(1) from training_raw where logged_in = 1;
 > 703067
