@@ -100,6 +100,7 @@ select count(1) from pa2_anomalies2;
 select count(1) from pa2_anomalies2 where label != "normal";
 ```
 > 168091
+
 _Found 168091 of 250436 (67.12%)_
 
 ```sql
