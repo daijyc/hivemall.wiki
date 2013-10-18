@@ -7,6 +7,8 @@ http://www.csie.ntu.edu.tw/~cjlin/libsvmtools/datasets/binary.html#a9a
 preparation
 =========
 
+[conv.awk](https://raw.github.com/myui/hivemall/master/scripts/misc/conv.awk)
+
 ```
 cd /mnt/archive/datasets/classification/a9a
 awk -f conv.awk a9a | sed -e "s/+1/1/" | sed -e "s/-1/0/" > a9a.train
