@@ -157,8 +157,7 @@ from
  ) t 
 group by feature;
 set mapred.reduce.tasks=-1;
-```sql
-_Caution: Do not use voted_avg() for regression. voted_avg() is for classification._
+```
 
 ## prediction
 ```sql
