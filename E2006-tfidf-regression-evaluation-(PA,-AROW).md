@@ -204,6 +204,7 @@ from
 
 --- 
 #[AROWh]
+AROWh is a modified version of AROW that uses Hinge loss (epsilion = 0.1)
 
 ##Training
 ```sql
