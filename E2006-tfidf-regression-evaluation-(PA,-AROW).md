@@ -201,3 +201,67 @@ from
    e2006tfidf_arow_submit;
 ```
 > 0.37862513029019407     0.14335698928726642     0.2368787001269389      0.5041085155590119
+
+--- 
+#[AROWh]
+
+##Training
+```sql
+set mapred.reduce.tasks=64;
+drop table e2006tfidf_arowh_model ;
+create table e2006tfidf_arowh_model as
+select 
+ feature,
+ cast(avg(weight) as float) as weight
+from 
+ (select 
+     arowh_regress(addBias(features),target) as (feature,weight)
+  from 
+     e2006tfidf_train_x3
+ ) t 
+group by feature;
+set mapred.reduce.tasks=-1;
+```sql
+_Caution: Do not use voted_avg() for regression. voted_avg() is for classification._
+
+## prediction
+```sql
+create or replace view e2006tfidf_arowh_predict
+as
+select
+  t.rowid, 
+  sum(m.weight * t.value) as predicted
+from 
+  e2006tfidf_test_exploded t LEFT OUTER JOIN
+  e2006tfidf_arowh_model m ON (t.feature = m.feature)
+group by
+  t.rowid;
+```
+
+## evaluation
+```sql
+drop table e2006tfidf_arowh_submit;
+create table e2006tfidf_arowh_submit as
+select 
+  t.target as actual, 
+  pd.predicted as predicted
+from 
+  e2006tfidf_test t JOIN e2006tfidf_arowh_predict pd 
+    on (t.rowid = pd.rowid);
+
+select avg(actual), avg(predicted) from e2006tfidf_arowh_submit;
+```
+> -3.8200363760415414     -3.86494905688414
+
+```sql
+set hivevar:mean_actual=-3.8200363760415414;
+
+select 
+   sqrt(sum(pow(predicted - actual,2.0))/count(1)) as RMSE, 
+   sum(pow(predicted - actual,2.0))/count(1) as MSE, 
+   sum(abs(predicted - actual))/count(1) as MAE,
+   1 - sum(pow(actual - predicted,2.0)) / sum(pow(actual - ${mean_actual},2.0)) as R2
+from 
+   e2006tfidf_arowh_submit;
+```
+> 0.37789148212861856     0.14280197226536404     0.2357339155291536      0.5060283955470721
