@@ -5,6 +5,8 @@ http://www.csie.ntu.edu.tw/~cjlin/libsvmtools/datasets/regression.html#E2006-tfi
 #[Preparation]
 
 ```
+use e2006;
+
 delete jar /home/myui/tmp/hivemall.jar;
 add jar /home/myui/tmp/hivemall.jar;
 
