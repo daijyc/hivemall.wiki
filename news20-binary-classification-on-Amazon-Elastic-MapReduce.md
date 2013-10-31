@@ -1,5 +1,5 @@
 ## Prerequisite
-Learn how to use Hive with Elastic MapReduce.
+Learn how to use Hive with Elastic MapReduce.  
 http://docs.aws.amazon.com/ElasticMapReduce/latest/DeveloperGuide/emr-hive.html
 
 Lunch EMR with hive in an interactive mode.
