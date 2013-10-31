@@ -1,3 +1,9 @@
+## Prerequisite
+Learn how to use Hive with Elastic MapReduce.
+http://docs.aws.amazon.com/ElasticMapReduce/latest/DeveloperGuide/emr-hive.html
+
+Lunch EMR with hive in an interactive mode.
+
 ## Data preparation
 ```sh
 mkdir tmp
