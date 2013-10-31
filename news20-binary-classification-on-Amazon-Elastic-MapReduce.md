@@ -1,5 +1,5 @@
 ## Prerequisite
-Learn how to use Hive with Elastic MapReduce.  
+Learn how to use Hive with Elastic MapReduce (EMR).  
 http://docs.aws.amazon.com/ElasticMapReduce/latest/DeveloperGuide/emr-hive.html
 
 Lunch EMR with hive in an interactive mode.
@@ -16,7 +16,7 @@ _I'm usually lunching EMR instances using cheap Spot instance as follows:_
  --enable-debugging --log-uri s3n://aistdev/emr/logs \
  --bootstrap-action s3://elasticmapreduce/bootstrap-actions/install-ganglia
 ```
-_Or, lunch EMR instances using EMR GUI wizard._
+_Or, lunch EMR instances using the EMR GUI wizard._
 
 ## Data preparation
 ```sh
