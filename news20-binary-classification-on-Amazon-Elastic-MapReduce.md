@@ -19,14 +19,14 @@ Create external table news20b_train (
   label int,
   features ARRAY<STRING>
 ) ROW FORMAT DELIMITED FIELDS TERMINATED BY '\t' COLLECTION ITEMS TERMINATED BY "," 
-STORED AS TEXTFILE LOCATION 's3n://aistdev/datasets/news20b/train';
+STORED AS TEXTFILE LOCATION 's3n://${s3bucket}/datasets/news20b/train';
 
 Create external table news20b_test (
   rowid int, 
   label int,
   features ARRAY<STRING>
 ) ROW FORMAT DELIMITED FIELDS TERMINATED BY '\t' COLLECTION ITEMS TERMINATED BY ","
-STORED AS TEXTFILE LOCATION 's3n://aistdev/datasets/news20b/test';
+STORED AS TEXTFILE LOCATION 's3n://${s3bucket}/datasets/news20b/test';
 
 create or replace view news20b_train_x3
 as
@@ -64,7 +64,7 @@ ROW FORMAT DELIMITED
   FIELDS TERMINATED BY '\t'
   LINES TERMINATED BY '\n'
 STORED AS TEXTFILE
-LOCATION 's3://aistdev/emr/outputs/news20b_arow_model1';
+LOCATION 's3://${s3bucket}/emr/outputs/news20b_arow_model1';
 
 insert overwrite table news20b_arow_model1
 select 
