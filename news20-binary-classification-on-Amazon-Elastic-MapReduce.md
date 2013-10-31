@@ -9,7 +9,7 @@ _I'm usually lunching EMR instances using cheap Spot instance as follows:_
 ./elastic-mapreduce --create --alive \
  --name "Hive cluster" \
  --hive-interactive --hive-versions latest \
- --hive-site=s3://aistdev/emr/conf/hive-site.xml \
+ --hive-site=s3://${s3bucket}/emr/conf/hive-site.xml \
  --ami-version latest \
  --instance-group master --instance-type m1.medium --instance-count 1 --bid-price 0.175 \
  --instance-group core --instance-type m1.large --instance-count 3 --bid-price 0.35 \
