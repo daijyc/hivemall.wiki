@@ -4,6 +4,20 @@ http://docs.aws.amazon.com/ElasticMapReduce/latest/DeveloperGuide/emr-hive.html
 
 Lunch EMR with hive in an interactive mode.
 
+_I'm usually lunching EMR instances using cheap Spot instance as follows:_
+```
+./elastic-mapreduce --create --alive \
+ --name "Hive cluster" \
+ --hive-interactive --hive-versions latest \
+ --hive-site=s3://${s3bucket}/emr/conf/hive-site.xml \
+ --ami-version 3.0.0 \
+ --instance-group master --instance-type m1.medium --instance-count 1 \
+ --instance-group core --instance-type m1.large --instance-count 3 \
+ --enable-debugging --log-uri s3n://aistdev/emr/logs \
+ --bootstrap-action s3://elasticmapreduce/bootstrap-actions/install-ganglia
+```
+_Or, lunch EMR instances using EMR GUI wizard._
+
 ## Data preparation
 ```sh
 mkdir tmp
