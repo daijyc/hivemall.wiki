@@ -1,0 +1,120 @@
+## Data preparation
+```sh
+mkdir tmp
+cd tmp
+wget https://github.com/myui/hivemall/raw/master/target/hivemall.jar https://github.com/myui/hivemall/raw/master/scripts/ddl/define-all.hive
+hive
+```
+
+```sql
+create database news20;
+use news20;
+
+add jar ./tmp/hivemall.jar;
+source ./tmp/define-all.hive;
+
+Create external table news20b_train (
+  rowid int,
+  label int,
+  features ARRAY<STRING>
+) ROW FORMAT DELIMITED FIELDS TERMINATED BY '\t' COLLECTION ITEMS TERMINATED BY "," 
+STORED AS TEXTFILE LOCATION 's3n://aistdev/datasets/news20b/train';
+
+Create external table news20b_test (
+  rowid int, 
+  label int,
+  features ARRAY<STRING>
+) ROW FORMAT DELIMITED FIELDS TERMINATED BY '\t' COLLECTION ITEMS TERMINATED BY ","
+STORED AS TEXTFILE LOCATION 's3n://aistdev/datasets/news20b/test';
+
+create or replace view news20b_train_x3
+as
+select 
+  * 
+from (
+select
+   amplify(3, *) as (rowid, label, features)
+from  
+   news20b_train 
+) t
+CLUSTER BY CAST(rand(47) * 100 as INT), CAST(rand(49) * 100 as INT), CAST(rand(50) * 100 as INT);
+
+create table news20b_test_exploded as
+select 
+  rowid,
+  label,
+  cast(split(feature,":")[0] as int) as feature,
+  cast(split(feature,":")[1] as float) as value
+from 
+  news20b_test LATERAL VIEW explode(addBias(features)) t AS feature;
+```
+
+---
+# Adaptive Regularization of Weight Vectors (AROW)
+
+## training
+```sql
+DROP TABLE news20b_arow_model1;
+CREATE EXTERNAL TABLE IF NOT EXISTS news20b_arow_model1 (
+  feature string,
+  weight float
+)
+ROW FORMAT DELIMITED 
+  FIELDS TERMINATED BY '\t'
+  LINES TERMINATED BY '\n'
+STORED AS TEXTFILE
+LOCATION 's3://aistdev/emr/outputs/news20b_arow_model1';
+
+insert overwrite table news20b_arow_model1
+select 
+ feature,
+ cast(voted_avg(weight) as float) as weight
+from 
+ (select 
+     train_arow(addBias(features),label) as (feature,weight)
+  from 
+     news20b_train_x3
+ ) t 
+group by feature;
+```
+
+## prediction
+```sql
+create or replace view news20b_arow_predict1 
+as
+select
+  t.rowid, 
+  sum(m.weight * t.value) as total_weight,
+  case when sum(m.weight * t.value) > 0.0 then 1 else -1 end as label
+from 
+  news20b_test_exploded t LEFT OUTER JOIN
+  news20b_arow_model1 m ON (t.feature = m.feature)
+group by
+  t.rowid;
+```
+
+## evaluation
+```sql
+create or replace view news20b_arow_submit1 as
+select 
+  t.rowid, 
+  t.label as actual, 
+  pd.label as predicted
+from 
+  news20b_test t JOIN news20b_arow_predict1 pd 
+    on (t.rowid = pd.rowid);
+```
+
+```sql
+select count(1)/4996 from news20b_arow_submit1 
+where actual == predicted;
+```
+> 0.9659727782225781
+
+## Cleaning
+
+```sql
+drop table news20b_arow_model1;
+drop view news20b_arow_predict1;
+drop view news20b_arow_submit1;
+```
