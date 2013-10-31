@@ -8,7 +8,7 @@ Lunch EMR with hive in an interactive mode.
 ```sh
 mkdir tmp
 cd tmp
-wget https://github.com/myui/hivemall/raw/master/target/hivemall.jar https://github.com/myui/hivemall/raw/master/scripts/ddl/define-all.hive
+wget --no-check-certificate https://github.com/myui/hivemall/raw/master/target/hivemall.jar https://github.com/myui/hivemall/raw/master/scripts/ddl/define-all.hive
 cd ~
 hive
 ```
