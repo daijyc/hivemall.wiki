@@ -16,7 +16,8 @@ _I'm usually lunching EMR instances using cheap Spot instance as follows:_
  --enable-debugging --log-uri s3n://aistdev/emr/logs \
  --bootstrap-action s3://elasticmapreduce/bootstrap-actions/install-ganglia
 ```
-_Or, lunch EMR instances using the EMR GUI wizard. To use YARN instead of old Hadoop, specify "--ami-version 3.0.0"._
+_Or, lunch EMR instances using the EMR GUI wizard. To use YARN instead of old Hadoop, specify "--ami-version 3.0.0"._  
+_Hivemall works on both old Hadoop and YARN._
 
 ## Data preparation
 ```sh
