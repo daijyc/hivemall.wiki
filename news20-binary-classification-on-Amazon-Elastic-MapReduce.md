@@ -3,8 +3,7 @@ Learn how to use Hive with Elastic MapReduce (EMR).
 http://docs.aws.amazon.com/ElasticMapReduce/latest/DeveloperGuide/emr-hive.html
 
 Lunch EMR with hive in an interactive mode.
-
-_I'm usually lunching EMR instances using cheap Spot instance as follows:_
+I'm usually lunching EMR instances with cheap Spot instances through [CLI](http://aws.amazon.com/developertools/2264) as follows:
 ```
 ./elastic-mapreduce --create --alive \
  --name "Hive cluster" \
