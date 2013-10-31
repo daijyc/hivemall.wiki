@@ -28,6 +28,8 @@ cd ~
 hive
 ```
 
+Put training and test data in a TSV format on Amazon S3 and create ${s3bucket}/emr/outputs for outputs.
+
 ```sql
 create database news20;
 use news20;
