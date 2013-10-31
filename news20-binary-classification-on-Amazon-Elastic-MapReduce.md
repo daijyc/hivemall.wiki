@@ -12,7 +12,7 @@ I'm usually lunching EMR instances with cheap Spot instances through [CLI](http:
  --ami-version latest \
  --instance-group master --instance-type m1.medium --instance-count 1 --bid-price 0.175 \
  --instance-group core --instance-type m1.large --instance-count 3 --bid-price 0.35 \
- --enable-debugging --log-uri s3n://aistdev/emr/logs \
+ --enable-debugging --log-uri s3n://${s3bucket}/emr/logs \
  --bootstrap-action s3://elasticmapreduce/bootstrap-actions/install-ganglia
 ```
 _To use YARN instead of old Hadoop, specify "--ami-version 3.0.0". Hivemall works on both old Hadoop and YARN._
