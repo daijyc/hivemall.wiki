@@ -15,7 +15,7 @@ I'm usually lunching EMR instances with cheap Spot instances through [CLI client
  --enable-debugging --log-uri s3n://${s3bucket}/emr/logs \
  --bootstrap-action s3://elasticmapreduce/bootstrap-actions/install-ganglia
 ```
-_To use YARN instead of old Hadoop, specify "--ami-version 3.0.0". Hivemall works on both old Hadoop and YARN._
+_To use YARN instead of old Hadoop, specify "[--ami-version 3.0.0](http://docs.aws.amazon.com/ElasticMapReduce/latest/DeveloperGuide/emr-plan-ami.html#ami-versions-supported)". Hivemall works on both old Hadoop and YARN._
 
 Or, lunch EMR instances using the EMR GUI wizard.
 ![emr-wizard](https://dl.dropboxusercontent.com/u/13123103/emr-wizard.png)
