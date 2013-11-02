@@ -7,7 +7,7 @@ Before launching an EMR job,
 * create ${s3bucket}/emr/logs for logging
 * put [emr_hivemall_bootstrap.sh](https://raw.github.com/myui/hivemall/master/scripts/misc/emr_hivemall_bootstrap.sh) on ${s3bucket}/emr/conf
 
-Lunch EMR with hive in an interactive mode.
+Then, lunch an EMR job with hive in an interactive mode.
 I'm usually lunching EMR instances with cheap Spot instances through [CLI client](http://aws.amazon.com/developertools/2264) as follows:
 ```
 ./elastic-mapreduce --create --alive \
@@ -25,7 +25,7 @@ I'm usually lunching EMR instances with cheap Spot instances through [CLI client
 ```
 _To use YARN instead of old Hadoop, specify "[--ami-version 3.0.0](http://docs.aws.amazon.com/ElasticMapReduce/latest/DeveloperGuide/emr-plan-ami.html#ami-versions-supported)". Hivemall works on both old Hadoop and YARN._
 
-Or, lunch EMR instances using the EMR GUI wizard.
+Or, lunch an interactive EMR job using the EMR GUI wizard.
 ![emr-wizard](https://dl.dropboxusercontent.com/u/13123103/emr-wizard.png)
 
 ## Data preparation
