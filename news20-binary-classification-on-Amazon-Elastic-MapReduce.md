@@ -30,7 +30,7 @@ Or, lunch an interactive EMR job using the EMR GUI wizard.
 
 ## Data preparation
 
-Put training and test data in a TSV format on Amazon S3 e.g., on ${s3bucket}/datasets/news20b/[train|test].
+Put training and test data in a TSV format on Amazon S3, e.g., on ${s3bucket}/datasets/news20b/[train|test].
 
 ```sql
 create database news20;
