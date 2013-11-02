@@ -26,6 +26,7 @@ _To use YARN instead of old Hadoop, specify "[--ami-version 3.0.0](http://docs.a
 
 Or, lunch an interactive EMR job using the EMR GUI wizard.
 ![emr-wizard](https://dl.dropboxusercontent.com/u/13123103/emr-wizard.png)
+![emr-bootstrap](https://dl.dropboxusercontent.com/u/13123103/emr-bootstrap.png)
 
 ## Data preparation
 
