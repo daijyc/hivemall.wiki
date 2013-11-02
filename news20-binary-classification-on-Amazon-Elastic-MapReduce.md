@@ -2,6 +2,11 @@
 Learn how to use Hive with Elastic MapReduce (EMR).  
 http://docs.aws.amazon.com/ElasticMapReduce/latest/DeveloperGuide/emr-hive.html
 
+Before launching an EMR job, 
+* create ${s3bucket}/emr/outputs for outputs
+* create ${s3bucket}/emr/logs for logging
+* put [emr_hivemall_bootstrap.sh](https://raw.github.com/myui/hivemall/master/scripts/misc/emr_hivemall_bootstrap.sh) on ${s3bucket}/emr/conf
+
 Lunch EMR with hive in an interactive mode.
 I'm usually lunching EMR instances with cheap Spot instances through [CLI client](http://aws.amazon.com/developertools/2264) as follows:
 ```
@@ -13,7 +18,10 @@ I'm usually lunching EMR instances with cheap Spot instances through [CLI client
  --instance-group master --instance-type m1.medium --instance-count 1 --bid-price 0.175 \
  --instance-group core --instance-type m1.large --instance-count 3 --bid-price 0.35 \
  --enable-debugging --log-uri s3n://${s3bucket}/emr/logs \
- --bootstrap-action s3://elasticmapreduce/bootstrap-actions/install-ganglia
+ --bootstrap-action s3://elasticmapreduce/bootstrap-actions/run-if \
+   --args "instance.isMaster=true,s3://${s3bucket}/emr/conf/emr_hivemall_bootstrap.sh" --bootstrap-name "hivemall setup"
+ --bootstrap-action s3://elasticmapreduce/bootstrap-actions/install-ganglia \
+   --bootstrap-name "install ganglia"
 ```
 _To use YARN instead of old Hadoop, specify "[--ami-version 3.0.0](http://docs.aws.amazon.com/ElasticMapReduce/latest/DeveloperGuide/emr-plan-ami.html#ami-versions-supported)". Hivemall works on both old Hadoop and YARN._
 
@@ -21,15 +29,8 @@ Or, lunch EMR instances using the EMR GUI wizard.
 ![emr-wizard](https://dl.dropboxusercontent.com/u/13123103/emr-wizard.png)
 
 ## Data preparation
-```sh
-mkdir tmp
-cd tmp
-wget --no-check-certificate https://github.com/myui/hivemall/raw/master/target/hivemall.jar https://github.com/myui/hivemall/raw/master/scripts/ddl/define-all.hive
-cd ~
-hive
-```
 
-Put training and test data in a TSV format on Amazon S3 and create ${s3bucket}/emr/outputs for outputs.
+Put training and test data in a TSV format on Amazon S3 e.g., on ${s3bucket}/datasets/news20b/[train|test].
 
 ```sql
 create database news20;
