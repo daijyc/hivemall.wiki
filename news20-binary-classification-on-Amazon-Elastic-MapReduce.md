@@ -20,8 +20,7 @@ I'm usually lunching EMR instances with cheap Spot instances through [CLI client
  --enable-debugging --log-uri s3n://${s3bucket}/emr/logs \
  --bootstrap-action s3://elasticmapreduce/bootstrap-actions/run-if \
    --args "instance.isMaster=true,s3://${s3bucket}/emr/conf/emr_hivemall_bootstrap.sh" --bootstrap-name "hivemall setup"
- --bootstrap-action s3://elasticmapreduce/bootstrap-actions/install-ganglia \
-   --bootstrap-name "install ganglia"
+ --bootstrap-action s3://elasticmapreduce/bootstrap-actions/install-ganglia --bootstrap-name "install ganglia"
 ```
 _To use YARN instead of old Hadoop, specify "[--ami-version 3.0.0](http://docs.aws.amazon.com/ElasticMapReduce/latest/DeveloperGuide/emr-plan-ami.html#ami-versions-supported)". Hivemall works on both old Hadoop and YARN._
 
