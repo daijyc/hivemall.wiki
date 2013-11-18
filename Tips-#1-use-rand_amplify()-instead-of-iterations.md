@@ -75,7 +75,7 @@ from
 ```
 
 The training query is executed as follows:
-![Random amplify](https://dl.dropboxusercontent.com/u/13123103/hivemall/randamplify.png)
+![Random amplify](https://dl.dropboxusercontent.com/u/13123103/hivemall/randamplify.png)  
 [Here](https://dl.dropboxusercontent.com/u/13123103/hivemall/randamplify_plan.txt) is the actual query plan.
 
 The map-local multiplication and shuffling has no bottleneck in the merge phase and the query is efficiently executed within a single MapReduce job.
