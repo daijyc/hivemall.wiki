@@ -87,4 +87,4 @@ Using *rand_amplify* results in a better AUC (0.742781) in [this](https://github
 ---
 # Conclusion
 
-We recommend users to use *amplify()* for small training inputs and to use *rand_amplify()* for large training inputs.
+We recommend users to use *amplify()* for small training inputs and to use *rand_amplify()* for large training inputs to get a better accuracy in a reasonable training time.
