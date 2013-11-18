@@ -61,7 +61,6 @@ When the training table is so large that involves 100 Map tasks, the merge opera
 
 To deal with large training data, Hivemall provides **rand_amplify** UDTF that randomly shuffles input rows in a Map task.
 The rand_amplify UDTF outputs rows in a random order when the local buffer specified by ${shufflebuffersize} is filled.
-The rand_amplify UDTF outputs rows in a random order when the local buffer specified by ${shufflebuffersize} is filled.
 
 With rand_amplify(), the view definition of training_x3 becomes as follows:
 ```sql
