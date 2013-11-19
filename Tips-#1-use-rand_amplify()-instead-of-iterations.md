@@ -84,7 +84,7 @@ The map-local multiplication and shuffling has no bottleneck in the merge phase 
 
 ![rand_amplify elapsed ](https://dl.dropboxusercontent.com/u/13123103/hivemall/randamplify_elapsed.png)
 
-Using *rand_amplify* results in a better AUC (0.742781) in [this](https://github.com/myui/hivemall/wiki/KDDCup-2012-track-2-CTR-prediction-(regression\)) example.
+Using *rand_amplify* results in a better AUC (0.743392) in [this](https://github.com/myui/hivemall/wiki/KDDCup-2012-track-2-CTR-prediction-(regression\)) example.
 
 ---
 # Conclusion
