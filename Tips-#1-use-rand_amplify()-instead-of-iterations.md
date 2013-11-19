@@ -90,3 +90,9 @@ Using *rand_amplify* results in a better AUC (0.743392) in [this](https://github
 # Conclusion
 
 We recommend users to use *amplify()* for small training inputs and to use *rand_amplify()* for large training inputs to get a better accuracy in a reasonable training time.
+
+| Method     | ELAPSED TIME (sec) | AUC |
+|:-----------|--------------------|----:|
+| Plain | 89.718 | 0.734805 |
+| amplifier+clustered by | 479.855  | 0.746214 |
+| rand_amplifier | 116.424 | 0.743392 |
