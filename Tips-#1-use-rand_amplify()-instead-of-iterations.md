@@ -52,7 +52,7 @@ The above query is executed by 2 MapReduce jobs as shown below:
 Using *trainning_x3*  instead of the plain training table results in higher and better AUC (0.746214) in [this](https://github.com/myui/hivemall/wiki/KDDCup-2012-track-2-CTR-prediction-(regression\)) example.
 
 A problem in amplify() is that the shuffle (copy) and merge phase of the stage 1 could become a bottleneck.
-When the training table is so large that involves 100 Map tasks, the merge operator needs to at least 100 files by (external) merge sort! 
+When the training table is so large that involves 100 Map tasks, the merge operator needs to merge at least 100 files by (external) merge sort! 
 
 Note that the actual bottleneck is not M/R iterations but shuffling training instance. Iteration without shuffling (as in [the Spark example](http://spark.incubator.apache.org/examples.html)) causes very slow convergence and results in requiring more iterations. Shuffling cannot be avoided even in iterative MapReduce variants.
 
