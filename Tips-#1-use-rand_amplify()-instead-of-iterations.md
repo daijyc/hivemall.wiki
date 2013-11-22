@@ -1,7 +1,7 @@
 Iterations are mandatory in machine learning (e.g., in [stochastic gradient descent](http://en.wikipedia.org/wiki/Stochastic_gradient_descent)) to get good prediction models.  
 However, MapReduce is known to be not suited for iterative algorithms.  
 
-In this example, we show how Hivemall deal with this problem.
+In this example, we show how Hivemall deals with this problem.
 
 ---
 # Amplify training examples in Map phase and shuffle them in Reduce phase
