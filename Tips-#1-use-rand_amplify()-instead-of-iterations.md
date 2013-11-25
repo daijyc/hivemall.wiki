@@ -2,7 +2,7 @@ Iterations are mandatory in machine learning (e.g., in [stochastic gradient desc
 However, MapReduce is known to be not suited for iterative algorithms because IN/OUT of each MapReduce job is through HDFS.
 
 In this example, we show how Hivemall deals with this problem.  
-WARNING: rand_amplify() is supported in v0.2-beta1 and later.
+**WARNING**: rand_amplify() is supported in v0.2-beta1 and later.
 
 ---
 # Amplify training examples in Map phase and shuffle them in Reduce phase
