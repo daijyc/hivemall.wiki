@@ -31,6 +31,9 @@ select count(1) from testing_raw where logged_in = 1 and label != "normal."
 > 11031
 ```
 
+---
+## Modification to the dataset
+
 ```sql
 create or replace view training_raw_norm
 as 
