@@ -55,17 +55,24 @@ Create external table news20b_test (
 ) ROW FORMAT DELIMITED FIELDS TERMINATED BY '\t' COLLECTION ITEMS TERMINATED BY ","
 STORED AS TEXTFILE LOCATION 's3n://${s3bucket}/datasets/news20b/test';
 
+-- create or replace view news20b_train_x3
+-- as
+-- select 
+--  * 
+-- from (
+-- select
+--   amplify(3, *) as (rowid, label, features)
+-- from  
+--   news20b_train 
+-- ) t
+-- CLUSTER BY CAST(rand(47) * 100 as INT), CAST(rand(49) * 100 as INT), CAST(rand(50) * 100 as INT);
+
 create or replace view news20b_train_x3
 as
-select 
-  * 
-from (
 select
-   amplify(3, *) as (rowid, label, features)
+   rand_amplify(3, 1000, *) as (rowid, label, features)
 from  
-   news20b_train 
-) t
-CLUSTER BY CAST(rand(47) * 100 as INT), CAST(rand(49) * 100 as INT), CAST(rand(50) * 100 as INT);
+   news20b_train;
 
 create table news20b_test_exploded as
 select 
