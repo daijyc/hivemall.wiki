@@ -39,6 +39,8 @@ use news20;
 add jar ./tmp/hivemall.jar;
 source ./tmp/define-all.hive;
 
+set hivevar:s3bucket=YOUR_BUCKET_NAME;
+
 Create external table news20b_train (
   rowid int,
   label int,
