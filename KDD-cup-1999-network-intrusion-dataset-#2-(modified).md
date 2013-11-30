@@ -1,4 +1,4 @@
-Get detail about dataset modification in the following paper [1].
+Get detail about the dataset modification of this example in the following paper [1].
 
 [1] Kenji Yamanishi, Jun-Ichi Takeuchi, Graham Williams, and Peter Milne. "On-line unsupervised outlier detection using finite mixtures with discounting learning algorithms", In Proc. KDD, pp.320-324, 2000.
 
