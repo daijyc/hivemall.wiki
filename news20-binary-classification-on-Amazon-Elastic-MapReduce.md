@@ -178,7 +178,3 @@ We recommended users to use m1.xlarge running Hivemall on EMR as follows.
  --availability-zone ap-northeast-1a
 ```
 Using spot instance for core/task instance groups is the best way to save your money.
-```
-SET mapred.max.split.size=134217728;
-```
-is also 
