@@ -153,3 +153,27 @@ drop table news20b_arow_model1;
 drop view news20b_arow_predict1;
 drop view news20b_arow_submit1;
 ```
+
+---
+## Tips
+
+We recommended users to use m1.xlarge running Hivemall on EMR. We are using EMR using spot instance for core/task instance group as follows.
+```
+./elastic-mapreduce --create --alive \
+ --name "Hive cluster" \
+ --hive-interactive --hive-versions latest \
+ --ami-version latest \
+ --instance-group master --instance-type m1.xlarge --instance-count 1 \
+ --instance-group core --instance-type m1.xlarge --instance-count 8 --bid-price 0.7 \
+ --instance-group task --instance-type m1.xlarge --instance-count 2 --bid-price 0.7 \
+ --enable-debugging --log-uri s3://mybucket/emr/logs \
+ --bootstrap-action s3://elasticmapreduce/bootstrap-actions/configure-hadoop \
+   --args "-m,mapred.child.java.opts=-Xmx1280m,-m,mapred.tasktracker.map.tasks.maximum=7,-m,mapred.taskt\
+racker.reduce.tasks.maximum=3" \
+ --bootstrap-action s3://elasticmapreduce/bootstrap-actions/run-if \
+   --args "instance.isMaster=true,s3://mybucket/emr/conf/emr_hivemall_bootstrap.sh" \
+   --bootstrap-name "hivemall setup" \
+ --bootstrap-action s3://elasticmapreduce/bootstrap-actions/install-ganglia \
+   --bootstrap-name "install ganglia" \
+ --availability-zone ap-northeast-1a
+```
