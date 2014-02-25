@@ -40,6 +40,7 @@ add jar ./tmp/hivemall.jar;
 source ./tmp/define-all.hive;
 
 set hivevar:s3bucket=YOUR_BUCKET_NAME;
+-- set mapred.max.split.size=134217728; -- Recommended for most setting
 
 Create external table news20b_train (
   rowid int,
@@ -177,3 +178,7 @@ We recommended users to use m1.xlarge running Hivemall on EMR as follows.
  --availability-zone ap-northeast-1a
 ```
 Using spot instance for core/task instance groups is the best way to save your money.
+```
+SET mapred.max.split.size=134217728;
+```
+is also 
