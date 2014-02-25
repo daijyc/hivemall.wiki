@@ -42,7 +42,7 @@ source ./tmp/define-all.hive;
 set hivevar:s3bucket=YOUR_BUCKET_NAME;
 
 -- The EMR default input split size is too large for Hivemall
--- set mapred.max.split.size=100663296; 
+-- set mapred.max.split.size=67108864; 
 
 Create external table news20b_train (
   rowid int,
