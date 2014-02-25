@@ -157,7 +157,7 @@ drop view news20b_arow_submit1;
 ---
 ## Tips
 
-We recommended users to use m1.xlarge running Hivemall on EMR. We are using EMR using spot instance for core/task instance group as follows.
+We recommended users to use m1.xlarge running Hivemall on EMR as follows.
 ```
 ./elastic-mapreduce --create --alive \
  --name "Hive cluster" \
@@ -176,3 +176,4 @@ We recommended users to use m1.xlarge running Hivemall on EMR. We are using EMR 
    --bootstrap-name "install ganglia" \
  --availability-zone ap-northeast-1a
 ```
+Using spot instance for core/task instance groups is the best way to save your money.
