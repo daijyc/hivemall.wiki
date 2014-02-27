@@ -168,7 +168,7 @@ We recommended users to use m1.xlarge running Hivemall on EMR as follows.
  --instance-group task --instance-type m1.xlarge --instance-count 2 --bid-price 0.7 \
  --enable-debugging --log-uri s3://mybucket/emr/logs \
  --bootstrap-action s3://elasticmapreduce/bootstrap-actions/configure-hadoop \
-   --args "-m,mapred.child.java.opts=-Xmx1536m,-m,mapred.tasktracker.map.tasks.maximum=7,-m,mapred.tasktracker.reduce.tasks.maximum=3" \
+   --args "-m,mapred.child.java.opts=-Xmx1536m,-m,mapred.tasktracker.map.tasks.maximum=7,-m,mapred.tasktracker.reduce.tasks.maximum=3,-c,fs.s3n.multipart.uploads.enable=true,-c,fs.s3n.multipart.uploads.split.size=67108864" \
  --bootstrap-action s3://elasticmapreduce/bootstrap-actions/run-if \
    --args "instance.isMaster=true,s3://mybucket/emr/conf/emr_hivemall_bootstrap.sh" \
    --bootstrap-name "hivemall setup" \
