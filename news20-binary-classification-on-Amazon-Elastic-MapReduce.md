@@ -41,7 +41,7 @@ source ./tmp/define-all.hive;
 
 set hivevar:s3bucket=YOUR_BUCKET_NAME;
 
--- default input split size is too large for Hivemall
+-- The default input split size is often too large for Hivemall
 set mapred.max.split.size=67108864;
 
 Create external table news20b_train (
