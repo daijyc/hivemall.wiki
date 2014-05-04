@@ -1,9 +1,15 @@
 Welcome to the hivemall wiki!
 
-# Tips
+# Basis
 
 * [Installation](https://github.com/myui/hivemall/wiki/Installation)
 * [Run Hivemall on Amazon Elastic MapReduce](https://github.com/myui/hivemall/wiki/news20-binary-classification-on-Amazon-Elastic-MapReduce)
+
+# Advanced topics
+
+* [Use rand_amplify() to get better prediction results](https://github.com/myui/hivemall/wiki/Tips-%231-use-rand_amplify()-instead-of-iterations)
+
+* [Ensemble learning for stable prediction](https://github.com/myui/hivemall/wiki/news20-multiclass-classification-%233-Ensemble-learning)
 
 # Binary Classification
 
@@ -13,10 +19,18 @@ Welcome to the hivemall wiki!
 
 ### news20 binary dataset 
 * [Data preparation](https://github.com/myui/hivemall/wiki/news20-binary-dataset)
-* [Perceptron, Passive Aggressive](https://github.com/myui/hivemall/wiki/news20-binary-classification-%231-(Perceptron-PA))
-* [CW, AROW, SCW](https://github.com/myui/hivemall/wiki/news20-binary-classification-%232-(CW,-AROW,-SCW))
+1. [Perceptron, Passive Aggressive](https://github.com/myui/hivemall/wiki/news20-binary-classification-%231-(Perceptron-PA))
+2. [CW, AROW, SCW](https://github.com/myui/hivemall/wiki/news20-binary-classification-%232-(CW,-AROW,-SCW))
 
 # Multiclass Classification
+
+### news20 multiclass classification
+* [Data preparation](https://github.com/myui/hivemall/wiki/news20-multiclass-dataset)
+* [Data preparation for one vs the rest classifiers](https://github.com/myui/hivemall/wiki/news20-multiclass-dataset-(preparation-for-one-vs-the-rest-classifiers))
+1. [PA](https://github.com/myui/hivemall/wiki/news20-multiclass-classification-%231-(PA))
+2. [CW, AROW, SCW](https://github.com/myui/hivemall/wiki/news20-multiclass-classification-%232-(CW,-AROW,-SCW))
+3. [Ensemble learning](https://github.com/myui/hivemall/wiki/news20-multiclass-classification-%233-Ensemble-learning)
+4. [one vs the rest classifier](https://github.com/myui/hivemall/wiki/news20-multiclass-classification-%234-one-vs-the-rest-classifier)
 
 # Regression
 
@@ -28,3 +42,7 @@ Welcome to the hivemall wiki!
 * [Data preparation](https://github.com/myui/hivemall/wiki/KDDCup-2012-track-2-CTR-prediction-dataset)
 * [Logistic Regression, Passive Aggressive](https://github.com/myui/hivemall/wiki/KDDCup-2012-track-2-CTR-prediction-(regression))
 
+# Recommendation
+
+### News20 related article recommendation
+[LSH/Minhash](https://github.com/myui/hivemall/wiki/Recommendation-using-Min-wise-LSH-(minhash))
