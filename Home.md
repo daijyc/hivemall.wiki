@@ -45,6 +45,7 @@ Welcome to the hivemall wiki!
 * [Data preparation](https://github.com/myui/hivemall/wiki/KDDCup-2012-track-2-CTR-prediction-dataset)
 
 1. [Logistic Regression, Passive Aggressive](https://github.com/myui/hivemall/wiki/KDDCup-2012-track-2-CTR-prediction-(regression))
+2. [Logistic Regression with Amplifier](https://github.com/myui/hivemall/wiki/Tips-%231-use-rand_amplify()-instead-of-iterations)
 
 # Recommendation
 
