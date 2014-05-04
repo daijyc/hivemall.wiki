@@ -27,11 +27,13 @@ Welcome to the hivemall wiki!
 
 ### news20 multiclass classification
 * [Data preparation](https://github.com/myui/hivemall/wiki/news20-multiclass-dataset)
-* [Data preparation for one vs the rest classifiers](https://github.com/myui/hivemall/wiki/news20-multiclass-dataset-(preparation-for-one-vs-the-rest-classifiers))
 
 1. [PA](https://github.com/myui/hivemall/wiki/news20-multiclass-classification-%231-(PA))
 2. [CW, AROW, SCW](https://github.com/myui/hivemall/wiki/news20-multiclass-classification-%232-(CW,-AROW,-SCW))
 3. [Ensemble learning](https://github.com/myui/hivemall/wiki/news20-multiclass-classification-%233-Ensemble-learning)
+
+* [Data preparation for one vs the rest classifiers](https://github.com/myui/hivemall/wiki/news20-multiclass-dataset-(preparation-for-one-vs-the-rest-classifiers))
+
 4. [one vs the rest classifier](https://github.com/myui/hivemall/wiki/news20-multiclass-classification-%234-one-vs-the-rest-classifier)
 
 # Regression
