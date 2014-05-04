@@ -8,7 +8,6 @@ Welcome to the hivemall wiki!
 # Advanced topics
 
 * [Use rand_amplify() to get better prediction results](https://github.com/myui/hivemall/wiki/Tips-%231-use-rand_amplify()-instead-of-iterations)
-
 * [Ensemble learning for stable prediction](https://github.com/myui/hivemall/wiki/news20-multiclass-classification-%233-Ensemble-learning)
 
 # Binary Classification
@@ -16,7 +15,7 @@ Welcome to the hivemall wiki!
 ### a9a binary classification
 * [Data preparation](https://github.com/myui/hivemall/wiki/a9a-binary-dataset)
 
-* [Logistic Regression](https://github.com/myui/hivemall/wiki/a9a-binary-classification-(logistic-regression-with-iterations))
+1. [Logistic Regression](https://github.com/myui/hivemall/wiki/a9a-binary-classification-(logistic-regression-with-iterations))
 
 ### news20 binary dataset 
 * [Data preparation](https://github.com/myui/hivemall/wiki/news20-binary-dataset)
@@ -40,14 +39,14 @@ Welcome to the hivemall wiki!
 ### E2006 tfidf regression 
 * [Data preparation](https://github.com/myui/hivemall/wiki/E2006-tfidf-regression-dataset)
 
-* [Passive Aggressive, AROW](https://github.com/myui/hivemall/wiki/E2006-tfidf-regression-evaluation-(PA,-AROW))
+1. [Passive Aggressive, AROW](https://github.com/myui/hivemall/wiki/E2006-tfidf-regression-evaluation-(PA,-AROW))
 
 ### KDDCup 2012 track 2 CTR prediction
 * [Data preparation](https://github.com/myui/hivemall/wiki/KDDCup-2012-track-2-CTR-prediction-dataset)
 
-* [Logistic Regression, Passive Aggressive](https://github.com/myui/hivemall/wiki/KDDCup-2012-track-2-CTR-prediction-(regression))
+1. [Logistic Regression, Passive Aggressive](https://github.com/myui/hivemall/wiki/KDDCup-2012-track-2-CTR-prediction-(regression))
 
 # Recommendation
 
-### News20 related article recommendation
+1. News20 related article recommendation
 [LSH/Minhash](https://github.com/myui/hivemall/wiki/Recommendation-using-Min-wise-LSH-(minhash))
