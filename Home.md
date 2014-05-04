@@ -48,5 +48,7 @@ Welcome to the hivemall wiki!
 
 # Recommendation
 
-1. News20 related article recommendation
-[LSH/Minhash](https://github.com/myui/hivemall/wiki/Recommendation-using-Min-wise-LSH-(minhash))
+### News20 multiclass related article recommendation
+* [Data preparation](https://github.com/myui/hivemall/wiki/news20-multiclass-dataset)
+
+1. [LSH/Minhash](https://github.com/myui/hivemall/wiki/Recommendation-using-Min-wise-LSH-(minhash))
