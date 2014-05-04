@@ -15,10 +15,12 @@ Welcome to the hivemall wiki!
 
 ### a9a binary classification
 * [Data preparation](https://github.com/myui/hivemall/wiki/a9a-binary-dataset)
+
 * [Logistic Regression](https://github.com/myui/hivemall/wiki/a9a-binary-classification-(logistic-regression-with-iterations))
 
 ### news20 binary dataset 
 * [Data preparation](https://github.com/myui/hivemall/wiki/news20-binary-dataset)
+
 1. [Perceptron, Passive Aggressive](https://github.com/myui/hivemall/wiki/news20-binary-classification-%231-(Perceptron-PA))
 2. [CW, AROW, SCW](https://github.com/myui/hivemall/wiki/news20-binary-classification-%232-(CW,-AROW,-SCW))
 
@@ -27,6 +29,7 @@ Welcome to the hivemall wiki!
 ### news20 multiclass classification
 * [Data preparation](https://github.com/myui/hivemall/wiki/news20-multiclass-dataset)
 * [Data preparation for one vs the rest classifiers](https://github.com/myui/hivemall/wiki/news20-multiclass-dataset-(preparation-for-one-vs-the-rest-classifiers))
+
 1. [PA](https://github.com/myui/hivemall/wiki/news20-multiclass-classification-%231-(PA))
 2. [CW, AROW, SCW](https://github.com/myui/hivemall/wiki/news20-multiclass-classification-%232-(CW,-AROW,-SCW))
 3. [Ensemble learning](https://github.com/myui/hivemall/wiki/news20-multiclass-classification-%233-Ensemble-learning)
@@ -36,10 +39,12 @@ Welcome to the hivemall wiki!
 
 ### E2006 tfidf regression 
 * [Data preparation](https://github.com/myui/hivemall/wiki/E2006-tfidf-regression-dataset)
+
 * [Passive Aggressive, AROW](https://github.com/myui/hivemall/wiki/E2006-tfidf-regression-evaluation-(PA,-AROW))
 
 ### KDDCup 2012 track 2 CTR prediction
 * [Data preparation](https://github.com/myui/hivemall/wiki/KDDCup-2012-track-2-CTR-prediction-dataset)
+
 * [Logistic Regression, Passive Aggressive](https://github.com/myui/hivemall/wiki/KDDCup-2012-track-2-CTR-prediction-(regression))
 
 # Recommendation
