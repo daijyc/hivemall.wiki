@@ -8,8 +8,6 @@ Welcome to the hivemall wiki!
 
 * [Use rand_amplify() to get better prediction results](https://github.com/myui/hivemall/wiki/Tips-%231-use-rand_amplify()-instead-of-iterations)
 * [Ensemble learning for stable prediction](https://github.com/myui/hivemall/wiki/news20-multiclass-classification-%233-Ensemble-learning)
-
-
 * [Run Hivemall on Amazon Elastic MapReduce](https://github.com/myui/hivemall/wiki/news20-binary-classification-on-Amazon-Elastic-MapReduce)
 
 # Binary Classification
