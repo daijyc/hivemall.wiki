@@ -81,10 +81,10 @@ from
 ORDER BY
   similarity DESC
 limit ${topn};
+```
 
 > Time taken: 24.335 seconds
 
-```
 |rowid  | similarity |
 |:------|-----------:|
 | 12902 | 0.47759432 |
