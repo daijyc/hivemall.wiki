@@ -38,8 +38,10 @@ from
   news20_cluster
   LATERAL VIEW explode(rowids) t AS rowid;
 
+create table news20_similar_articles
+as
 select
-  l.rowid as article,
+  l.rowid,
   collect_set(r.rowid) as related_articles
 from
   news20_assign l 
