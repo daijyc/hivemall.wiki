@@ -24,7 +24,8 @@ from (
     news20mc_train
 ) t
 group by clusterId
--- having size(rowids) > ${min_cluster_size};
+-- having size(rowids) > ${min_cluster_size}
+;
 ```
 
 # Get recommendations
