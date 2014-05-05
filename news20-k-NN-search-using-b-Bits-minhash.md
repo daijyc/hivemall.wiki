@@ -1,3 +1,4 @@
+# Create a signature for each article
 ```sql
 create table new20mc_with_signature
 as
@@ -8,6 +9,7 @@ from
   news20mc_train;
 ```
 
+# kNN brute-force search using b-Bit minhash
 ```sql
 set hivevar:topn=10;
 
