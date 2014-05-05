@@ -19,7 +19,7 @@ select
   collect_set(rowid) as rowids
 from (
   select 
-    minhash_c(rowid, features) as (clusterId, rowid)
+    minhash(rowid, features) as (clusterId, rowid)
   from 
     news20mc_train
 ) t
