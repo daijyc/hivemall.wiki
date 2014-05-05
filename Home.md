@@ -60,3 +60,4 @@ Welcome to the hivemall wiki!
 * [Data preparation](https://github.com/myui/hivemall/wiki/news20-multiclass-dataset)
 
 1. [LSH/Minhash and Brute-Force Search](https://github.com/myui/hivemall/wiki/news20-Nearest-Neighbor-(kNN)-Search)
+2. [kNN search using b-Bits Minhash](https://github.com/myui/hivemall/wiki/news20-k-NN-search-using-b-Bits-minhash)
