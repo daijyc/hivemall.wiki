@@ -17,7 +17,7 @@ Welcome to the hivemall wiki!
 
 1. [Logistic Regression](https://github.com/myui/hivemall/wiki/a9a-binary-classification-(logistic-regression-with-iterations))
 
-### news20 binary dataset 
+### news20 binary classification
 * [Data preparation](https://github.com/myui/hivemall/wiki/news20-binary-dataset)
 
 1. [Perceptron, Passive Aggressive](https://github.com/myui/hivemall/wiki/news20-binary-classification-%231-(Perceptron-PA))
