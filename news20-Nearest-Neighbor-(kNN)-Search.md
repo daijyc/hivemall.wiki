@@ -53,6 +53,9 @@ order by
   similarity DESC
 limit ${topn};
 ```
+
+> Time taken: 22.161 seconds
+
 |rowid  | similarity |
 |:------|-----------:|
 | 2182  | 0.21697778  |
@@ -78,6 +81,9 @@ from
 ORDER BY
   similarity DESC
 limit ${topn};
+
+> Time taken: 24.335 seconds
+
 ```
 |rowid  | similarity |
 |:------|-----------:|
