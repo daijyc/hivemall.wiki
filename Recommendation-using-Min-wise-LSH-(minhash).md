@@ -10,7 +10,7 @@ source ./tmp/define-all.hive;
 
 # Extract clusters
 ```sql
-set hivevar:min_cluster_size=5;
+--set hivevar:min_cluster_size=5;
 
 create or replace view news20_cluster
 as
@@ -24,7 +24,7 @@ from (
     news20mc_train
 ) t
 group by clusterId
-having size(rowids) > ${min_cluster_size};
+-- having size(rowids) > ${min_cluster_size};
 ```
 
 # Get recommendations
