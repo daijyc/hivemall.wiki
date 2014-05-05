@@ -53,3 +53,10 @@ Welcome to the hivemall wiki!
 * [Data preparation](https://github.com/myui/hivemall/wiki/news20-multiclass-dataset)
 
 1. [LSH/Minhash](https://github.com/myui/hivemall/wiki/Recommendation-using-Min-wise-LSH-(minhash))
+
+# Nearest Neighbor
+
+### News20 multiclass similar article search
+* [Data preparation](https://github.com/myui/hivemall/wiki/news20-multiclass-dataset)
+
+1. [LSH/Minhash](https://github.com/myui/hivemall/wiki/news20-Nearest-Neighbor-(kNN)-Search)
