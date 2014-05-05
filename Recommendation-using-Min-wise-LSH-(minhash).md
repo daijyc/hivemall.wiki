@@ -1,3 +1,5 @@
+List related (similar) articles for each article.
+
 # Preparation
 ```sql
 delete jar ./tmp/hivemall.jar;
