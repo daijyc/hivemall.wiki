@@ -103,7 +103,7 @@ as
 select 
   r.*, 
   m.title as m_title,
-  m.genres as m_genres, 
+  concat_ws('|',sort_array(m.genres)) as m_genres, 
   u.gender as u_gender,
   u.age as u_age,
   u.occupation as u_occupation,
@@ -121,7 +121,7 @@ movieid                 int                     None
 rating                  int                     None
 tstamp                  string                  None
 m_title                 string                  None
-m_genres                array<string>           None
+m_genres                string                  None
 u_gender                string                  None
 u_age                   int                     None
 u_occupation            int                     None
