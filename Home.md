@@ -54,6 +54,11 @@ Welcome to the hivemall wiki!
 
 1. [LSH/Minhash](https://github.com/myui/hivemall/wiki/Recommendation-using-Min-wise-LSH-(minhash))
 
+### MovieLens movie recommendation
+* [Data preparation](https://github.com/myui/hivemall/wiki/MovieLens-Dataset)
+
+1. to appear
+
 # Nearest Neighbor
 
 ### News20 multiclass similar article search
