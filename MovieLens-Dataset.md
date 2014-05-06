@@ -113,3 +113,17 @@ from
   JOIN movies m ON (r.movieid = m.movieid)
   JOIN users u ON (r.userid = u.userid);
 ```
+
+hive> desc rating_full;
+```
+userid                  int                     None
+movieid                 int                     None
+rating                  int                     None
+tstamp                  string                  None
+m_title                 string                  None
+m_genres                array<string>           None
+u_gender                string                  None
+u_age                   int                     None
+u_occupation            int                     None
+u_zipcode               string                  None
+```
