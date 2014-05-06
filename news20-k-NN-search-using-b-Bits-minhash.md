@@ -16,7 +16,7 @@ set hivevar:topn=10;
 select
   t1.rowid, 
   jaccard(t1.signature, q1.signature,128) as similarity
---  , popcnt(t1.signature, q1.signature) as bitmatches
+--  , popcnt(t1.signature, q1.signature) as popcnt
 from
   new20mc_with_signature t1 
   CROSS JOIN 
@@ -26,7 +26,7 @@ order by
 limit ${topn};
 ```
 
-|rowid  | similarity | bitmatches |
+|rowid  | similarity | popcnt |
 |:------|------------|-------:|
 | 11952 | 0.390625   | 41 |
 | 10748 | 0.359375   | 41 |
