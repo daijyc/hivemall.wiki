@@ -26,7 +26,7 @@ order by
 limit ${topn};
 ```
 
-|rowid  | similarity | popcnt |
+|rowid  | similarity | bitmatches |
 |:------|------------|-------:|
 | 11952 | 0.390625   | 41 |
 | 10748 | 0.359375   | 41 |
