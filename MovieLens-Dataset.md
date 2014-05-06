@@ -79,6 +79,21 @@ FIELDS TERMINATED BY '#'
 STORED AS TEXTFILE
 LOCATION '/dataset/movielens/users';
 
+CREATE TABLE rating_full
+as
+select 
+  r.*, 
+  m.title as m_title,
+  m.genres as m_genres, 
+  u.gender as u_gender,
+  u.age as u_age,
+  u.occupation as u_occupation,
+  u.zipcode as u_zipcode
+from
+  ratings r 
+  JOIN movies m ON (r.movieid = m.movieid)
+  JOIN users u ON (r.userid = u.userid);
+
 CREATE EXTERNAL TABLE occupations (
   id INT,
   occupation STRING
