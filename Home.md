@@ -1,5 +1,6 @@
 Welcome to the hivemall wiki!
 
+![logo](https://raw.github.com/myui/hivemall/master/resources/hivemall-logo_s.png "Hivemall's cute(!?) logo")
 # Basis
 
 * [Installation](https://github.com/myui/hivemall/wiki/Installation)
