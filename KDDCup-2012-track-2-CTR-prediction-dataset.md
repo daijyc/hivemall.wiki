@@ -178,13 +178,13 @@ from
 ) t1
 ) t2;
 
-create table training_rcfile (
+## Compressing large training tables
+
+create table training_orcfile (
  rowid bigint,
  label float,
  features array<int>
-) 
-ROW FORMAT SERDE "org.apache.hadoop.hive.serde2.columnar.ColumnarSerDe"
-STORED AS RCFile;
+) STORED AS orc tblproperties ("orc.compress"="SNAPPY");
 ```
 _Caution: Joining between training table and user table takes a long time. Consider not to use gender and age and avoid joins if your Hadoop cluster is small._
 
@@ -193,11 +193,10 @@ _Caution: Joining between training table and user table takes a long time. Consi
 ```sql
 add file /tmp/kddconv.awk;
 
-SET hive.exec.compress.output=true;
--- SET hive.io.rcfile.record.buffer.size=33554432;
 -- SET mapred.reduce.tasks=64;
+_Caution: We recommend you to set "mapred.reduce.tasks" for partitioning the training_orcfile table into pieces._
 
-INSERT OVERWRITE TABLE training_rcfile 
+INSERT OVERWRITE TABLE training_orcfile 
 select transform(*) 
   ROW FORMAT DELIMITED
      FIELDS TERMINATED BY "\t"
@@ -211,8 +210,7 @@ using 'gawk -f kddconv.awk'
 from training2
 CLUSTER BY CAST(rand(47) * 100 as INT), CAST(rand(49) * 100 as INT), CAST(rand(50) * 100 as INT);
 
-SET hive.exec.compress.output=false;
-SET mapred.reduce.tasks=-1;
+-- SET mapred.reduce.tasks=-1;
 
 create table testing_exploded as
 select 
@@ -222,4 +220,3 @@ from
   testing2 
   LATERAL VIEW explode(features) t AS feature;
 ```
-_Caution: We recommend you to set "mapred.reduce.tasks" in the above example._
