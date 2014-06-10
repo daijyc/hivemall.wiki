@@ -112,6 +112,9 @@ hadoop fs -put titleid_tokensid.txt /kddcup2012/track2/title/tokensid.tsv
 hadoop fs -put descriptionid_tokensid.txt /kddcup2012/track2/description/tokensid.tsv
 ```
 
+## Converting feature representation by feature hashing
+http://en.wikipedia.org/wiki/Feature_hashing
+
 ```sql
 create or replace view training2 as
 select
