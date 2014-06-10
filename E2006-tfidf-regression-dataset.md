@@ -42,6 +42,15 @@ STORED AS TEXTFILE LOCATION '/dataset/E2006-tfidf/test';
 
 hadoop fs -put E2006.train.tsv /dataset/E2006-tfidf/train
 hadoop fs -put E2006.test.tsv /dataset/E2006-tfidf/test
+
+create table e2006tfidf_test_exploded as
+select 
+  rowid,
+  target,
+  split(feature,":")[0] as feature,
+  cast(split(feature,":")[1] as float) as value
+from 
+  e2006tfidf_test LATERAL VIEW explode(addBias(features)) t AS feature;
 ```
 
 ## Feature Scaling
@@ -81,13 +90,4 @@ select amplify(${xtimes}, *) as (rowid, target, features) from e2006tfidf_train
 ) t
 CLUSTER BY CAST(rand(47) * 100 as INT), CAST(rand(49) * 100 as INT), CAST(rand(50) * 100 as INT);
 -- set mapred.reduce.tasks=-1;
-
-create table e2006tfidf_test_exploded as
-select 
-  rowid,
-  target,
-  split(feature,":")[0] as feature,
-  cast(split(feature,":")[1] as float) as value
-from 
-  e2006tfidf_test LATERAL VIEW explode(addBias(features)) t AS feature;
 ```
