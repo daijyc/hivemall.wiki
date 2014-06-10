@@ -194,7 +194,6 @@ _Caution: Joining between training table and user table takes a long time. Consi
 add file /tmp/kddconv.awk;
 
 -- SET mapred.reduce.tasks=64;
-_Caution: We recommend you to set "mapred.reduce.tasks" for partitioning the training_orcfile table into pieces._
 
 INSERT OVERWRITE TABLE training_orcfile 
 select transform(*) 
@@ -220,3 +219,4 @@ from
   testing2 
   LATERAL VIEW explode(features) t AS feature;
 ```
+_Caution: We recommend you to set "mapred.reduce.tasks" in the above example to partition the training_orcfile table into pieces._
