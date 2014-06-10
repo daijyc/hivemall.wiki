@@ -44,6 +44,8 @@ hadoop fs -put E2006.train.tsv /dataset/E2006-tfidf/train
 hadoop fs -put E2006.test.tsv /dataset/E2006-tfidf/test
 ```
 
+## Feature Scaling
+http://en.wikipedia.org/wiki/Feature_scaling#Rescaling
 ```
 select min(target), max(target)
 from (
