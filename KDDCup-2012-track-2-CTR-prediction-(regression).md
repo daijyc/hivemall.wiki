@@ -37,7 +37,7 @@ from
  (select 
      logress(features,label, "-total_steps ${total_steps}") as (feature,weight)
   from 
-     training_rcfile
+     training_orcfile
  ) t 
 group by feature;
 ```
@@ -96,7 +96,7 @@ from
  (select 
      pa1a_regress(features,label) as (feature,weight)
   from 
-     training_rcfile
+     training_orcfile
  ) t 
 group by feature;
 ```
