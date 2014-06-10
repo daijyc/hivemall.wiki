@@ -71,6 +71,7 @@ from
   e2006tfidf_train;
 ```
 
+## Amplify training examples (global shuffle)
 ```
 -- set mapred.reduce.tasks=32;
 set hivevar:xtimes=3;
