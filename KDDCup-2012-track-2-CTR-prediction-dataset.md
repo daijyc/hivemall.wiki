@@ -115,6 +115,8 @@ hadoop fs -put descriptionid_tokensid.txt /kddcup2012/track2/description/tokensi
 ## Converting feature representation by feature hashing
 http://en.wikipedia.org/wiki/Feature_hashing
 
+*mhash* is the MurmurHash3 function to convert a feature vector into a hash value.
+
 ```sql
 create or replace view training2 as
 select
