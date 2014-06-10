@@ -13,7 +13,7 @@ Welcome to the hivemall wiki!
 
 # Feature Engineering
 
-1. [Min-Max normalization](https://github.com/myui/hivemall/wiki/E2006-tfidf-regression-dataset)
+1. [Min-Max normalization](https://github.com/myui/hivemall/wiki/E2006-tfidf-regression-dataset#feature-scaling-min-max-normalization)
 
 # Binary Classification
 
