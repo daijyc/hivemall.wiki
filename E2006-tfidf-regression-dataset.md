@@ -53,7 +53,7 @@ from
   e2006tfidf_test LATERAL VIEW explode(addBias(features)) t AS feature;
 ```
 
-## Feature Scaling
+## Feature Scaling (Min-Max Normalization)
 http://en.wikipedia.org/wiki/Feature_scaling#Rescaling
 ```
 select min(target), max(target)
