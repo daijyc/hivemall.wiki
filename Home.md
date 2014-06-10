@@ -11,6 +11,10 @@ Welcome to the hivemall wiki!
 * [Ensemble learning for stable prediction](https://github.com/myui/hivemall/wiki/news20-multiclass-classification-%233-Ensemble-learning)
 * [Run Hivemall on Amazon Elastic MapReduce](https://github.com/myui/hivemall/wiki/news20-binary-classification-on-Amazon-Elastic-MapReduce)
 
+# Feature Engineering
+
+1. [Min-Max normalization](https://github.com/myui/hivemall/wiki/E2006-tfidf-regression-dataset)
+
 # Binary Classification
 
 ### a9a binary classification
