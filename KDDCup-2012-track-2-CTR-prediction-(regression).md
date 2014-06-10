@@ -18,7 +18,7 @@ Logistic Regression
 
 ## Training
 ```sql
-select count(1) from training_rcfile;
+select count(1) from training_orcfile;
 ```
 > 235582879
 
