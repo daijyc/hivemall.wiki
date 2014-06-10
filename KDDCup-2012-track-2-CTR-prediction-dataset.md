@@ -177,9 +177,10 @@ from
     on t.userid = u.userid
 ) t1
 ) t2;
+```
 
 ## Compressing large training tables
-
+```sql
 create table training_orcfile (
  rowid bigint,
  label float,
