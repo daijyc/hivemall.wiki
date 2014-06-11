@@ -8,7 +8,7 @@ If an OOM error still caused after that, set smaller **mapred.max.split.size** v
 ```
 SET mapred.max.split.size=67108864;
 ```
-Then, the number of training examples used for each trainer is reduced (as the number of mappers increases) and the prediction model would fit in the memory.
+Then, the number of training examples used for each trainer is reduced (as the number of mappers increases) and the trained model would fit in the memory.
 
 # OOM in shuffle/merge
 
