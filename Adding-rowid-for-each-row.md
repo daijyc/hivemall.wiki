@@ -4,6 +4,8 @@ CREATE TEMPORARY FUNCTION row_sequence as 'org.apache.hadoop.hive.contrib.udf.UD
 ```
 
 ```sql
+CREATE TABLE xxx
+AS
 SELECT row_sequence() as rowid, *
 FROM (
   SELECT ..
