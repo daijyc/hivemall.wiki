@@ -2,7 +2,7 @@
 
 On some setting, the default input split size is often too large for Hivemall. OutOfMemoryError cloud happen on mappers in the middle of training.
 
-First, revise your a Hadoop setting option (**mapred.child.java.opts**/**mapred.map.child.java.opts**) to use a larger value as possible.
+First, revise your a Hadoop setting (**mapred.child.java.opts**/**mapred.map.child.java.opts**) to use a larger value as possible.
 
 If an OOM error still causes after that, set smaller **mapred.max.split.size** value before training.
 ```
