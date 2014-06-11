@@ -17,4 +17,4 @@ If OOM caused on the merge step, try setting a larger **mapred.reduce.tasks** va
 SET mapred.reduce.tasks=64;
 ```
 
-If your OOM happened on using amplify(), try using rand_amplify() instead.
+If your OOM happened by using amplify(), try using rand_amplify() instead.
