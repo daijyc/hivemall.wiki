@@ -10,7 +10,6 @@ SET mapred.max.split.size=67108864;
 ```
 Then, the number of training examples used for each trainer is reduced (as the number of mappers increases) and the prediction model would fit in the memory.
 
-***
 # OOM in reducers
 
 If OOM caused in the reducer side, try setting a larger **mapred.reduce.tasks** value before training.
@@ -18,7 +17,6 @@ If OOM caused in the reducer side, try setting a larger **mapred.reduce.tasks** 
 SET mapred.reduce.tasks=64;
 ```
 
-***
 # OOM in shuffle
 
 Try revising [shuffle/reduce parameters](http://hadoop.apache.org/docs/r1.0.4/mapred_tutorial.html#Shuffle%2FReduce+Parameters).
