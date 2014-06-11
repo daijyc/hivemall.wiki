@@ -4,7 +4,7 @@ On some setting, the default input split size is often too large for Hivemall. O
 
 First, revise your a Hadoop setting (**mapred.child.java.opts**/**mapred.map.child.java.opts**) to use a larger value as possible.
 
-If an OOM error still causes after that, set smaller **mapred.max.split.size** value before training.
+If an OOM error still caused after that, set smaller **mapred.max.split.size** value before training.
 ```
 SET mapred.max.split.size=67108864;
 ```
