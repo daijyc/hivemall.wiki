@@ -1,9 +1,10 @@
 Welcome to the hivemall wiki!
 
 ![logo](https://raw.github.com/myui/hivemall/master/resources/hivemall-logo_s.png "Hivemall's cute(!?) logo")
-# Basis
+# General tips
 
 * [Installation](https://github.com/myui/hivemall/wiki/Installation)
+* [Adding rowid for each row](https://github.com/myui/hivemall/wiki/Adding-rowid-for-each-row)
 
 # Advanced topics
 
