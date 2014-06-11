@@ -8,7 +8,7 @@ First, revise your a Hadoop setting option (**mapred.child.java.opts**/**mapred.
 If an OOM error still causes after that, set smaller **mapred.max.split.size** value before training.
 ```
 SET mapred.max.split.size=67108864;
-``
+```
 Then, the number of training examples used for each trainer is reduced (as the number of mappers increases) and the prediction model would fit in the memory.
 
 ---
