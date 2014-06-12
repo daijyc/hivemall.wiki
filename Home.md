@@ -19,7 +19,7 @@ Welcome to the hivemall wiki!
 
 # Feature Engineering
 
-1. [Min-Max normalization](https://github.com/myui/hivemall/wiki/E2006-tfidf-regression-dataset#feature-scaling-min-max-normalization)
+1. [Min-Max normalization](https://github.com/myui/hivemall/wiki/Feature-scaling)
 2. [Feature Hashing](https://github.com/myui/hivemall/wiki/KDDCup-2012-track-2-CTR-prediction-dataset#converting-feature-representation-by-feature-hashing)
 
 # Binary Classification
