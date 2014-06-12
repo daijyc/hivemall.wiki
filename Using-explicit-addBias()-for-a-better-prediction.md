@@ -8,7 +8,7 @@ _f(x)=Wx+b_
 Then, the predicted model considers bias existing in the dataset and the predicted hyperplane does not always cross the origin.
 
 **addBias()** of Hivemall, adds a bias to a feature vector. 
-To enable a bias clause, use addBias() for both training and test data as follows.
+To enable a bias clause, use addBias() for **both**_(important!)_ training and test data as follows.
 The bias _b_ is a feature of "-1" by the default. See hivemall.ftvec.AddBiasUDF for the detail.
 
 # Adding a bias clause to test data
