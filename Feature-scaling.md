@@ -1,4 +1,4 @@
-## Feature Scaling (Min-Max Normalization)
+## Min-Max Normalization
 http://en.wikipedia.org/wiki/Feature_scaling#Rescaling
 ```
 select min(target), max(target)
