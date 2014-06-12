@@ -1,6 +1,6 @@
 # Min-Max Normalization
 http://en.wikipedia.org/wiki/Feature_scaling#Rescaling
-```
+```sql
 select min(target), max(target)
 from (
 select target from e2006tfidf_train 
@@ -11,7 +11,7 @@ select target from e2006tfidf_train
 
 > -7.899578       -0.51940954
 
-```
+```sql
 set hivevar:min_target=-7.899578;
 set hivevar:max_target=-0.51940954;
 
