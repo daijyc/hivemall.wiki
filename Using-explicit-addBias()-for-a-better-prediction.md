@@ -5,7 +5,7 @@ Without bias clause, f(x) cannot make a hyperplane that divides (1,1) and (2,2) 
 
 With bias clause b, a trainer learns the following f(x).
 _f(x)=Wx+b_ 
-Then, the predicted model considers bias in the training dataset and the predicted hyperplane does not always cross the origin.
+Then, the predicted model considers bias existing in the dataset and the predicted hyperplane does not always cross the origin.
 
 **addBias()** of Hivemall, adds a bias to a feature vector. 
 To enable a bias clause, use addBias() for both training and test data as follows.
