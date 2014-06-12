@@ -1,3 +1,5 @@
+Using the [E2006 tfidf regression example](https://github.com/myui/hivemall/wiki/E2006-tfidf-regression-evaluation-(PA,-AROW)), we explain how to evaluate the prediction model.
+
 ```sql
 select avg(actual), avg(predicted) from e2006tfidf_pa2a_submit;
 ```
@@ -15,7 +17,6 @@ from
    e2006tfidf_pa2a_submit;
 ```
 > 0.38538660838804495     0.14852283792484033     0.2466732002711477      0.48623913673053565
-
 
 --
 **References**
