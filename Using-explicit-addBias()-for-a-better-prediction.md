@@ -1,4 +1,4 @@
-A trainer learns f(x)=y, or weights _W_ of the following form to predict a label y where x is a feature vector.
+A trainer learns f(x)=y, or weights _W_, of the following form to predict a label y where x is a feature vector.
 _y=f(x)=Wx_
 
 Without bias clause, f(x) cannot make a hyperplane that divides (1,1) and (2,2) becuase f(x) cross the origin point (0,0).
