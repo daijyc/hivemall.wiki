@@ -4,8 +4,8 @@ http://en.wikipedia.org/wiki/Feature_scaling#Rescaling
 select min(target), max(target)
 from (
 select target from e2006tfidf_train 
-union all
-select target from e2006tfidf_test 
+-- union all
+-- select target from e2006tfidf_test 
 ) t;
 ```
 
