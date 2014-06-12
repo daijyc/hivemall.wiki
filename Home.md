@@ -17,10 +17,14 @@ Welcome to the hivemall wiki!
 * [Ensemble learning for stable prediction](https://github.com/myui/hivemall/wiki/news20-multiclass-classification-%233-Ensemble-learning)
 * [Run Hivemall on Amazon Elastic MapReduce](https://github.com/myui/hivemall/wiki/news20-binary-classification-on-Amazon-Elastic-MapReduce)
 
-# Feature Engineering
+## Feature Engineering
 
 1. [Min-Max normalization](https://github.com/myui/hivemall/wiki/Feature-scaling)
 2. [Feature Hashing](https://github.com/myui/hivemall/wiki/KDDCup-2012-track-2-CTR-prediction-dataset#converting-feature-representation-by-feature-hashing)
+
+## Evaluation
+
+1. [Statistical evaluation of a prediction model](https://github.com/myui/hivemall/wiki/Statistical-evaluation-of-a-prediction-model)
 
 # Binary Classification
 
