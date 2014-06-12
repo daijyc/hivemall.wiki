@@ -5,9 +5,6 @@ Welcome to the hivemall wiki!
 
 * [Installation](https://github.com/myui/hivemall/wiki/Installation)
 * [Run Hivemall on Amazon Elastic MapReduce](https://github.com/myui/hivemall/wiki/news20-binary-classification-on-Amazon-Elastic-MapReduce)
-
-## Hive general tips
-
 * [Adding rowid for each row](https://github.com/myui/hivemall/wiki/Adding-rowid-for-each-row)
 * [Compressing a large training table](https://github.com/myui/hivemall/wiki/KDDCup-2012-track-2-CTR-prediction-dataset#compressing-large-training-tables)
 
