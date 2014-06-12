@@ -1,0 +1,39 @@
+A trainer learns f(x)=y, or weights _W_ of the following form to predict a label y where x is a feature vector.
+_y=f(x)=Wx_
+
+Without bias clause, f(x) cannot make a hyperplane that divides (1,1) and (2,2) becuase f(x) cross the origin point (0,0).
+
+With bias clause b, a trainer learns the following f(x).
+_f(x)=Wx+b_ 
+Then, the predicted model considers bias in the training dataset and the predicted hyperplane does not always cross the origin.
+
+**addBias()** of Hivemall, adds a bias to a feature vector. 
+To enable a bias clause, use addBias() for both training and test data as follows.
+The bias _b_ is a feature of "-1" by the default. See hivemall.ftvec.AddBiasUDF for the detail.
+
+# Adding a bias clause to test data
+```sql
+create table e2006tfidf_test_exploded as
+select 
+  rowid,
+  target,
+  split(feature,":")[0] as feature,
+  cast(split(feature,":")[1] as float) as value
+from 
+  e2006tfidf_test LATERAL VIEW explode(addBias(features)) t AS feature;
+```
+
+# Adding a bias clause to training data
+```
+create table e2006tfidf_pa1a_model as
+select 
+ feature,
+ cast(avg(weight) as float) as weight
+from 
+ (select 
+     pa1a_regress(addBias(features),target) as (feature,weight)
+  from 
+     e2006tfidf_train_x3
+ ) t 
+group by feature;
+```
