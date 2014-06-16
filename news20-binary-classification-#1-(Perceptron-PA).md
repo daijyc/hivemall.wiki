@@ -27,7 +27,7 @@ group by feature;
 
 ## prediction
 ```
-create or replace news20b_perceptron_predict1 
+create or replace view news20b_perceptron_predict1 
 as
 select
   t.rowid, 
