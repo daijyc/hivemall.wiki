@@ -63,7 +63,7 @@ select
 from  
    news20b_train 
 ) t
-CLUSTER BY CAST(rand(47) * 100 as INT), CAST(rand(49) * 100 as INT), CAST(rand(50) * 100 as INT);
+CLUSTER BY rand();
 
 create table news20b_test_exploded as
 select 
