@@ -61,6 +61,6 @@ create or replace view e2006tfidf_train_x3 as
 select * from (
 select amplify(${xtimes}, *) as (rowid, target, features) from e2006tfidf_train
 ) t
-CLUSTER BY CAST(rand(47) * 100 as INT), CAST(rand(49) * 100 as INT), CAST(rand(50) * 100 as INT);
+CLUSTER BY rand();
 -- set mapred.reduce.tasks=-1;
 ```
