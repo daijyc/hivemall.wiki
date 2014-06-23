@@ -52,9 +52,9 @@ create or replace view a9a_predict1
 as
 select
   t.rowid, 
-  sigmoid(sum(m.weight)) as prob,
-  sum(m.weight) as total_weight,
-  CAST((case when sum(m.weight) > 0.0 then 1.0 else 0.0 end) as FLOAT) as label
+  sigmoid(sum(m.weight * t.value)) as prob,
+  sum(m.weight * t.value) as total_weight,
+  CAST((case when sum(m.weight * t.value) > 0.0 then 1.0 else 0.0 end) as FLOAT) as label
 from 
   a9atest_exploded t LEFT OUTER JOIN
   a9a_model1 m ON (t.feature = m.feature)
@@ -124,9 +124,9 @@ create or replace view a9a_predict2
 as
 select
   t.rowid,
-  sigmoid(sum(m.weight)) as prob,
-  sum(m.weight) as total_weight,
-  CAST((case when sum(m.weight) > 0.0 then 1.0 else 0.0 end) as FLOAT) as label
+  sigmoid(sum(m.weight * t.value)) as prob,
+  sum(m.weight * t.value) as total_weight,
+  CAST((case when sum(m.weight * t.value) > 0.0 then 1.0 else 0.0 end) as FLOAT) as label
 from 
   a9atest_exploded t LEFT OUTER JOIN
   a9a_model2 m ON (t.feature = m.feature)
