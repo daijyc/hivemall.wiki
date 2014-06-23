@@ -211,7 +211,7 @@ using 'gawk -f kddconv.awk'
      COLLECTION ITEMS TERMINATED BY ","
      LINES TERMINATED BY "\n"
 from training2
-CLUSTER BY CAST(rand(47) * 100 as INT), CAST(rand(49) * 100 as INT), CAST(rand(50) * 100 as INT);
+CLUSTER BY rand();
 
 -- SET mapred.reduce.tasks=-1;
 -- SET hive.auto.convert.join=true;
