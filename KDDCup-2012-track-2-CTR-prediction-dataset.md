@@ -197,6 +197,7 @@ _Caution: Joining between training table and user table takes a long time. Consi
 add file /tmp/kddconv.awk;
 
 -- SET mapred.reduce.tasks=64;
+-- SET hive.auto.convert.join=false;
 
 INSERT OVERWRITE TABLE training_orcfile 
 select transform(*) 
@@ -213,6 +214,7 @@ from training2
 CLUSTER BY CAST(rand(47) * 100 as INT), CAST(rand(49) * 100 as INT), CAST(rand(50) * 100 as INT);
 
 -- SET mapred.reduce.tasks=-1;
+-- SET hive.auto.convert.join=true;
 
 create table testing_exploded as
 select 
