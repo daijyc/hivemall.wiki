@@ -18,6 +18,7 @@ Logistic Regression
 
 ## Training
 ```sql
+-- set mapred.max.split.size=67108864; -- [optional] set if OOM caused at mappers
 select count(1) from training_orcfile;
 ```
 > 235582879
@@ -26,6 +27,7 @@ select count(1) from training_orcfile;
 
 ```sql
 set hivevar:total_steps=5000000;
+-- set mapred.reduce.tasks=64; -- [optional] set the explicit number of reducers to make group-by aggregation faster
 
 drop table lr_model;
 create table lr_model 
@@ -40,6 +42,8 @@ from
      training_orcfile
  ) t 
 group by feature;
+
+-- set mapred.max.split.size=-1; -- reset to the default value
 ```
 
 ## Prediction
