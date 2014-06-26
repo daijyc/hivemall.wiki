@@ -1,3 +1,6 @@
+One-vs-the-rest multiclass classification
+http://en.wikipedia.org/wiki/Multiclass_classification#one_vs_all
+
 ## UDF preparation
 ```sql
 delete jar /home/myui/tmp/hivemall.jar;
