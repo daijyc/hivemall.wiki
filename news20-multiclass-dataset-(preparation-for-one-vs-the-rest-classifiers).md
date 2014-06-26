@@ -1,4 +1,4 @@
-One-vs-the-rest is a multiclass classification method that uses binary classifiers independently for each class.
+*One-vs-the-rest* is a multiclass classification method that uses binary classifiers independently for each class.
 http://en.wikipedia.org/wiki/Multiclass_classification#one_vs_all
 
 ## UDF preparation
