@@ -45,5 +45,5 @@ from (
   from
     news20_onevsrest_train
 ) t
-CLUSTER BY CAST(rand(47) * 100 as INT), CAST(rand(49) * 100 as INT), CAST(rand(50) * 100 as INT);
+CLUSTER BY rand();
 ```
