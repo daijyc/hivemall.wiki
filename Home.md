@@ -11,7 +11,7 @@ Welcome to the hivemall wiki!
 
 ## Troubleshooting
 * [OutOfMemoryError in training](https://github.com/myui/hivemall/wiki/OutOfMemoryError-in-training)
-
+* [SemanticException Generate Map Join Task Error: Cannot serialize object](https://github.com/myui/hivemall/wiki/SemanticException-Generate-Map-Join-Task-Error:-Cannot-serialize-object)
 # Advanced topics
 
 * [Use rand_amplify() to get better prediction results](https://github.com/myui/hivemall/wiki/Tips-%231-use-rand_amplify()-instead-of-iterations)
