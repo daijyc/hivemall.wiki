@@ -18,3 +18,14 @@ select
   * 
 from a9atest;
 ```
+
+***
+# Rowid generator provided in Hivemall v0.2 or later
+You can use rowid() function to generate an unique rowid in Hivemall v0.2 or later.
+```
+select
+  rowid() as rowid, -- returns ${task_id}-${sequence_number}
+  *
+from 
+  xxx
+``
