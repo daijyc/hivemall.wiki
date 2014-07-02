@@ -62,3 +62,33 @@ from
  ) t 
 group by feature;
 ```
+
+# Evaluation
+
+```sql
+create or replace view a9a_predict2
+as
+select
+  t.rowid, 
+  sigmoid(sum(m.weight * t.value)) as prob,
+  sum(m.weight * t.value) as total_weight,
+  CAST((case when sum(m.weight * t.value) > 0.0 then 1.0 else 0.0 end) as FLOAT) as label
+from 
+  a9atest_exploded t LEFT OUTER JOIN
+  a9a_model2_distcache ON (t.feature = m.feature)
+group by
+  t.rowid;
+
+create or replace view a9a_submit2 as
+select 
+  t.label as actual, 
+  pd.label as predicted, 
+  pd.prob as probability
+from 
+  a9atest t JOIN a9a_predict2 pd 
+    on (t.rowid = pd.rowid);
+
+set hivevar:num_test_instances=16281;
+select count(1) / ${num_test_instances} from a9a_submit1 
+where actual == predicted;
+```
