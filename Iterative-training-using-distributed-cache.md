@@ -39,6 +39,7 @@ Files under a9a_model1_snappy is distributed to workers before lunching a job.
 
 ```sql
 set hivevar:modelfile=a9a_model1_snappy;
+set hivevar:eta0=0.095;
 
 create table a9a_model2_distcache
 as
@@ -50,7 +51,7 @@ from
       logress(
           addBias(features),
           label,
-          "-total_steps ${total_steps} -eta0 0.095 -loadmodel ${modelfile}"
+          "-total_steps ${total_steps} -eta0 ${eta0} -loadmodel ${modelfile}"
      ) as (feature,weight)
   from 
      a9atrain
