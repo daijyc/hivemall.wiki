@@ -271,8 +271,7 @@ Note that the above query is optimized to scan news20_onevsrest_train_x3 once!
 
 ## prediction
 ```sql
-drop table news20_onevsrest_arow_predict;
-create table news20_onevsrest_arow_predict 
+create or replace view news20_onevsrest_arow_predict 
 as
 select 
   rowid, 
@@ -319,7 +318,7 @@ where actual == predicted;
 
 ```sql
 drop table news20_onevsrest_arow_model1;
-drop table news20_onevsrest_arow_predict1;
+drop view news20_onevsrest_arow_predict1;
 drop view news20_onevsrest_arow_submit1;
 ```
 
