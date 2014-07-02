@@ -4,5 +4,5 @@ When using complex queries using views, the auto conversion sometimes throws Sem
 
 Workaround for the exception is to disable **hive.auto.convert.join** before the execution as follows.
 ```
-set hive.auto.convert.join=true;
+set hive.auto.convert.join=false;
 ```
