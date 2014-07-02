@@ -65,3 +65,5 @@ from
  ) t 
 group by feature;
 ```
+
+See [this PR](https://github.com/myui/hivemall/pull/64) to get the detail of **distributed_gets()**.
