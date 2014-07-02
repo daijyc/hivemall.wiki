@@ -30,6 +30,7 @@ SET hive.exec.compress.output=false;
 
 ```sql
 -- Copy a hive table on HDFS to distributed cache
+-- Note that the table must be formatted in the Hive's default SequenceFile format
 add file hdfs://dm01:8020/user/hive/warehouse/a9a.db/a9a_model1_snappy;
 ```
 Files under a9a_model1_snappy is distributed to workers before lunching a job.
