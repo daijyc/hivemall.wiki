@@ -32,12 +32,7 @@ SET hive.exec.compress.output=false;
 -- Copy a hive table on HDFS to distributed cache
 add file hdfs://dm01:8020/user/hive/warehouse/a9a.db/a9a_model1_snappy;
 ```
-> /tmp/590a561d-7687-4a30-8028-5c7d21d920f6_resources/a9a_model1_snappy
-
-`[myui@dm01 lr_model_gzip]$ ls /tmp/590a561d-7687-4a30-8028-5c7d21d920f6_resources/a9a_model1_snappy`
-> 000000_0.snappy
-
-These files are distributed to workers before lunching a job.
+Files under a9a_model1_snappy is distributed to workers before lunching a job.
 
 # 2nd iteration
 
