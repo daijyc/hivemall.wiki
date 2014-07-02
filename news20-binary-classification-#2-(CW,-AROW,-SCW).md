@@ -57,7 +57,7 @@ from
 
 ```sql
 select count(1)/4996 from news20b_cw_submit1 
-where actual == predicted;
+where actual = predicted;
 ```
 > 0.9655724579663731
 
@@ -118,7 +118,7 @@ from
 
 ```sql
 select count(1)/4996 from news20b_arow_submit1 
-where actual == predicted;
+where actual = predicted;
 ```
 > 0.9659727782225781
 
@@ -179,7 +179,7 @@ from
 
 ```sql
 select count(1)/4996 from news20b_scw_submit1 
-where actual == predicted;
+where actual = predicted;
 ```
 > 0.9661729383506805
 
@@ -240,7 +240,7 @@ from
 
 ```sql
 select count(1)/4996 from news20b_scw2_submit1 
-where actual == predicted;
+where actual = predicted;
 ```
 > 0.9579663730984788
 
