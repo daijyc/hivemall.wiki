@@ -41,6 +41,7 @@ add file hdfs://dm01:8020/user/hive/warehouse/a9a.db/a9a_model1_snappy;
 
 `[myui@dm01 lr_model_gzip]$ ls /tmp/590a561d-7687-4a30-8028-5c7d21d920f6_resources/a9a_model1_snappy`
 > 000000_0.snappy
+
 These files are distributed to workers before lunching a job.
 
 # 2nd iteration
