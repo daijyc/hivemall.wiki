@@ -54,8 +54,7 @@ SET mapred.reduce.tasks=-1;
 
 ## prediction
 ```sql
-drop table news20mc_ensemble_predict1;
-create table news20mc_ensemble_predict1 
+create or replace view news20mc_ensemble_predict1 
 as
 select 
   rowid, 
@@ -102,7 +101,7 @@ where actual == predicted;
 
 ```sql
 drop table news20mc_ensemble_model1;
-drop table news20mc_ensemble_predict1;
+drop view news20mc_ensemble_predict1;
 drop view news20mc_ensemble_submit1;
 ```
 ---
