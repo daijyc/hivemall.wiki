@@ -33,7 +33,8 @@ Welcome to the hivemall wiki!
 ### a9a binary classification
 * [Data preparation](https://github.com/myui/hivemall/wiki/a9a-binary-dataset)
 
-1. [Logistic Regression](https://github.com/myui/hivemall/wiki/a9a-binary-classification-(logistic-regression-with-iterations))
+1. [Logistic Regression](https://github.com/myui/hivemall/wiki/a9a-binary-classification-(logistic-regression))
+2. ~~[Logistic Regression with iterations](https://github.com/myui/hivemall/wiki/a9a-logistic-regression-with-iterations)~~
 
 ### news20 binary classification
 * [Data preparation](https://github.com/myui/hivemall/wiki/news20-binary-dataset)
