@@ -15,6 +15,7 @@ set hivevar:total_steps=32561;
 SET hive.exec.compress.output=true;
 -- SET mapred.output.compression.type=BLOCK;
 -- SET mapred.output.compression.codec=org.apache.hadoop.io.compress.SnappyCodec;
+-- SET mapred.output.compression.codec=org.apache.hadoop.io.compress.GzipCodec;
 
 create table a9a_model1_snappy
 as
