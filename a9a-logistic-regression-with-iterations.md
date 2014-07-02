@@ -1,3 +1,5 @@
+_logress_iter() is deprecated since hivemall v0.2 or later_
+
 1st training iteration
 --------------------------
 
