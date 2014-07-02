@@ -203,7 +203,8 @@ select
  cast(voted_avg(weight) as float) as weight
 from 
  (select 
-     train_scw2(addBias(features),label) as (feature,weight)
+     -- train_scw2(addBias(features),label) as (feature,weight)    -- [hivemall v0.1]
+     train_scw2(addBias(features),label) as (feature,weight,covar) -- [hivemall v0.2 or later]
   from 
      news20b_train_x3
  ) t 
