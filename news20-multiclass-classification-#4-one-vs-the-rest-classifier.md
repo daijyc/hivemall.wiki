@@ -25,7 +25,8 @@ select
   *
 from (
 select 
-  train_arow(features, target) as (feature, weight)
+  -- train_arow(features, target) as (feature, weight)     -- [hivemall v0.1]
+  train_arow(features, target) as (feature, weight, covar) -- [hivemall v0.2 or later]
 from 
   news20_onevsrest_train_x3
 where
@@ -37,7 +38,7 @@ select
   *
 from (
 select 
-  train_arow(features, target) as (feature, weight)
+  train_arow(features, target) as (feature, weight, covar)
 from 
   news20_onevsrest_train_x3
 where
@@ -49,7 +50,7 @@ select
   *
 from (
 select 
-  train_arow(features, target) as (feature, weight)
+  train_arow(features, target) as (feature, weight, covar)
 from 
   news20_onevsrest_train_x3
 where
@@ -61,7 +62,7 @@ select
   *
 from (
 select 
-  train_arow(features, target) as (feature, weight)
+  train_arow(features, target) as (feature, weight, covar)
 from 
   news20_onevsrest_train_x3
 where
@@ -73,7 +74,7 @@ select
   *
 from (
 select 
-  train_arow(features, target) as (feature, weight)
+  train_arow(features, target) as (feature, weight, covar)
 from 
   news20_onevsrest_train_x3
 where
@@ -85,7 +86,7 @@ select
   *
 from (
 select 
-  train_arow(features, target) as (feature, weight)
+  train_arow(features, target) as (feature, weight, covar)
 from 
   news20_onevsrest_train_x3
 where
@@ -97,7 +98,7 @@ select
   *
 from (
 select 
-  train_arow(features, target) as (feature, weight)
+  train_arow(features, target) as (feature, weight, covar)
 from 
   news20_onevsrest_train_x3
 where
@@ -109,7 +110,7 @@ select
   *
 from (
 select 
-  train_arow(features, target) as (feature, weight)
+  train_arow(features, target) as (feature, weight, covar)
 from 
   news20_onevsrest_train_x3
 where
@@ -121,7 +122,7 @@ select
   *
 from (
 select 
-  train_arow(features, target) as (feature, weight)
+  train_arow(features, target) as (feature, weight, covar)
 from 
   news20_onevsrest_train_x3
 where
@@ -133,7 +134,7 @@ select
   *
 from (
 select 
-  train_arow(features, target) as (feature, weight)
+  train_arow(features, target) as (feature, weight, covar)
 from 
   news20_onevsrest_train_x3
 where
@@ -145,7 +146,7 @@ select
   *
 from (
 select 
-  train_arow(features, target) as (feature, weight)
+  train_arow(features, target) as (feature, weight, covar)
 from 
   news20_onevsrest_train_x3
 where
@@ -157,7 +158,7 @@ select
   *
 from (
 select 
-  train_arow(features, target) as (feature, weight)
+  train_arow(features, target) as (feature, weight, covar)
 from 
   news20_onevsrest_train_x3
 where
@@ -169,7 +170,7 @@ select
   *
 from (
 select 
-  train_arow(features, target) as (feature, weight)
+  train_arow(features, target) as (feature, weight, covar)
 from 
   news20_onevsrest_train_x3
 where
@@ -181,7 +182,7 @@ select
   *
 from (
 select 
-  train_arow(features, target) as (feature, weight)
+  train_arow(features, target) as (feature, weight, covar)
 from 
   news20_onevsrest_train_x3
 where
@@ -193,7 +194,7 @@ select
   *
 from (
 select 
-  train_arow(features, target) as (feature, weight)
+  train_arow(features, target) as (feature, weight, covar)
 from 
   news20_onevsrest_train_x3
 where
@@ -205,7 +206,7 @@ select
   *
 from (
 select 
-  train_arow(features, target) as (feature, weight)
+  train_arow(features, target) as (feature, weight, covar)
 from 
   news20_onevsrest_train_x3
 where
@@ -217,7 +218,7 @@ select
   *
 from (
 select 
-  train_arow(features, target) as (feature, weight)
+  train_arow(features, target) as (feature, weight, covar)
 from 
   news20_onevsrest_train_x3
 where
@@ -229,7 +230,7 @@ select
   *
 from (
 select 
-  train_arow(features, target) as (feature, weight)
+  train_arow(features, target) as (feature, weight, covar)
 from 
   news20_onevsrest_train_x3
 where
@@ -241,7 +242,7 @@ select
   *
 from (
 select 
-  train_arow(features, target) as (feature, weight)
+  train_arow(features, target) as (feature, weight, covar)
 from 
   news20_onevsrest_train_x3
 where
@@ -253,7 +254,7 @@ select
   *
 from (
 select 
-  train_arow(features, target) as (feature, weight)
+  train_arow(features, target) as (feature, weight, covar)
 from 
   news20_onevsrest_train_x3
 where
