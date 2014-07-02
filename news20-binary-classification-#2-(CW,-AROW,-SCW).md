@@ -19,8 +19,8 @@ select
  cast(voted_avg(weight) as float) as weight
 from 
  (select 
-     -- train_cw(addBias(features), label) as (feature, weight) -- [hive v0.1]
-     train_cw(addBias(features), label) as (feature, weight, covar) -- [hive v0.2 or later]
+     -- train_cw(addBias(features), label) as (feature, weight) -- [hivemall v0.1]
+     train_cw(addBias(features), label) as (feature, weight, covar) -- [hivemall v0.2 or later]
   from 
      news20b_train_x3
  ) t 
@@ -81,7 +81,8 @@ select
  cast(voted_avg(weight) as float) as weight
 from 
  (select 
-     train_arow(addBias(features),label) as (feature,weight)
+     -- train_arow(addBias(features),label) as (feature,weight) -- [hivemall v0.1]
+     train_arow(addBias(features),label) as (feature,weight,covar) -- [hivemall v0.2 or later]
   from 
      news20b_train_x3
  ) t 
@@ -141,7 +142,8 @@ select
  cast(voted_avg(weight) as float) as weight
 from 
  (select 
-     train_scw(addBias(features),label) as (feature,weight)
+     -- train_scw(addBias(features),label) as (feature,weight) -- [hivemall v0.1]
+     train_scw(addBias(features),label) as (feature,weight,covar) -- [hivemall v0.2 or later]
   from 
      news20b_train_x3
  ) t 
