@@ -1,3 +1,6 @@
+_logress_iter() is deprecated since hivemall v0.2 or later_
+---
+
 There are two possible ways to do iterative training in Hivemall.
 
 One is as shown in [this example](https://github.com/myui/hivemall/wiki/a9a-binary-classification-(logistic-regression-with-iterations)) and the other is using [distributed cache](https://github.com/myui/hivemall/pull/64) as follows.
