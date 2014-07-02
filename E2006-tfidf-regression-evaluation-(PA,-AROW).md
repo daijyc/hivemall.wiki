@@ -215,7 +215,8 @@ select
  cast(avg(weight) as float) as weight
 from 
  (select 
-     arowh_regress(addBias(features),target) as (feature,weight)
+     -- arowh_regress(addBias(features),target) as (feature,weight)    -- [hivemall v0.1]
+     arowh_regress(addBias(features),target) as (feature,weight,covar) -- [hivemall v0.2 or later]
   from 
      e2006tfidf_train_x3
  ) t 
