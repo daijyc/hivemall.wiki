@@ -7,12 +7,7 @@ delete jar /home/myui/tmp/hivemall.jar;
 add jar /home/myui/tmp/hivemall.jar;
 
 source /home/myui/tmp/define-all.hive;
-
--- replace binary PA2 with multi-class PA2
-drop temporary function train_pa2;
-create temporary function train_pa2 as 'hivemall.classifier.multiclass.MulticlassPassiveAggressiveUDTF$PA2';
 ```
-You can use train_multiclass_pa2 instead of train_pa2 here.
 
 ---
 #[Passive Aggressive (PA2)]
@@ -30,7 +25,7 @@ select
  cast(voted_avg(weight) as float) as weight
 from 
  (select 
-     train_pa2(addBias(features),label) as (label,feature,weight)
+     train_multiclass_pa2(addBias(features),label) as (label,feature,weight)
   from 
      news20mc_train_x3
  ) t 
