@@ -203,8 +203,8 @@ from
 > 0.37862513029019407     0.14335698928726642     0.2368787001269389      0.5041085155590119
 
 --- 
-#[arowe]
-arowe is a modified version of AROW that uses Hinge loss (epsilion = 0.1)
+#[AROWe]
+AROWe is a modified version of AROW that uses Hinge loss (epsilion = 0.1)
 
 ##Training
 ```sql
