@@ -41,8 +41,7 @@ group by label, feature;
 
 ## prediction
 ```sql
-drop table news20mc_cw_predict1;
-create table news20mc_cw_predict1 
+create or replace view news20mc_cw_predict1 
 as
 select 
   rowid, 
@@ -116,8 +115,7 @@ group by label, feature;
 
 ## prediction
 ```sql
-drop table news20mc_arow_predict1;
-create table news20mc_arow_predict1 
+create or replace view news20mc_arow_predict1 
 as
 select 
   rowid, 
@@ -191,8 +189,7 @@ group by label, feature;
 
 ## prediction
 ```sql
-drop table news20mc_scw_predict1;
-create table news20mc_scw_predict1 
+create or replace view news20mc_scw_predict1 
 as
 select 
   rowid, 
@@ -266,8 +263,7 @@ group by label, feature;
 
 ## prediction
 ```sql
-drop table news20mc_scw2_predict1;
-create table news20mc_scw2_predict1 
+create or replace view news20mc_scw2_predict1 
 as
 select 
   rowid, 
