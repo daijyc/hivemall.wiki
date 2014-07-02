@@ -92,3 +92,4 @@ set hivevar:num_test_instances=16281;
 select count(1) / ${num_test_instances} from a9a_submit2
 where actual == predicted;
 ```
+> 0.8438056630428107 (accuracy is improved by iterations)
