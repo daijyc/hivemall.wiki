@@ -123,8 +123,7 @@ Unfortunately, too many cooks spoil the broth in this case :-(
 
 ## prediction
 ```sql
-drop table news20mc_pred_ensemble_predict1;
-create table news20mc_pred_ensemble_predict1 
+create or replace view news20mc_pred_ensemble_predict1 
 as
 select 
   rowid, 
@@ -172,7 +171,7 @@ where actual == predicted;
 ## Cleaning
 
 ```sql
-drop table news20mc_pred_ensemble_predict1;
+drop view news20mc_pred_ensemble_predict1;
 drop view news20mc_pred_ensemble_submit1;
 ```
 
