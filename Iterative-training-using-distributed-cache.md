@@ -1,7 +1,7 @@
 There are two possible ways to do iterative training in Hivemall.
 
 One is as shown in [this example](https://github.com/myui/hivemall/wiki/a9a-binary-classification-(logistic-regression-with-iterations)) and the other is using distributed cache as follows.
-_Note: this feature is supported since hivemall v0.2 or later._
+_Note: this feature is supported since hivemall v0.2 (Hive v0.11) or later._
 
 ---
 
