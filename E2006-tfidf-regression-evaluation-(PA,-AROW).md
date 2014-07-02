@@ -202,21 +202,21 @@ from
 > 0.37862513029019407     0.14335698928726642     0.2368787001269389      0.5041085155590119
 
 --- 
-#[AROWh]
-AROWh is a modified version of AROW that uses Hinge loss (epsilion = 0.1)
+#[arowe]
+arowe is a modified version of AROW that uses Hinge loss (epsilion = 0.1)
 
 ##Training
 ```sql
 set mapred.reduce.tasks=64;
-drop table e2006tfidf_arowh_model ;
-create table e2006tfidf_arowh_model as
+drop table e2006tfidf_arowe_model ;
+create table e2006tfidf_arowe_model as
 select 
  feature,
  cast(avg(weight) as float) as weight
 from 
  (select 
-     -- arowh_regress(addBias(features),target) as (feature,weight)    -- [hivemall v0.1]
-     arowh_regress(addBias(features),target) as (feature,weight,covar) -- [hivemall v0.2 or later]
+     -- arowe_regress(addBias(features),target) as (feature,weight)    -- [hivemall v0.1]
+     arowe_regress(addBias(features),target) as (feature,weight,covar) -- [hivemall v0.2 or later]
   from 
      e2006tfidf_train_x3
  ) t 
@@ -226,30 +226,30 @@ set mapred.reduce.tasks=-1;
 
 ## prediction
 ```sql
-create or replace view e2006tfidf_arowh_predict
+create or replace view e2006tfidf_arowe_predict
 as
 select
   t.rowid, 
   sum(m.weight * t.value) as predicted
 from 
   e2006tfidf_test_exploded t LEFT OUTER JOIN
-  e2006tfidf_arowh_model m ON (t.feature = m.feature)
+  e2006tfidf_arowe_model m ON (t.feature = m.feature)
 group by
   t.rowid;
 ```
 
 ## evaluation
 ```sql
-drop table e2006tfidf_arowh_submit;
-create table e2006tfidf_arowh_submit as
+drop table e2006tfidf_arowe_submit;
+create table e2006tfidf_arowe_submit as
 select 
   t.target as actual, 
   pd.predicted as predicted
 from 
-  e2006tfidf_test t JOIN e2006tfidf_arowh_predict pd 
+  e2006tfidf_test t JOIN e2006tfidf_arowe_predict pd 
     on (t.rowid = pd.rowid);
 
-select avg(actual), avg(predicted) from e2006tfidf_arowh_submit;
+select avg(actual), avg(predicted) from e2006tfidf_arowe_submit;
 ```
 > -3.8200363760415414     -3.86494905688414
 
@@ -262,6 +262,6 @@ select
    sum(abs(predicted - actual))/count(1) as MAE,
    1 - sum(pow(actual - predicted,2.0)) / sum(pow(actual - ${mean_actual},2.0)) as R2
 from 
-   e2006tfidf_arowh_submit;
+   e2006tfidf_arowe_submit;
 ```
 > 0.37789148212861856     0.14280197226536404     0.2357339155291536      0.5060283955470721
