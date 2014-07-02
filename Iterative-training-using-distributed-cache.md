@@ -1,4 +1,5 @@
 _logress_iter() is deprecated since hivemall v0.2 or later_
+
 ---
 
 There are two possible ways to do iterative training in Hivemall.
