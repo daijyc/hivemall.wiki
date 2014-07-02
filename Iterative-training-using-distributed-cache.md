@@ -75,7 +75,7 @@ select
   CAST((case when sum(m.weight * t.value) > 0.0 then 1.0 else 0.0 end) as FLOAT) as label
 from 
   a9atest_exploded t LEFT OUTER JOIN
-  a9a_model2_distcache ON (t.feature = m.feature)
+  a9a_model2_distcache m ON (t.feature = m.feature)
 group by
   t.rowid;
 
