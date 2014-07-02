@@ -7,7 +7,6 @@ Welcome to the hivemall wiki!
 * [Run Hivemall on Amazon Elastic MapReduce](https://github.com/myui/hivemall/wiki/news20-binary-classification-on-Amazon-Elastic-MapReduce)
 * [Adding rowid for each row](https://github.com/myui/hivemall/wiki/Adding-rowid-for-each-row)
 * [Compressing a large training table](https://github.com/myui/hivemall/wiki/KDDCup-2012-track-2-CTR-prediction-dataset#compressing-large-training-tables)
-* [Iterative training using distributed cache](https://github.com/myui/hivemall/wiki/Iterative-training-using-distributed-cache)
 
 ## Troubleshooting
 * [OutOfMemoryError in training](https://github.com/myui/hivemall/wiki/OutOfMemoryError-in-training)
@@ -18,6 +17,7 @@ Welcome to the hivemall wiki!
 * [Use rand_amplify() to get better prediction results](https://github.com/myui/hivemall/wiki/Tips-%231-use-rand_amplify()-instead-of-iterations)
 * [Using explicit addBias() for a better prediction](https://github.com/myui/hivemall/wiki/Using-explicit-addBias()-for-a-better-prediction)
 * [Ensemble learning for stable prediction](https://github.com/myui/hivemall/wiki/news20-multiclass-classification-%233-Ensemble-learning)
+* [Iterative training using distributed cache](https://github.com/myui/hivemall/wiki/Iterative-training-using-distributed-cache)
 
 ## Feature Engineering
 
