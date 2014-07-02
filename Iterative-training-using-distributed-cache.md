@@ -89,6 +89,6 @@ from
     on (t.rowid = pd.rowid);
 
 set hivevar:num_test_instances=16281;
-select count(1) / ${num_test_instances} from a9a_submit1 
+select count(1) / ${num_test_instances} from a9a_submit2
 where actual == predicted;
 ```
