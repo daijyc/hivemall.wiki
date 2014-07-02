@@ -43,6 +43,8 @@ These files are distributed to workers before lunching a job.
 
 
 ```sql
+set hivevar:modelfile=a9a_model1_snappy;
+
 create table a9a_model2_distcache
 as
 select 
@@ -50,15 +52,13 @@ select
  cast(avg(weight) as float) as weight
 from 
  (select 
-     logress_iter(
-          distcache_gets('a9a_model1_snappy', extract_feature(addBias(features)), cast(0 as float)), 
-          label, 
-          "-total_steps ${total_steps} -eta0 0.095"
-     )  as (feature,weight)
+      logress(
+          addBias(features),
+          label,
+          "-total_steps ${total_steps} -eta0 0.095 -loadmodel ${modelfile}"
+     ) as (feature,weight)
   from 
      a9atrain
  ) t 
 group by feature;
 ```
-
-See [this PR](https://github.com/myui/hivemall/pull/64) to get the detail of **distributed_gets()**.
