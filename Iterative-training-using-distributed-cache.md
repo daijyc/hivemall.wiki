@@ -53,7 +53,7 @@ select
 from 
  (select 
      logress_iter(
-          distcache_gets('a9a_model1_snappy', extract_feature(features), cast(0 as float)), 
+          distcache_gets('a9a_model1_snappy', extract_feature(addBias(features)), cast(0 as float)), 
           label, 
           "-total_steps ${total_steps} -eta0 0.095"
      )  as (feature,weight)
