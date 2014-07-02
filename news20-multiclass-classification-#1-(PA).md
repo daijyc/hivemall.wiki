@@ -34,8 +34,7 @@ group by label, feature;
 
 ## prediction
 ```
-drop table news20mc_pa2_predict1;
-create table news20mc_pa2_predict1 
+create or replace view news20mc_pa2_predict1 
 as
 select 
   rowid, 
