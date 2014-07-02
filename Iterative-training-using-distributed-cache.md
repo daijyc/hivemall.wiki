@@ -11,6 +11,7 @@ use a9a;
 
 set hivevar:total_steps=32561;
 
+-- It would be better to use compressed table because file is distributed to all workers
 SET hive.exec.compress.output=true;
 -- SET mapred.output.compression.type=BLOCK;
 -- SET mapred.output.compression.codec=org.apache.hadoop.io.compress.SnappyCodec;
