@@ -8,8 +8,6 @@ One is as shown in [this example](https://github.com/myui/hivemall/wiki/a9a-bina
 
 _Note: this feature is supported since hivemall v0.2 (Hive v0.11) or later._
 
----
-
 # 1st iteration
 ```sql
 use a9a;
