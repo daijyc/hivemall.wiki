@@ -1,3 +1,5 @@
+Note: this feature is supported since Hivemall v0.2 (Hive v0.11) or later.
+
 # News20 binary classification with Confidence Weight
 
 ## 1st iteration
