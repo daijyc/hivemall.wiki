@@ -17,7 +17,8 @@ Welcome to the hivemall wiki!
 * [Use rand_amplify() to get better prediction results](https://github.com/myui/hivemall/wiki/Tips-%231-use-rand_amplify()-instead-of-iterations)
 * [Using explicit addBias() for a better prediction](https://github.com/myui/hivemall/wiki/Using-explicit-addBias()-for-a-better-prediction)
 * [Ensemble learning for stable prediction](https://github.com/myui/hivemall/wiki/news20-multiclass-classification-%233-Ensemble-learning)
-* [Iterative training using distributed cache (logistic regression on a9a dataset)](https://github.com/myui/hivemall/wiki/Iterative-training-using-distributed-cache) ([Classification using Confidence Weight on news20 binary/multiclass dataset](https://github.com/myui/hivemall/wiki/Iteration-training-of-new20-binary-multiclass-classification-with-CW-multiclass-CW))
+* [Iterative training using distributed cache (logistic regression on a9a dataset)](https://github.com/myui/hivemall/wiki/Iterative-training-using-distributed-cache)
+([Classification using Confidence Weight on news20 binary/multiclass dataset](https://github.com/myui/hivemall/wiki/Iteration-training-of-new20-binary-multiclass-classification-with-CW-multiclass-CW))
 
 ## Feature Engineering
 
