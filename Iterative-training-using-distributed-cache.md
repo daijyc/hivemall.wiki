@@ -60,8 +60,8 @@ from
 group by feature;
 ```
 
-By setting "-outputs_touched" option, each trainer outputs weights touched in training.
-This option is intended to use with "-loadmodel" option.
+_By setting "-outputs_touched" option, each trainer outputs weights touched in training.
+This option is intended to use with "-loadmodel" option._
 
 # Evaluation
 
