@@ -1,7 +1,7 @@
 A trainer learns the function f(x)=y, or weights _W_, of the following form to predict a label y where x is a feature vector.
 _y=f(x)=Wx_
 
-Without a bias clause (and regularization), f(x) cannot make a hyperplane that divides (1,1) and (2,2) becuase f(x) crosses the origin point (0,0).
+Without a bias clause (or regularization), f(x) cannot make a hyperplane that divides (1,1) and (2,2) becuase f(x) crosses the origin point (0,0).
 
 With bias clause b, a trainer learns the following f(x).
 _f(x)=Wx+b_ 
