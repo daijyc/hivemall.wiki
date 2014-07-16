@@ -1,12 +1,11 @@
 # create a dual table
 
-Put [dual.txt](https://github.com/myui/hivemall/blob/master/scripts/misc/dual.txt) on ~/tmp and load it into a [dual table](http://en.wikipedia.org/wiki/DUAL_table) as follows:
+Create a [dual table](http://en.wikipedia.org/wiki/DUAL_table) as follows:
 ```sql
-create table dual (
+CREATE TABLE dual (
   dummy int
 );
-
-load data local inpath './tmp/dual.txt' into table dual;
+INSERT INTO TABLE dual SELECT count(*) FROM dual;
 ```
 
 # Sparse dataset generation by a single task
