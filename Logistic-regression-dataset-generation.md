@@ -13,7 +13,7 @@ load data local inpath './tmp/dual.txt' into table dual;
 ```sql
 create table regression_data1
 as
-select lr_datagen("-n_examples 9999 -n_features 10 -seed 100") as (label,features)
+select lr_datagen("-n_examples 10k -n_features 10 -seed 100") as (label,features)
 from dual;
 ```
 Find the details of the option in [RegressionDataGeneratorUDTF.java](https://github.com/myui/hivemall/blob/master/src/main/hivemall/dataset/RegressionDataGeneratorUDTF.java#L45).
