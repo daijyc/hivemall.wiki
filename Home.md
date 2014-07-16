@@ -31,7 +31,7 @@ Welcome to the hivemall wiki!
 
 ## Data generation
 
-1. [classification/logistic regression](https://github.com/myui/hivemall/wiki/Regression-dataset-generation)
+1. [classification/logistic regression]https://github.com/myui/hivemall/wiki/Logistic-regression-dataset-generation)
 
 # Binary Classification
 
