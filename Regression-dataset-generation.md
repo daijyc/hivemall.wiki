@@ -33,7 +33,7 @@ Time taken: 0.046 seconds, Fetched: 2 row(s)
 ```
 
 # Dense dataset generation
-```
+```sql
 create table regression_data_dense
 as
 select regression_datagen("-dense -n_examples 9999 -n_features 100 -n_dims 100") as (label,features)
