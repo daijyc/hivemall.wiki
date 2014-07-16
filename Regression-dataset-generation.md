@@ -26,6 +26,19 @@ label                   float                   None
 features                array<string>           None
 ```
 
+# Dense dataset generation
+```
+create table regression_data_dense
+as
+select regression_datagen("-dense -n_examples 9999 -n_features 100 -n_dims 100") as (label,features)
+from dual;
+
+hive> desc regression_data_dense;
+OK
+label                   float                   None
+features                array<float>            None
+```
+
 # Dataset generation using multiple inserts
 ```sql
 create table regression_data2 (
