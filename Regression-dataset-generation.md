@@ -9,7 +9,7 @@ create table dual (
 load data local inpath './tmp/dual.txt' into table dual;
 ```
 
-# Serial dataset generation by a single task
+# Sparse dataset generation by a single task
 ```sql
 create table regression_data1
 as
