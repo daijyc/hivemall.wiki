@@ -29,6 +29,10 @@ Welcome to the hivemall wiki!
 
 1. [Statistical evaluation of a prediction model](https://github.com/myui/hivemall/wiki/Statistical-evaluation-of-a-prediction-model)
 
+## Data generation
+
+1. [Regression dataset generation](https://github.com/myui/hivemall/wiki/Regression-dataset-generation)
+
 # Binary Classification
 
 ### a9a binary classification
