@@ -9,7 +9,7 @@ create table dual (
 load data local inpath './tmp/dual.txt' into table dual;
 ```
 
-# Dataset generation by a single task
+# Serial dataset generation by a single task
 ```sql
 create table regression_data1
 as
@@ -24,4 +24,23 @@ hive> desc regression_data1;
 OK
 label                   float                   None
 features                array<string>           None
+```
+
+# Parallel dataset generation using multiple inserts
+```sql
+create table regression_data2 (
+  label float,
+  features array<string>
+) PARTITIONED BY (seed int);
+
+FROM dual
+INSERT OVERWRITE TABLE regression_data2 PARTITION (seed = 1)
+  SELECT regression_datagen("-n_examples 10000 -seed 1") as (label,features)
+INSERT OVERWRITE TABLE regression_data2 PARTITION (seed = 2)
+  SELECT regression_datagen("-n_examples 10000 -seed 2") as (label,features)
+INSERT OVERWRITE TABLE regression_data2 PARTITION (seed = 3)
+  SELECT regression_datagen("-n_examples 10000 -seed 3") as (label,features)
+INSERT OVERWRITE TABLE regression_data2 PARTITION (seed = 4)
+  SELECT regression_datagen("-n_examples 10000 -seed 4") as (label,features)
+;
 ```
