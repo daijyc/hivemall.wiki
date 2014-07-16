@@ -31,7 +31,7 @@ Welcome to the hivemall wiki!
 
 ## Data generation
 
-1. [Regression](https://github.com/myui/hivemall/wiki/Regression-dataset-generation)
+1. [classification](https://github.com/myui/hivemall/wiki/Regression-dataset-generation)
 
 # Binary Classification
 
