@@ -26,7 +26,7 @@ label                   float                   None
 features                array<string>           None
 ```
 
-# Parallel dataset generation using multiple inserts
+# Dataset generation using multiple inserts
 ```sql
 create table regression_data2 (
   label float,
