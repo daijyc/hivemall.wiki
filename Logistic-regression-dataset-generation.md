@@ -33,6 +33,7 @@ Time taken: 0.046 seconds, Fetched: 2 row(s)
 ```
 
 # Classification dataset generation
+You can used "-cl" option to generation 0/1 label.
 ```sql
 select lr_datagen("-cl") as (label,features)
 from dual 
