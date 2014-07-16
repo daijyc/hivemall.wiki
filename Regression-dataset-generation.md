@@ -19,3 +19,9 @@ from dual;
 Find the details of the option in [RegressionDataGeneratorUDTF.java](https://github.com/myui/hivemall/blob/master/src/main/hivemall/dataset/RegressionDataGeneratorUDTF.java#L45).
 
 You can generate a sparse dataset as well as a dense dataset. By the default, a sparse dataset is generated.
+```sql
+hive> desc regression_data1;
+OK
+label                   float                   None
+features                array<string>           None
+```
