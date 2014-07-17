@@ -5,7 +5,7 @@ Create a [dual table](http://en.wikipedia.org/wiki/DUAL_table) as follows:
 CREATE TABLE dual (
   dummy int
 );
-INSERT INTO TABLE dual SELECT count(*) FROM dual;
+INSERT INTO TABLE dual SELECT count(*)+1 FROM dual;
 ```
 
 # Sparse dataset generation by a single task
