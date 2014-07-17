@@ -63,17 +63,17 @@ OK
 Time taken: 0.044 seconds, Fetched: 1 row(s)
 ```
 
-# Parallel and scalable data generation using multiple reducers
+# Parallel and scalable data generation using multiple reducers (RECOMMENDED)
 ```sql
+set hivevar:n_parallel_datagen=10;
+
 create or replace view seq10 
 as
 select * from (
-  select explode(seq) as idx
-  from (
-    select array(1,2,3,4,5,6,7,8,9,10) as seq from dual
-  ) t1
-) t2
-DISTRIBUTE BY idx;
+  select generate_series(1,${n_parallel_datagen})
+  from dual 
+) t
+DISTRIBUTE BY value;
 
 set mapred.reduce.tasks=10;
 create table lrdata1k
