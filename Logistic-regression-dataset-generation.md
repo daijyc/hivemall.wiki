@@ -15,7 +15,7 @@ as
 select lr_datagen("-n_examples 10k -n_features 10 -seed 100") as (label,features)
 from dual;
 ```
-Find the details of the option in [LogisticRegressionDataGeneratorUDTF.java](https://github.com/myui/hivemall/blob/master/src/main/hivemall/dataset/LogisticRegressionDataGeneratorUDTF.java#L45).
+Find the details of the option in [LogisticRegressionDataGeneratorUDTF.java](https://github.com/myui/hivemall/blob/master/src/main/hivemall/dataset/LogisticRegressionDataGeneratorUDTF.java#L49).
 
 You can generate a sparse dataset as well as a dense dataset. By the default, a sparse dataset is generated.
 ```sql
