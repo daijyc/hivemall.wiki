@@ -63,6 +63,26 @@ OK
 Time taken: 0.044 seconds, Fetched: 1 row(s)
 ```
 
+# Parallel and scalable data generation using multiple reducers
+```sql
+create or replace view seq10 
+as
+select * from (
+  select explode(seq) as idx
+  from (
+    select array(1,2,3,4,5,6,7,8,9,10) as seq from dual
+  ) t1
+) t2
+DISTRIBUTE BY idx;
+
+set mapred.reduce.tasks=10;
+create table lrdata10k
+as
+select lr_datagen("-n_examples 100")
+from seq10;
+set mapred.reduce.tasks=-1; -- reset to the default
+```
+
 # Dataset generation using multiple inserts
 ```sql
 create table regression_data2 (
