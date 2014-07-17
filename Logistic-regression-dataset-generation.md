@@ -76,13 +76,13 @@ select * from (
 DISTRIBUTE BY idx;
 
 set mapred.reduce.tasks=10;
-create table lrdata10k
+create table lrdata1k
 as
 select lr_datagen("-n_examples 100")
 from seq10;
 set mapred.reduce.tasks=-1; -- reset to the default
 
-hive> select count(1) from lrdata10k;
+hive> select count(1) from lrdata1k;
 OK
 1000
 ```
