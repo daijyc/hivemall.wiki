@@ -75,12 +75,12 @@ select * from (
 ) t
 DISTRIBUTE BY value;
 
-set mapred.reduce.tasks=10;
+set mapred.reduce.tasks=${n_parallel_datagen};
 create table lrdata1k
 as
 select lr_datagen("-n_examples 100")
 from seq10;
-set mapred.reduce.tasks=-1; -- reset to the default
+set mapred.reduce.tasks=-1; -- reset to the default setting
 
 hive> select count(1) from lrdata1k;
 OK
