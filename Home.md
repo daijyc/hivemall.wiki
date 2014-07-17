@@ -11,6 +11,7 @@ Welcome to the hivemall wiki!
 ## Troubleshooting
 * [OutOfMemoryError in training](https://github.com/myui/hivemall/wiki/OutOfMemoryError-in-training)
 * [SemanticException Generate Map Join Task Error: Cannot serialize object](https://github.com/myui/hivemall/wiki/SemanticException-Generate-Map-Join-Task-Error:-Cannot-serialize-object)
+* [Asterisk argument for UDTF does not work](https://github.com/myui/hivemall/wiki/Asterisk-argument-for-UDTF-does-not-work)
 
 # Advanced topics
 
