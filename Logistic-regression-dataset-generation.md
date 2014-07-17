@@ -81,6 +81,10 @@ as
 select lr_datagen("-n_examples 100")
 from seq10;
 set mapred.reduce.tasks=-1; -- reset to the default
+
+hive> select count(1) from lrdata10k;
+OK
+1000
 ```
 
 # Dataset generation using multiple inserts
