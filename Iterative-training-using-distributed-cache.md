@@ -60,7 +60,7 @@ from
 group by feature;
 ```
 
-_By setting "-outputs_touched" option, each trainer outputs weights touched in training.
+_By setting "-output_untouched" option, each trainer outputs weights not touched in training.
 This option is intended to use with "-loadmodel" option._
 
 # Evaluation
