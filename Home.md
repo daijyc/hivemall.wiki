@@ -30,7 +30,7 @@ Welcome to the hivemall wiki!
 
 1. [Statistical evaluation of a prediction model](https://github.com/myui/hivemall/wiki/Statistical-evaluation-of-a-prediction-model)
 
-## Data generation
+## Dataset generation
 
 1. [classification/logistic regression](https://github.com/myui/hivemall/wiki/Logistic-regression-dataset-generation)
 
