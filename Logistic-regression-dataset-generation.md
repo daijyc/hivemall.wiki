@@ -1,4 +1,4 @@
-_Note this feature is supported from v0.2-alpha3._
+_Note this feature is supported from v0.2-alpha3 or later._
 
 # create a dual table
 
