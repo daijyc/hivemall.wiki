@@ -1,3 +1,5 @@
+_Note this feature is supported from v0.2-alpha3._
+
 # create a dual table
 
 Create a [dual table](http://en.wikipedia.org/wiki/DUAL_table) as follows:
