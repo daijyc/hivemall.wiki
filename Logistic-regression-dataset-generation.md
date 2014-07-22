@@ -66,7 +66,7 @@ Time taken: 0.044 seconds, Fetched: 1 row(s)
 ```
 
 # Parallel and scalable data generation using multiple reducers (RECOMMENDED)
-Dataset generation using 10 reducers.
+Dataset generation using (at max) 10 reducers.
 
 ```sql
 set hivevar:n_parallel_datagen=10;
