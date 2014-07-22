@@ -19,6 +19,7 @@ Logistic Regression
 ## Training
 ```sql
 -- set mapred.max.split.size=134217728; -- [optional] set if OOM caused at mappers on training
+-- SET mapred.max.split.size=67108864;
 select count(1) from training_orcfile;
 ```
 > 235582879
