@@ -31,6 +31,7 @@ STORED AS TEXTFILE LOCATION '/dataset/kdd10b/test';
 ```
 
 # Putting data into HDFS
+[conv.awk](https://raw.githubusercontent.com/myui/hivemall/master/scripts/misc/conv.awk)
 ```sh
 awk -f conv.awk kddb | hadoop fs -put - /dataset/kdd10b/train/kddb
 awk -f conv.awk kddb.t | hadoop fs -put - /dataset/kdd10b/test/kddb.t
