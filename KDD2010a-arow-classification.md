@@ -1,5 +1,3 @@
-# Adaptive Regularization of Weight Vectors (AROW)
-
 ## training
 ```sql
 drop table kdd10a_arow_model1;
