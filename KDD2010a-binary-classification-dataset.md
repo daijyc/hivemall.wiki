@@ -15,7 +15,7 @@ use kdd2010;
 
 create external table kdd10a_train (
   rowid int,
-  target float,
+  label int,
   features ARRAY<STRING>
 ) 
 ROW FORMAT DELIMITED FIELDS TERMINATED BY '\t' COLLECTION ITEMS TERMINATED BY "," 
@@ -23,7 +23,7 @@ STORED AS TEXTFILE LOCATION '/dataset/kdd10a/train';
 
 create external table kdd10a_test (
   rowid int, 
-  target float,
+  label int,
   features ARRAY<STRING>
 ) 
 ROW FORMAT DELIMITED FIELDS TERMINATED BY '\t' COLLECTION ITEMS TERMINATED BY "," 
@@ -42,7 +42,7 @@ awk -f conv.awk kdda.t | hadoop fs -put - /dataset/kdd10a/test/kdda.t
 create table kdd10a_test_exploded as
 select 
   rowid,
-  target,
+  label,
   split(feature,":")[0] as feature,
   cast(split(feature,":")[1] as float) as value
 from 
