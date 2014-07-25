@@ -51,7 +51,7 @@ Welcome to the hivemall wiki!
 ### KDD2010a/b binary classification
 * [Data preparation for KDD10a](https://github.com/myui/hivemall/wiki/KDD2010a-binary-classification-dataset)
 
-1. [AROW](https://github.com/myui/hivemall/wiki/KDD2010a-arow-classification)
+1. [PA/CW/AROW/SCW](https://github.com/myui/hivemall/wiki/KDD2010a-classification)
 
 * [Data preparation for KDD10b](https://github.com/myui/hivemall/wiki/KDD2010b-binary-classification-dataset)
 
