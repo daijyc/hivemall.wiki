@@ -48,7 +48,7 @@ Welcome to the hivemall wiki!
 1. [Perceptron, Passive Aggressive](https://github.com/myui/hivemall/wiki/news20-binary-classification-%231-(Perceptron-PA))
 2. [CW, AROW, SCW](https://github.com/myui/hivemall/wiki/news20-binary-classification-%232-(CW,-AROW,-SCW))
 
-### KDD2010 binary classification
+### KDD2010a/b binary classification
 * [Data preparation for KDD10a](https://github.com/myui/hivemall/wiki/KDD2010a-binary-classification-dataset)
 
 1. [AROW](https://github.com/myui/hivemall/wiki/KDD2010a-arow-classification)
