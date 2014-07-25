@@ -1,5 +1,6 @@
 ## training
 ```sql
+-- SET mapred.reduce.tasks=32;
 drop table kdd10b_arow_model1;
 create table kdd10b_arow_model1 as
 select 
