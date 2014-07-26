@@ -187,7 +187,7 @@ create table training_orcfile (
  rowid bigint,
  label float,
  features array<int>
-) STORED AS orc tblproperties ("orc.compress"="SNAPPY");
+) STORED AS orc tblproperties ("orc.compress"="SNAPPY", "orc.stripe.size"="67108864");
 ```
 _Caution: Joining between training table and user table takes a long time. Consider not to use gender and age and avoid joins if your Hadoop cluster is small._
 
