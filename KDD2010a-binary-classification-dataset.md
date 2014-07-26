@@ -39,6 +39,18 @@ awk -f conv.awk kdda.t | hadoop fs -put - /dataset/kdd10a/test/kdda.t
 
 # Make auxiliary tables
 ```sql
+create table kdd10a_train_orcfile (
+ rowid bigint,
+ label int,
+ features array<string>
+) STORED AS orc tblproperties ("orc.compress"="SNAPPY", "orc.stripe.size"="67108864");
+
+-- SET mapred.reduce.tasks=64;
+INSERT OVERWRITE TABLE kdd10a_train_orcfile
+select * from kdd10a_train
+CLUSTER BY rand();
+-- SET mapred.reduce.tasks=-1;
+
 create table kdd10a_test_exploded as
 select 
   rowid,
@@ -55,5 +67,5 @@ as
 select
    rand_amplify(${xtimes}, ${shufflebuffersize}, *) as (rowid, label, features)
 from  
-   kdd10a_train;
+   kdd10a_train_orcfile;
 ```
