@@ -43,7 +43,7 @@ create table kdd10a_train_orcfile (
  rowid bigint,
  label int,
  features array<string>
-) STORED AS orc tblproperties ("orc.compress"="SNAPPY", "orc.stripe.size"="67108864");
+) STORED AS orc tblproperties ("orc.compress"="SNAPPY");
 
 -- SET mapred.reduce.tasks=64;
 INSERT OVERWRITE TABLE kdd10a_train_orcfile
