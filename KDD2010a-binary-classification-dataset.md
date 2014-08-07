@@ -62,6 +62,7 @@ from
 
 set hivevar:xtimes=3;
 set hivevar:shufflebuffersize=1000;
+-- set hivemall.amplify.seed=32;
 create or replace view kdd10a_train_x3
 as
 select
