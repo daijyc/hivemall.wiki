@@ -59,7 +59,7 @@ select
  argmin_kld(weight,covar)as weight
 from 
  (select 
-     train_arow(addBias(features),label) as (feature,weight,covar)
+     train_arow(addBias(features),label,"-dense") as (feature,weight,covar)
   from 
      webspam_train_x3
  ) t 
@@ -100,7 +100,7 @@ select
  argmin_kld(weight,covar)as weight
 from 
  (select 
-     train_scw(addBias(features),label) as (feature,weight,covar)
+     train_scw(addBias(features),label,"-dense") as (feature,weight,covar)
   from 
      webspam_train_x3
  ) t 
