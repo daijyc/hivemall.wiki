@@ -57,6 +57,9 @@ Welcome to the hivemall wiki!
 
 1. [AROW](https://github.com/myui/hivemall/wiki/KDD2010b-arow-classification)
 
+### Webspam binary classification
+* [Data pareparation](https://github.com/myui/hivemall/wiki/webspam-dataset)
+
 # Multiclass Classification
 
 ### news20 multiclass classification
