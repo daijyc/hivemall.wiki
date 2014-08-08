@@ -7,7 +7,7 @@ http://www.kddcup2012.org/c/kddcup2012-track2
 
 |    File    |    Size     |    Records   |
 |:-----------|------------:|:------------:|
-| KDD_Track2_solution.csv | 202MB | 20,297,594 |
+| KDD_Track2_solution.csv | 244MB | 20,297,595 |
 | descriptionid_tokensid.txt | 268MB | 3,171,830 |
 | purchasedkeywordid_tokensid.txt | 26MB | 1,249,785 |
 | queryid_tokensid.txt | 704MB | 26,243,606 |
@@ -103,7 +103,7 @@ hadoop fs -put - /kddcup2012/track2/testing/test.tsv
 
 hadoop fs -put userid_profile.txt /kddcup2012/track2/user/user.tsv
 
-gawk '{print NR","$0;}' KDD_Track2_solution.csv | \
+tail -n +2 KDD_Track2_solution.csv | sed -e 's/Public/FALSE/g' | sed -e 's/Private/TRUE/g' | gawk '{print NR","$0;}' \
 hadoop fs -put - /kddcup2012/track2/solution/solution.csv
 
 hadoop fs -put  queryid_tokensid.txt /kddcup2012/track2/query/tokensid.tsv
