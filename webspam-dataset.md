@@ -33,7 +33,10 @@ as
 select * from webspam_raw TABLESAMPLE(1000 ROWS) s
 CLUSTER BY rand(43)
 limit 70000;
+```
 
+# Make auxiliary tables
+```sql
 create table webspam_train_orcfile (
  rowid int,
  label int,
@@ -50,10 +53,7 @@ from webspam_raw s
 where not exists (select rowid from webspam_test t where s.rowid = t.rowid)
 CLUSTER BY rand(43);
 -- SET mapred.reduce.tasks=-1;
-```
 
-# Make auxiliary tables
-```sql
 set hivevar:xtimes=3;
 set hivevar:shufflebuffersize=1000;
 set hivemall.amplify.seed=32;
