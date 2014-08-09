@@ -46,8 +46,9 @@ Moreover, other Hadoop components consumes memory spaces. It would be about 820M
 So, make `mapreduce.reduce.java.opts * (1 - mapreduce.reduce.input.buffer.percent)` as large as possible.
 
 ---
-# Formula to estimate consumed memory in Hivemall for a dense model
+# Formula to estimate consumed memory in Hivemall
 
+For a dense model, Hivemall consumes memory of 
 ```
 feature_dimensions (2^24 by the default) * 4 bytes (float) * 2 (iff covariance is calculated)
 ```
