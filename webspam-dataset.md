@@ -40,9 +40,13 @@ create table webspam_train_orcfile (
  features array<string>
 ) STORED AS orc tblproperties ("orc.compress"="SNAPPY");
 
--- SET mapred.reduce.tasks=64;
+-- SET mapred.reduce.tasks=128;
 INSERT OVERWRITE TABLE webspam_train_orcfile
-select * from webspam_raw s
+select
+  s.rowid, 
+  label,
+  addBias(features) as features
+from webspam_raw s
 where not exists (select rowid from webspam_test t where s.rowid = t.rowid)
 CLUSTER BY rand(43);
 -- SET mapred.reduce.tasks=-1;
