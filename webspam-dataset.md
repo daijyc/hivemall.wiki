@@ -55,7 +55,7 @@ CLUSTER BY rand(43);
 -- SET mapred.reduce.tasks=-1;
 
 set hivevar:xtimes=3;
-set hivevar:shufflebuffersize=1000;
+set hivevar:shufflebuffersize=100;
 set hivemall.amplify.seed=32;
 create or replace view webspam_train_x3
 as
