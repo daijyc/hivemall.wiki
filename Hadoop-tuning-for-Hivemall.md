@@ -1,0 +1,62 @@
+# Prerequisites 
+
+Please refer the following guides for Hadoop tuning:
+
+* http://hadoopbook.com/
+* http://www.slideshare.net/cloudera/mr-perf
+
+---
+
+# Formula to estimate consumed memory in Hivemall for a dense model
+
+```
+feature_dimensions (2^24 by the default) * 4 bytes (float) * 2 (iff covariance is calculated)
+```
+> 2^24 * 4 bytes * 2 = 134217728 bytes ≈ 134MB
+
+When [SpaceEfficientDenseModel](https://github.com/myui/hivemall/blob/master/src/main/hivemall/common/SpaceEfficientDenseModel.java) is used, the formula changes as follows:
+```
+feature_dimensions (assume here 2^25) * 2 bytes (short) * 2 (iff covariance is calculated)
+```
+> 2^25 * 2 bytes * 2 = 134217728 bytes ≈ 134MB
+
+Note: Hivemall uses a [sparse representation](https://github.com/myui/hivemall/blob/master/src/main/hivemall/common/SparseModel.java) of prediction model (using a hash table) by the default. Use "[-densemodel](https://github.com/myui/hivemall/blob/master/src/main/hivemall/LearnerBaseUDTF.java#L73)" option to use a dense model.
+
+# Mapper-side configuration
+_Mapper configuration is important for hivemall when training runs on mappers (e.g., when using rand_amplify())._
+
+```
+mapreduce.map.java.opts="-Xmx2048m -XX:+PrintGCDetails" (YARN)
+mapred.map.child.java.opts="-Xmx2048m -XX:+PrintGCDetails" (MR v1)
+
+mapreduce.task.io.sort.mb=1024 (YARN)
+io.sort.mb=1024 (MR v1)
+```
+
+Hivemall can use at max 1024MB in the above case.
+> mapreduce.map.java.opts - mapreduce.task.io.sort.mb = 2048MB - 1024MB = 1024MB
+
+Moreover, other Hadoop components consumes memory spaces. It would be about 1024MB * 0.5 or so is available for Hivemall.
+ 
+So, make `mapreduce.map.java.opts - mapreduce.task.io.sort.mb` as large as possible.
+
+# Reducer-side configuration
+_Reducer configuration is important for hivemall when training runs on reducers (e.g., when using amplify())._
+
+```
+mapreduce.reduce.java.opts="-Xmx2048m -XX:+PrintGCDetails" (YARN)
+mapred.reduce.child.java.opts="-Xmx2048m -XX:+PrintGCDetails" (MR v1)
+
+mapreduce.reduce.shuffle.input.buffer.percent=0.6 (YARN)
+mapred.reduce.shuffle.input.buffer.percent=0.6 (MR v1)
+
+-- mapreduce.reduce.input.buffer.percent=0.2 (YARN)
+-- mapred.job.reduce.input.buffer.percent=0.2 (MR v1)
+```
+
+Hivemall can use at max 820MB in the above case.
+> mapreduce.reduce.java.opts * (1 - mapreduce.reduce.input.buffer.percent) = 2048 * (1 - 0.6) ≈ 820 MB
+
+Moreover, other Hadoop components consumes memory spaces. It would be about 820MB * 0.5 or so is available for Hivemall. 
+
+So, make `mapreduce.reduce.java.opts * (1 - mapreduce.reduce.input.buffer.percent)` as large as possible.
