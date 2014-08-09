@@ -73,4 +73,4 @@ select
 from 
   webspam_test LATERAL VIEW explode(addBias(features)) t AS feature;
 ```
-Caution: For this dataset, use small *shufflebuffersize* because each training example has lots of features though (xtimes * shufflebuffersize * N) training examples are cached in memory.
+*Caution:* For this dataset, use small *shufflebuffersize* because each training example has lots of features though (xtimes * shufflebuffersize * N) training examples are cached in memory.
