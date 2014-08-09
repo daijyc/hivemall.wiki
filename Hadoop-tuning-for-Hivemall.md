@@ -36,7 +36,7 @@ io.sort.mb=1024 (MR v1)
 Hivemall can use at max 1024MB in the above case.
 > mapreduce.map.java.opts - mapreduce.task.io.sort.mb = 2048MB - 1024MB = 1024MB
 
-Moreover, other Hadoop components consumes memory spaces. It would be about 1024MB * 0.5 or so is available for Hivemall.
+Moreover, other Hadoop components consumes memory spaces. It would be about 1024MB * 0.5 or so is available for Hivemall. We recommend to set at least -Xmx2048m for a mapper.
  
 So, make `mapreduce.map.java.opts - mapreduce.task.io.sort.mb` as large as possible.
 
@@ -57,6 +57,6 @@ mapred.reduce.shuffle.input.buffer.percent=0.6 (MR v1)
 Hivemall can use at max 820MB in the above case.
 > mapreduce.reduce.java.opts * (1 - mapreduce.reduce.input.buffer.percent) = 2048 * (1 - 0.6) ≈ 820 MB
 
-Moreover, other Hadoop components consumes memory spaces. It would be about 820MB * 0.5 or so is available for Hivemall. 
+Moreover, other Hadoop components consumes memory spaces. It would be about 820MB * 0.5 or so is available for Hivemall. We recommend to set at least -Xmx2048m for a reducer.
 
 So, make `mapreduce.reduce.java.opts * (1 - mapreduce.reduce.input.buffer.percent)` as large as possible.
