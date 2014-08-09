@@ -55,6 +55,7 @@ CLUSTER BY rand(43);
 -- SET mapred.reduce.tasks=-1;
 
 set hivevar:xtimes=3;
+-- use small shufflebuffersize because (xtimes * shufflebuffersize * N) training examples are cached in memory and each training example has lots of features.
 set hivevar:shufflebuffersize=100;
 set hivemall.amplify.seed=32;
 create or replace view webspam_train_x3
