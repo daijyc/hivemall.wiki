@@ -18,7 +18,8 @@ select
  cast(voted_avg(weight) as float) as weight
 from 
  (select 
-     train_pa1(features,label,"-dense -dims 33554432") as (feature,weight)
+     train_pa1(features,label) as (feature,weight) -- sparse model
+     -- train_pa1(features,label,"-dense -dims 33554432") as (feature,weight)
   from 
      webspam_train_x3
  ) t 
@@ -60,7 +61,7 @@ select
  argmin_kld(weight,covar)as weight
 from 
  (select 
-     train_arow(features,label,"-dense -dims 33554432") as (feature,weight,covar)
+     train_arow(features,label) as (feature,weight,covar)
   from 
      webspam_train_x3
  ) t 
@@ -102,7 +103,7 @@ select
  argmin_kld(weight,covar)as weight
 from 
  (select 
-     train_scw(features,label,"-dense -dims 33554432") as (feature,weight,covar)
+     train_scw(features,label) as (feature,weight,covar)
   from 
      webspam_train_x3
  ) t 
