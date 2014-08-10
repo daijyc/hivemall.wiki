@@ -61,6 +61,8 @@ Welcome to the hivemall wiki!
 ### Webspam binary classification
 * [Data pareparation](https://github.com/myui/hivemall/wiki/webspam-dataset)
 
+1. [PA1,AROW,SCW](https://github.com/myui/hivemall/wiki/webspam-binary-classification)
+
 # Multiclass Classification
 
 ### news20 multiclass classification
