@@ -48,6 +48,7 @@ from
 select count(1)/70000 from webspam_pa1_submit1 
 where actual = predicted;
 ```
+> Prediction accuracy: 0.9625142857142858
 
 # AROW
 
@@ -89,6 +90,7 @@ from
 select count(1)/70000 from webspam_arow_submit1 
 where actual = predicted;
 ```
+> Prediction accuracy: 0.9751714285714286
 
 # SCW1
 
@@ -130,3 +132,4 @@ from
 select count(1)/70000 from webspam_scw_submit1 
 where actual = predicted;
 ```
+> Prediction accuracy: 0.9772428571428572
