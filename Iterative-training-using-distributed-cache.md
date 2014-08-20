@@ -26,6 +26,7 @@ from
 group by feature;
 
 SET hive.exec.compress.output=false;
+-- desc extended a9a_model1_snappy;
 ```
 
 ```sql
