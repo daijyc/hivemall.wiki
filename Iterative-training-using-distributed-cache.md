@@ -26,10 +26,11 @@ from
 group by feature;
 
 SET hive.exec.compress.output=false;
--- desc extended a9a_model1_snappy;
 ```
 
 ```sql
+-- desc extended a9a_model1_snappy;
+
 -- Copy a hive table on HDFS to distributed cache
 -- Note that the table must be formatted in the Hive's default SequenceFile format
 add file hdfs://dm01:8020/user/hive/warehouse/a9a.db/a9a_model1_snappy;
