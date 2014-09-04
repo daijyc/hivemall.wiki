@@ -1,9 +1,10 @@
 Prerequisite
 ============
 
-* Hive 0.9 or later (Using Hivemall on Hive 0.8.1 requires re-building the jar package)
+* Hive 1.1 or later
 
 * [hivemall.jar](https://github.com/myui/hivemall/tree/master/target/hivemall.jar)
+* [hivemall-with-dependencies.jar](https://github.com/myui/hivemall/raw/master/target/hivemall-with-dependencies.jar)
 * [define-all.hive](https://github.com/myui/hivemall/tree/master/scripts/ddl/define-all.hive)
 
 Installation
@@ -12,7 +13,8 @@ Installation
 ```
 $ hive
 
-add jar /tmp/hivemall.jar;
+-- add jar /tmp/hivemall.jar; -- hivemall v0.2 or before
+add jar hivemall-with-dependencies.jar; -- hivemall v0.3 or later
 source /tmp/define-all.hive;
 ```
 
