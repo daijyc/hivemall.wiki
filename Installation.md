@@ -14,7 +14,7 @@ Installation
 $ hive
 
 -- add jar /tmp/hivemall.jar; -- hivemall v0.2 or before
-add jar hivemall-with-dependencies.jar; -- hivemall v0.3 or later
+add jar /tmp/hivemall-with-dependencies.jar; -- hivemall v0.3 or later
 source /tmp/define-all.hive;
 ```
 
