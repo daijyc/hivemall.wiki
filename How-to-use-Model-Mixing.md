@@ -28,7 +28,7 @@ wget --no-check-certificate https://github.com/myui/hivemall/raw/master/target/h
 ```
 
 We assume in this example that Mix servers are running on host01, host03 and host03.
-The default port used by Mix server is 11212 and the port is configurable through "-port" option to run_mixserv.sh. 
+The default port used by Mix server is 11212 and the port is configurable through "-port" option of run_mixserv.sh. 
 
 See [MixServer.java](https://github.com/myui/hivemall/blob/master/src/main/hivemall/mix/server/MixServer.java#L74) to get detail of the Mix server options.
 
