@@ -1,4 +1,6 @@
-In this page, we will exlain how to use model mixing on Hivemall. The model mixing is useful for a better prediction performance and faster convergence in training classifiers.
+In this page, we will exlain how to use model mixing on Hivemall. The model mixing is useful for a better prediction performance and faster convergence in training classifiers. 
+
+You can find an explaration of the internal of MIX in [this slide](http://www.slideshare.net/myui/hivemall-mix-internal).
 
 Prerequisite
 ============
