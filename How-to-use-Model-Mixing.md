@@ -14,7 +14,7 @@ First, put the following files on server(s) that are accessible from Hadoop work
 * [target/hivemall-fat.jar](https://github.com/myui/hivemall/raw/master/target/hivemall-fat.jar) (This jar contains all dependencies jars)
 * [bin/run_mixserv.sh](https://github.com/myui/hivemall/raw/master/bin/run_mixserv.sh)
 
-_Make sure that hivemall-fat.jar is large in size and only used for Mix servers._
+_Caution: hivemall-fat.jar is large in size and only used for Mix servers._
 
 ```sh
 # Prepare a Mix Server
