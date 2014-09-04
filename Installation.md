@@ -3,8 +3,8 @@ Prerequisite
 
 * Hive 1.1 or later
 
-* [hivemall.jar](https://github.com/myui/hivemall/tree/master/target/hivemall.jar)
 * [hivemall-with-dependencies.jar](https://github.com/myui/hivemall/raw/master/target/hivemall-with-dependencies.jar)
+* [hivemall.jar](https://github.com/myui/hivemall/tree/master/target/hivemall.jar)
 * [define-all.hive](https://github.com/myui/hivemall/tree/master/scripts/ddl/define-all.hive)
 
 Installation
