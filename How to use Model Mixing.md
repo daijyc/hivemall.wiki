@@ -43,7 +43,7 @@ _Make sure that [hivemall-with-dependencies.jar](https://github.com/myui/hivemal
 
 Now, we explain that how to use mixing in [an example using KDD2010a dataset](https://github.com/myui/hivemall/wiki/KDD2010a-classification).
 
-Enabling Mix protocol from Hivemall is simple as follows:
+Enabling the mixing on Hivemall is simple as follows:
 ```sql
 use kdd2010;
 
