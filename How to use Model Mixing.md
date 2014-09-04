@@ -1,4 +1,4 @@
-In this page, we will exlain how to use model mixing on Hivemall. The model mixing is useful for a better prediction performance and faster convergence.
+In this page, we will exlain how to use model mixing on Hivemall. The model mixing is useful for a better prediction performance and faster convergence in training.
 
 Prerequisite
 ============
