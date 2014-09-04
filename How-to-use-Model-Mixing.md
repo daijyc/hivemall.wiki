@@ -41,7 +41,7 @@ Using Mix Protocol through Hivemall
 
 _Make sure that [hivemall-with-dependencies.jar](https://github.com/myui/hivemall/raw/master/target/hivemall-with-dependencies.jar) is used for installation. The jar contains minimum requirement jars (netty,jsr305) for running Hivemall on Hive._
 
-Now, we explain that how to use mixing in [an example using KDD2010a dataset(https://github.com/myui/hivemall/wiki/KDD2010a-classification).
+Now, we explain that how to use mixing in [an example using KDD2010a dataset](https://github.com/myui/hivemall/wiki/KDD2010a-classification).
 
 Enabling Mix protocol from Hivemall is simple as follows:
 ```sql
