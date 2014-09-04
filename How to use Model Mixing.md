@@ -1,0 +1,68 @@
+Prerequisite
+============
+
+* Hivemall v0.3 or later
+
+We recommend to use Mixing in a cluster with fast networking. The current standard GbE is enough through.
+
+Running Mix Server
+===================
+
+First, put the following files on server(s) that are accessible from Hadoop worker nodes:
+* [target/hivemall-fat.jar](https://github.com/myui/hivemall/raw/master/target/hivemall-fat.jar) (This jar contains all dependencies jars)
+* [bin/run_mixserv.sh](https://github.com/myui/hivemall/raw/master/bin/run_mixserv.sh)
+
+_Make sure that hivemall-fat.jar is large in size and only used for Mix servers._
+
+```sh
+# Prepare a Mix Server
+cd ~
+mkdir tmp
+cd ./tmp
+wget --no-check-certificate https://github.com/myui/hivemall/raw/master/target/hivemall-fat.jar https://github.com/myui/hivemall/raw/master/bin/run_mixserv.sh
+
+# run a Mix Server
+./run_mixserv.sh
+```
+
+We assume in this example that Mix servers are running on host01, host03 and host03.
+The default port used by Mix server is 11212 and the port is configurable through "-port" option to run_mixserv.sh. 
+
+See [MixServer.java](https://github.com/myui/hivemall/blob/master/src/main/hivemall/mix/server/MixServer.java#L74) to get detail of the Mix server options.
+
+We recommended to use multiple MIX servers to get better MIX throughput (3-5 or so would be enough for normal cluster size). The MIX protocol of Hivemall is *horizontally scalable* by adding MIX server nodes.
+
+Using Mix Protocol through Hivemall
+===================================
+
+[Install Hivemall](https://github.com/myui/hivemall/wiki/Installation) on Hive.
+
+_Make sure that [hivemall-with-dependencies.jar}(https://github.com/myui/hivemall/raw/master/target/hivemall-with-dependencies.jar) is used for installation. The jar contains minimum requirement jars (netty,jsr305) for running Hivemall on Hive._
+
+Now, we explain that how to use mixing in [an example using KDD2010a dataset]([https://github.com/myui/hivemall/wiki/KDD2010a-classification]).
+
+Enabling Mix protocol from Hivemall is simple as follows:
+```sql
+use kdd2010;
+
+create table kdd10a_pa1_model1 as
+select 
+ feature,
+ cast(voted_avg(weight) as float) as weight
+from 
+ (select 
+     train_pa1(addBias(features),label,"-mix host01,host02,host03") as (feature,weight)
+  from 
+     kdd10a_train_x3
+ ) t 
+group by feature;
+```
+
+All you have to do is just adding "*-mix*" training option as seen in the above query.
+
+The effect of model mixing
+===========================
+
+In my experience, the MIX improved the prediction performance of the above KDD2010a PA1 training on a 32 nodes cluster from 0.844835019263103 (w/o mix) to 0.8678096499719774 (w/ mix).
+
+The overhead of using MIX protocol is *almost negligible* because the MIX communication is efficiently handled using asynchronous non-blocking I/O. Furthermore, the training time could be improved on certain settings because of the faster convergence due to mixing. 
