@@ -21,6 +21,7 @@ Welcome to the hivemall wiki!
 * [Ensemble learning for stable prediction](https://github.com/myui/hivemall/wiki/news20-multiclass-classification-%233-Ensemble-learning)
 * [Iterative training using distributed cache (#1 Logistic Regression on a9a dataset)](https://github.com/myui/hivemall/wiki/Iterative-training-using-distributed-cache)
 ([#2 Classification using Confidence Weight on news20 binary/multiclass dataset](https://github.com/myui/hivemall/wiki/Iteration-training-of-new20-binary-multiclass-classification-with-CW-multiclass-CW))
+* [Mixing models for a better prediction convergence](https://github.com/myui/hivemall/wiki/How-to-use-Model-Mixing)
 
 ## Feature Engineering
 
