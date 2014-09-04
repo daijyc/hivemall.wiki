@@ -5,7 +5,7 @@ Prerequisite
 
 * Hivemall v0.3 or later
 
-We recommend to use Mixing in a cluster with fast networking. The current standard GbE is enough through.
+We recommend to use Mixing in a cluster with fast networking. The current standard GbE is enough though.
 
 Running Mix Server
 ===================
