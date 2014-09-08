@@ -1,3 +1,5 @@
+Note adagrad/adadelta is supported from hivemall v0.3b2 or later (or in the master branch).
+
 # Preparation 
 ```sql
 add jar ./tmp/hivemall-with-dependencies.jar;
