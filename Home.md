@@ -87,6 +87,7 @@ Welcome to the hivemall wiki!
 
 1. [Logistic Regression, Passive Aggressive](https://github.com/myui/hivemall/wiki/KDDCup-2012-track-2-CTR-prediction-(regression))
 2. [Logistic Regression with Amplifier](https://github.com/myui/hivemall/wiki/Tips-%231-use-rand_amplify()-instead-of-iterations)
+3. [AdaGrad, AdaDelta](https://github.com/myui/hivemall/wiki/KDDCup-2012-track-2-CTR-prediction-AdaGrad-AdaDelta)
 
 # Recommendation
 
