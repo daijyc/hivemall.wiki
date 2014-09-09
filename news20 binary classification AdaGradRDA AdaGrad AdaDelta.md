@@ -4,7 +4,6 @@ add jar ./tmp/hivemall-with-dependencies.jar;
 source ./tmp/define-all.hive;
 
 use news20;
-
 ```
 
 #[AdaGradRDA]
