@@ -8,7 +8,7 @@ use news20;
 
 #[AdaGradRDA]
 
-_Note that AdaGradRDA can only be applied to classification, not to regression._
+_Note that the current AdaGradRDA implmenetation can only be applied to classification, not to regression, because it uses hinge loss for the loss function._
 
 
 ## model building
