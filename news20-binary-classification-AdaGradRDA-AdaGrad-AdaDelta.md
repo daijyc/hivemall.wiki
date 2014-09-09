@@ -63,7 +63,7 @@ where actual == predicted;
 
 #[AdaGrad]
 
-_Note that AdaGrad is better suited for regression problem._
+_Note that AdaGrad is better suited for a regression problem because the current implementation only support logistic loss._
 
 ## model building
 ```
@@ -114,7 +114,7 @@ where actual == predicted;
 
 #[AdaDelta]
 
-_Note that AdaDelta is better suited for regression problem._
+_Note that AdaDelta is better suited for regression problem because the current implementation only support logistic loss._
 
 ## model building
 ```
