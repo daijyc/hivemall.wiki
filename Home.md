@@ -16,17 +16,20 @@ Welcome to the hivemall wiki!
 
 # Advanced topics
 
-* [Use rand_amplify() to get better prediction results](https://github.com/myui/hivemall/wiki/Tips-%231-use-rand_amplify()-instead-of-iterations)
-* [Using explicit addBias() for a better prediction](https://github.com/myui/hivemall/wiki/Using-explicit-addBias()-for-a-better-prediction)
 * [Ensemble learning for stable prediction](https://github.com/myui/hivemall/wiki/news20-multiclass-classification-%233-Ensemble-learning)
 * [Iterative training using distributed cache (#1 Logistic Regression on a9a dataset)](https://github.com/myui/hivemall/wiki/Iterative-training-using-distributed-cache)
 ([#2 Classification using Confidence Weight on news20 binary/multiclass dataset](https://github.com/myui/hivemall/wiki/Iteration-training-of-new20-binary-multiclass-classification-with-CW-multiclass-CW))
+
+## Particularly Important
+* [Using explicit addBias() for a better prediction](https://github.com/myui/hivemall/wiki/Using-explicit-addBias()-for-a-better-prediction)
+* [Use rand_amplify() to get better prediction results](https://github.com/myui/hivemall/wiki/Tips-%231-use-rand_amplify()-instead-of-iterations)
 * [Mixing models for a better prediction convergence (MIX server)](https://github.com/myui/hivemall/wiki/How-to-use-Model-Mixing)
 
 ## Feature Engineering
 
-1. [Feature Scaling](https://github.com/myui/hivemall/wiki/Feature-scaling)
-2. [Feature Hashing](https://github.com/myui/hivemall/wiki/KDDCup-2012-track-2-CTR-prediction-dataset#converting-feature-representation-by-feature-hashing)
+* [Feature Scaling](https://github.com/myui/hivemall/wiki/Feature-scaling)
+* [Feature Hashing](https://github.com/myui/hivemall/wiki/KDDCup-2012-track-2-CTR-prediction-dataset#converting-feature-representation-by-feature-hashing)
+* [TF-IDF calculation for feature vector](https://github.com/myui/hivemall/wiki/TFIDF-calculation)
 
 ## Evaluation
 
