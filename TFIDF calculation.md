@@ -31,7 +31,9 @@ select
   docid, 
   word
 from
-  wikipage LATERAL VIEW explode(tokenize(page,true)) t as word;
+  wikipage LATERAL VIEW explode(tokenize(page,true)) t as word
+where
+  not is_stopword(word);
 ```
 You can download the data of the wikipage table from [this link]( https://gist.githubusercontent.com/myui/190b91a3a792ccfceda0/raw/327acd192da4f96da8276dcdff01b19947a4373c/tfidf_test.tsv).
 
@@ -79,8 +81,6 @@ select
 from
   term_frequency tf 
   JOIN document_frequency df ON (tf.word = df.word)
-where
-  not is_stopword(tf.word)
 order by 
   tfidf desc;
 ```
