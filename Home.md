@@ -29,7 +29,7 @@ Welcome to the hivemall wiki!
 
 * [Feature Scaling](https://github.com/myui/hivemall/wiki/Feature-scaling)
 * [Feature Hashing](https://github.com/myui/hivemall/wiki/KDDCup-2012-track-2-CTR-prediction-dataset#converting-feature-representation-by-feature-hashing)
-* [TF-IDF calculation for feature vector](https://github.com/myui/hivemall/wiki/TFIDF-calculation)
+* [TF-IDF calculation for making feature vectors](https://github.com/myui/hivemall/wiki/TFIDF-calculation)
 
 ## Evaluation
 
