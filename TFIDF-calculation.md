@@ -58,7 +58,7 @@ create or replace view document_frequency
 as
 select
   word, 
-  count(1) docs
+  count(distinct docid) docs
 from
   wikipage_exploded
 group by
@@ -88,22 +88,20 @@ order by
 The result will be as follows:
 ```
 docid  word     tfidf
-1       justice 0.044721336062345074
-3       knowledge       0.027242380431330235
-1       based   0.027036580567227585
-1       discussion      0.027036580567227585
-1       religion        0.027036580567227585
-1       found   0.027036580567227585
-1       law     0.027036580567227585
-2       action  0.021876531910778225
-..
-..
+1       justice 0.0848920258170665
+3       knowledge       0.050693589658872065
+2       action  0.036928031918262105
+1       religion        0.0339568103268266
+1       law     0.0339568103268266
+1       found   0.0339568103268266
+1       discussion      0.0339568103268266
+  ...
+  ...
 2       common  0.009232007979565526
 2       cardinal        0.009232007979565526
 2       adequacy        0.009232007979565526
 2       actions 0.009232007979565526
 2       act     0.009232007979565526
-2       knowledge       0.007900290301541069
 2       experience      0.0073505704786300426
 2       often   0.0073505704786300426
 2       1       0.0073505704786300426
