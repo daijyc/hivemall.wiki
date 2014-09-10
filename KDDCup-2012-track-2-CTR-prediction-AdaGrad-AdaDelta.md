@@ -1,4 +1,4 @@
-Note adagrad/adadelta is supported from hivemall v0.3b2 or later (or in the master branch).
+_Note adagrad/adadelta is supported from hivemall v0.3b2 or later (or in the master branch)._
 
 # Preparation 
 ```sql
