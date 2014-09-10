@@ -78,7 +78,6 @@ from
 The result will be as follows:
 ```
 docid  word     tfidf
-..
 2       ability 0.014701140957260085
 3       accounts        0.012733803872559974
 3       acquired        0.012733803872559974
