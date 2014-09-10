@@ -1,5 +1,6 @@
 This documents explains how to compute [TF-IDF](http://en.wikipedia.org/wiki/Tf%E2%80%93idf) with Apache Hive/Hivemall.
-_ Note that this feature is supported since Hivemall v0.3-beta3 or later.
+
+_ Note that this feature is supported since Hivemall v0.3-beta3 or later._
 
 ```sql
 create temporary macro max2(x INT, y INT)
