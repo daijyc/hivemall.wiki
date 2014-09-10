@@ -1,3 +1,5 @@
+_Note that this feature is supported since Hivemall v0.3-beta2 or later._
+
 ## UDF preparation
 ```
 add jar ./tmp/hivemall-with-dependencies.jar;
