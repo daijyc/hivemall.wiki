@@ -66,7 +66,7 @@ group by
 ```sql
 -- set the total number of documents
 select count(distinct docid) from wikipage;
-set hivevar:n_docs=3.0;
+set hivevar:n_docs=3;
 
 select
   tf.docid,
