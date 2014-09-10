@@ -2,6 +2,7 @@ This documents explains how to compute [TF-IDF](http://en.wikipedia.org/wiki/Tf%
 
 _Note that this feature is supported since Hivemall v0.3-beta3 or later._
 
+# Define macros used in the TF-IDF computation
 ```sql
 create temporary macro max2(x INT, y INT)
 if(x>y,x,y);
