@@ -75,7 +75,11 @@ select
   tfidf(tf.freq, df.docs, ${n_docs}) as tfidf
 from
   term_frequency tf 
-  JOIN document_frequency df ON (tf.word = df.word);
+  JOIN document_frequency df ON (tf.word = df.word)
+where
+  not is_stopword(tf.word)
+order by 
+  tfidf desc;
 ```
 
 The result will be as follows:
