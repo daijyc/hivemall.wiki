@@ -1,3 +1,5 @@
+This documents explains how to compute TF-IDF with Apache Hive/Hivemall.
+
 ```sql
 create temporary macro max2(x INT, y INT)
 if(x>y,x,y);
