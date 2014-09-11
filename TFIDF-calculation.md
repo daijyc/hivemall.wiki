@@ -9,6 +9,9 @@ _Note that this feature is supported since Hivemall v0.3-beta3 or later. Macro i
 create temporary macro max2(x INT, y INT)
 if(x>y,x,y);
 
+-- create temporary macro idf(df_t INT, n_docs INT)
+-- (log(10, CAST(n_docs as FLOAT)/max2(1,df_t)) + 1.0);
+
 create temporary macro tfidf(tf FLOAT, df_t INT, n_docs INT)
 tf * (log(10, CAST(n_docs as FLOAT)/max2(1,df_t)) + 1.0);
 ```
