@@ -17,7 +17,7 @@ tf * (log(10, CAST(n_docs as FLOAT)/max2(1,df_t)) + 1.0);
 ```
 
 # Data preparation
-To calculate TF-IDF, you need to prepare a table with (docid/word) pair.
+To calculate TF-IDF, you need to prepare a table with (docid,word) pair.
 ```sql
 create external table wikipage (
   docid int,
