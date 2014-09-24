@@ -112,3 +112,4 @@ docid  word     tfidf
 2       experience      0.014001086678120098
 2       often   0.014001086678120098
 ```
+The upper result is considered to be appropriate as docid 1, 2, and 3 is the Wikipedia entry of Justice, Wisdom, and Knowledge, respectively.
