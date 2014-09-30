@@ -1,7 +1,7 @@
 Prerequisite
 ============
 
-* Hive 1.1 or later
+* Hive v0.11 or later
 * [hivemall-with-dependencies.jar](https://github.com/myui/hivemall/raw/master/target/hivemall-with-dependencies.jar)
 * ~~[hivemall.jar](https://github.com/myui/hivemall/blob/branch-0.2/target/hivemall.jar)~~
 * [define-all.hive](https://github.com/myui/hivemall/tree/master/scripts/ddl/define-all.hive)
