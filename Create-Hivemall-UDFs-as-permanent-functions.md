@@ -12,13 +12,13 @@ hadoop fs -put hivemall-with-dependencies.jar /apps/hivemall
 
 # Create permanent functions
 
-Then, create permanent functions using [define-all-as-permanent.hive](https://github.com/myui/hivemall/blob/master/scripts/ddl/define-all-as-permanent.hive), a DDL script to define permanent UDFs, as follows:
+Then, create permanent functions using [define-all-as-permanent.hive](https://github.com/myui/hivemall/blob/master/scripts/ddl/define-all-as-permanent.hive), a DDL script to define permanent UDFs.
 
+_The following is an auxiliary step to define functions for hivemall databases, not for the default database._
 ```sql
 CREATE DATABASE IF NOT EXISTS hivemall;
 USE hivemall;
 ```
-_This is an auxiliary step to define functions for hivemall databases, not for the default database._
 
 ```sql
 set hivevar:hivemall_jar=hdfs:///apps/hivemall/hivemall-with-dependencies.jar;
