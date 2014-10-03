@@ -24,6 +24,6 @@ _You can find a brief introduction to Hivemall in [this slide](http://www.slides
 Automatic UDF setup
 ===================
 
-Specify the above setup commands in _$HOME/.hiverc_.
+You can avoid issuing the installation command for each session by specifing the above commands in _$HOME/.hiverc_.
 
-Hive CLI automatically load UDFs for the session. Get details in [Hive's manual](https://cwiki.apache.org/confluence/display/Hive/LanguageManual+Cli#LanguageManualCli-ThehivercFile).
+Hive CLI automatically load Hivemall's temporary UDFs for each session. Find details in [Hive's manual](https://cwiki.apache.org/confluence/display/Hive/LanguageManual+Cli#LanguageManualCli-ThehivercFile).
