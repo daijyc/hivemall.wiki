@@ -27,4 +27,3 @@ Automatic UDF setup
 Specify the above setup commands in _$HOME/.hiverc_.
 
 Hive CLI automatically load UDFs for the session. Get details in [Hive's manual](https://cwiki.apache.org/confluence/display/Hive/LanguageManual+Cli#LanguageManualCli-ThehivercFile).
-[Hiveserver2](https://cwiki.apache.org/confluence/display/Hive/Setting+Up+HiveServer2) also loads the global _$HIVE_CONF_DIR/.hiverc_ file since [Hive v1.4](https://issues.apache.org/jira/browse/HIVE-5160).
