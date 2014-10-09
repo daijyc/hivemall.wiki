@@ -1,8 +1,8 @@
 [http://www.csie.ntu.edu.tw/~cjlin/libsvmtools/datasets/binary.html#kdd2010 (algebra)](http://www.csie.ntu.edu.tw/~cjlin/libsvmtools/datasets/binary.html#kdd2010 (algebra))
 
 * # of classes: 2
-* # of data: 8,407,752 / 510,302 (testing)
-* # of features: 20,216,830 / 20,216,830 (testing)
+* # of data: 8,407,752 (training) / 510,302 (testing)
+* # of features: 20,216,830 in about 2.73 GB (training) / 20,216,830 (testing) 
 
 ---
 # Define training/testing tables
