@@ -9,7 +9,7 @@ Then, the predicted model considers bias existing in the dataset and the predict
 
 **addBias()** of Hivemall, adds a bias to a feature vector. 
 To enable a bias clause, use addBias() for **both**_(important!)_ training and test data as follows.
-The bias _b_ is a feature of "-1" by the default. See hivemall.ftvec.AddBiasUDF for the detail.
+The bias _b_ is a feature of "0" ("-1" in before v0.3) by the default. See [hivemall.ftvec.AddBiasUDF](https://github.com/myui/hivemall/blob/master/src/main/hivemall/ftvec/AddBiasUDF.java) for the detail.
 
 # Adding a bias clause to test data
 ```sql
