@@ -1,0 +1,7 @@
+The default _hive.input.format_ is set to _org.apache.hadoop.hive.ql.io.CombineHiveInputFormat_.
+This configuration could give less number of mappers than split size of the input table.
+
+Try setting _org.apache.hadoop.hive.ql.io.HiveInputFormat_ for _hive.input.format_.
+```
+set hive.input.format=org.apache.hadoop.hive.ql.io.HiveInputFormat;
+```
