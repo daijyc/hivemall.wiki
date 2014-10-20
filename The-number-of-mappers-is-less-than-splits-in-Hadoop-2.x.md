@@ -5,3 +5,9 @@ Try setting _org.apache.hadoop.hive.ql.io.HiveInputFormat_ for _hive.input.forma
 ```
 set hive.input.format=org.apache.hadoop.hive.ql.io.HiveInputFormat;
 ```
+
+Note Apache Tez uses _org.apache.hadoop.hive.ql.io.HiveInputFormat_ by the default.
+```
+set hive.tez.input.format;
+``` 
+> hive.tez.input.format=org.apache.hadoop.hive.ql.io.HiveInputFormat
