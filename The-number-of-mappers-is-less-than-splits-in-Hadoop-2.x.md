@@ -11,3 +11,10 @@ Note Apache Tez uses _org.apache.hadoop.hive.ql.io.HiveInputFormat_ by the defau
 set hive.tez.input.format;
 ``` 
 > hive.tez.input.format=org.apache.hadoop.hive.ql.io.HiveInputFormat
+
+***
+
+You can then control the maximum number of mappers via setting:
+```
+set mapreduce.job.maps=128;
+```
