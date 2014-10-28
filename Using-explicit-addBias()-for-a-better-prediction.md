@@ -11,6 +11,8 @@ Then, the predicted model considers bias existing in the dataset and the predict
 To enable a bias clause, use addBias() for **both**_(important!)_ training and test data as follows.
 The bias _b_ is a feature of "0" ("-1" in before v0.3) by the default. See [AddBiasUDF](https://github.com/myui/hivemall/blob/master/src/main/hivemall/ftvec/AddBiasUDF.java) for the detail.
 
+**Bias is a feature that found in all training examples.**
+
 # Adding a bias clause to test data
 ```sql
 create table e2006tfidf_test_exploded as
