@@ -55,7 +55,7 @@ order by
 ;
 ```
 
-# Calculate cosine similarity for each related article
+# Calculate cosine similarity for each related article (optional step)
 ```sql
 create table news20_related_articles_with_simlarities
 as
