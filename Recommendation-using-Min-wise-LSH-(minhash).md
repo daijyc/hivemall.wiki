@@ -54,28 +54,3 @@ order by
 --limit 100
 ;
 ```
-
-# Calculate cosine similarity for each related article (optional step)
-```sql
-create table news20_related_articles_with_simlarities
-as
-select
-  rowid, 
-  collect_all(similar_article) as similar_articles
-from (
-select
-  t1.rowid, 
-  concat(t1.related_article, ":", cosine_sim(o1.features, o2.features, false)) as similar_article
-from (  
-  select
-    rowid,
-    related_article
-  from
-    news20_similar_articles 
-    LATERAL VIEW explode(related_articles) t AS related_article
-) t1
-JOIN news20mc_train o1 ON (t1.rowid = o1.rowid)
-JOIN news20mc_train o2 ON (t1.related_article = o2.rowid)
-) t2
-group by rowid;
-```
