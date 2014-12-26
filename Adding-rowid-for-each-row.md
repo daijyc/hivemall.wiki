@@ -21,7 +21,7 @@ from a9atest;
 
 ***
 # Rowid generator provided in Hivemall v0.2 or later
-You can use [rowid() function](https://github.com/myui/hivemall/blob/master/src/main/hivemall/tools/mapred/RowIdUDF.java) to generate an unique rowid in Hivemall v0.2 or later.
+You can use [rowid() function](https://github.com/myui/hivemall/blob/master/src/main/java/hivemall/tools/mapred/RowIdUDF.java) to generate an unique rowid in Hivemall v0.2 or later.
 ```sql
 select
   rowid() as rowid, -- returns ${task_id}-${sequence_number}
