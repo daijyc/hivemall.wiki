@@ -24,7 +24,7 @@ _You can find a brief introduction to Hivemall in [this slide](http://www.slides
 Automatic UDF setup
 ===================
 
-You can avoid issuing the installation command for each session by specifing the above commands in _$HOME/.hiverc_.
+You can avoid issuing the installation command for each session by specifing the above commands in _$HOME/.hiverc_ as follows:
 ```
 [myui@dm01 ~]$ cat ~/.hiverc
 add jar /home/myui/tmp/hivemall-with-dependencies.jar;
