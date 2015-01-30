@@ -25,5 +25,10 @@ Automatic UDF setup
 ===================
 
 You can avoid issuing the installation command for each session by specifing the above commands in _$HOME/.hiverc_.
+```
+[myui@dm01 ~]$ cat ~/.hiverc
+add jar /home/myui/tmp/hivemall-with-dependencies.jar;
+source /home/myui/tmp/define-all.hive;
+```
 
 Hive CLI automatically load Hivemall's temporary UDFs for each session. Find details in [Hive's manual](https://cwiki.apache.org/confluence/display/Hive/LanguageManual+Cli#LanguageManualCli-ThehivercFile).
