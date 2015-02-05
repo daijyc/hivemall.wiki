@@ -1,3 +1,5 @@
+*Caution:* Matrix factorization is supported in Hivemall v0.3 or later.
+
 ## Calculate the mean rating in the training dataset
 ```sql
 use movielens;
