@@ -1,3 +1,5 @@
+*Caution:* Matrix factorization is supported in Hivemall v0.3 or later.
+
 ```sql
 use movielens;
 
