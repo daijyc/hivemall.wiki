@@ -135,10 +135,11 @@ Create a training/testing table such that each has 80%/20% of the original ratin
 
 ```sql
 -- Adding rowids to the rating table
+SET hivevar:seed=31;
 CREATE TABLE ratings2
 as
 select
-  rowid() as rowid, 
+  rand(${seed}) as rnd, 
   userid, 
   movieid, 
   rating
@@ -148,12 +149,12 @@ from
 CREATE TABLE training
 as
 select * from ratings2
-order by rowid DESC
+order by rnd DESC
 limit 800000;
 
 CREATE TABLE testing
 as
 select * from ratings2
-order by rowid ASC
+order by rnd ASC
 limit 200209;
 ```
