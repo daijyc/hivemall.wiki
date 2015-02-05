@@ -37,6 +37,7 @@ from (
 ) t
 group by idx;
 ```
+_Note: Hivemall also provides *train_mf_adagrad* for training using AdaGrad._
 
 # Predict
 
