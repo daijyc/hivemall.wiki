@@ -52,4 +52,5 @@ Run [generate_cv.sh](https://gist.github.com/myui/c2009e5791cca650a4d0) and crea
 Then, issue SQL queies in [generate_cv.sql](https://gist.github.com/myui/2e2018217e2188222655) to get MAE/RMSE.
 
 > 0.6695442192077673 (MAE)
+
 > 0.8502739040257945 (RMSE)
