@@ -145,7 +145,6 @@ select
 from 
   ratings;
 
-SET hivevar:seed=31;
 CREATE TABLE training
 as
 select * from ratings2
