@@ -26,8 +26,7 @@ select
   array_avg(u_rank) as Pu, 
   array_avg(m_rank) as Qi, 
   avg(u_bias) as Bu, 
-  avg(m_bias) as Bi, 
-  avg(mu) as mu
+  avg(m_bias) as Bi
 from (
   select 
     train_mf_sgd(userid, movieid, rating, "-factor ${factor} -mu ${mu} -iter ${iters}") as (idx, u_rank, m_rank, u_bias, m_bias)
