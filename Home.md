@@ -105,7 +105,8 @@ Welcome to the hivemall wiki!
 ### MovieLens movie recommendation
 * [Data preparation](https://github.com/myui/hivemall/wiki/MovieLens-Dataset)
 
-1. to appear
+1. [Matrix Factorization](https://github.com/myui/hivemall/wiki/MovieLens-Matrix-Factorization)
+2. [10-fold Cross Validation (Matrix Factorization)](https://github.com/myui/hivemall/wiki/MovieLens-10-folds-Cross-Validation)
 
 # Nearest Neighbor
 
