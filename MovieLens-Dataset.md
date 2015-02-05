@@ -145,15 +145,30 @@ select
 from 
   ratings;
 
+SET hivevar:seed=31;
 CREATE TABLE training
 as
-select * from ratings2
-order by rowid DESC
-limit 800000;
+select 
+  userid, 
+  movieid, 
+  rating
+from (
+  select * from ratings2
+  order by rowid DESC
+  limit 800000
+) t
+CLUSTER BY rand(${seed});
 
 CREATE TABLE testing
 as
-select * from ratings2
-order by rowid ASC
-limit 200209;
+select 
+  userid, 
+  movieid, 
+  rating
+from (
+  select * from ratings2
+  order by rowid ASC
+  limit 200209
+) t 
+CLUSTER BY rand(${seed});
 ```
