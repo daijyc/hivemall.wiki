@@ -127,3 +127,33 @@ u_age                   int                     None
 u_occupation            int                     None
 u_zipcode               string                  None
 ```
+
+---
+# Creating training/testing data
+
+Create a training/testing table such that each has 80%/20% of the original rating data.
+
+```sql
+-- Adding rowids to the rating table
+CREATE TABLE ratings2
+as
+select
+  rowid() as rowid, 
+  userid, 
+  movieid, 
+  rating
+from 
+  ratings;
+
+CREATE TABLE training
+as
+select * from ratings2
+order by rowid DESC
+limit 800000;
+
+CREATE TABLE testing
+as
+select * from ratings2
+order by rowid ASC
+limit 200209;
+```
