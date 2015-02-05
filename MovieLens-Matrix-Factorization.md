@@ -8,7 +8,7 @@ select avg(rating) from training;
 ```
 > 3.593565
 
-## Set variable for training
+## Set variables (hyperparameters) for training
 ```sql
 -- mean rating
 set hivevar:mu=3.593565;
