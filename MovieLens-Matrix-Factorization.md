@@ -14,8 +14,6 @@ set hivevar:mu=3.593565;
 set hivevar:factor=10;
 -- maximum number of training iterations
 set hivevar:iters=50;
--- learning rate
-set hivevar:eta=0.005;
 ```
 _Due to [a bug](https://issues.apache.org/jira/browse/HIVE-8396) in Hive, do not issue comments in CLI._
 
@@ -31,7 +29,7 @@ select
   avg(m_bias) as Bi
 from (
   select 
-    train_mf_sgd(userid, movieid, rating, "-factor ${factor} -mu ${mu} -iter ${iters} -eta ${eta}") as (idx, u_rank, m_rank, u_bias, m_bias)
+    train_mf_sgd(userid, movieid, rating, "-factor ${factor} -mu ${mu} -iter ${iters}") as (idx, u_rank, m_rank, u_bias, m_bias)
   from 
     training
 ) t
