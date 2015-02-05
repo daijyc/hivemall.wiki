@@ -1,7 +1,5 @@
 [Cross-validation](http://en.wikipedia.org/wiki/Cross-validation_(statistics)#k-fold_cross-validationk-fold cross validation) is a model validation technique for assessing how a prediction model will generalize to an independent data set. This example performs [k-fold cross validation](http://en.wikipedia.org/wiki/Cross-validation_(statistics)#k-fold_cross-validation) to evaluate prediction performance.
 
-Find details about k-fold cross validation in [Wikipedia](http://en.wikipedia.org/wiki/Cross-validation_(statistics)#k-fold_cross-validation) or other [lecture slide](http://statweb.stanford.edu/~tibs/sta306b/cvwrong.pdf).
-
 *Caution:* Matrix factorization is supported in Hivemall v0.3 or later.
 
 # Data set creating for 10-folds cross validation.
