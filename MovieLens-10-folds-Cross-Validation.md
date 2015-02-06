@@ -48,7 +48,7 @@ select avg(rating) from ratings;
 -- mean rating value (Optional but recommended to set ${mu})
 set hivevar:mu=3.581564453029317;
 ```
-_ Note that it is not necessary to set an exact value for ${mu}._
+_Note that it is not necessary to set an exact value for ${mu}._
 
 ## SQL-generation for 10-folds cross validation
 
