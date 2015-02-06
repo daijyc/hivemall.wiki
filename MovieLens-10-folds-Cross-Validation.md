@@ -55,8 +55,9 @@ _Note that it is not necessary to set an exact value for ${mu}._
 Run [generate_cv.sh](https://gist.github.com/myui/c2009e5791cca650a4d0) and create [generate_cv.sql](https://gist.github.com/myui/2e2018217e2188222655).
 
 Then, issue SQL queies in [generate_cv.sql](https://gist.github.com/myui/2e2018217e2188222655) to get MAE/RMSE.
-_We recommented to use [Tez](http://tez.apache.org/) for running queries having many stages._
 
 > 0.6695442192077673 (MAE)
 
 > 0.8502739040257945 (RMSE)
+
+_We recommented to use [Tez](http://tez.apache.org/) for running queries having many stages._
