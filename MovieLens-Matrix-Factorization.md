@@ -1,4 +1,4 @@
-This page explains how to run matrix factorization on [MovieLens 1M dataset](https://github.com/myui/hivemall/wiki/MovieLens-Dataset) with Hivemall.
+This page explains how to run matrix factorization on [MovieLens 1M dataset](https://github.com/myui/hivemall/wiki/MovieLens-Dataset).
 
 *Caution:* Matrix factorization is supported in Hivemall v0.3 or later.
 
