@@ -1,3 +1,5 @@
+This page explains how to run matrix factorization on [MovieLens 1M dataset](https://github.com/myui/hivemall/wiki/MovieLens-Dataset) with Hivemall.
+
 *Caution:* Matrix factorization is supported in Hivemall v0.3 or later.
 
 ## Calculate the mean rating in the training dataset
