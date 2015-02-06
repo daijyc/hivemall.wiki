@@ -60,4 +60,4 @@ Then, issue SQL queies in [generate_cv.sql](https://gist.github.com/myui/2e20182
 
 > 0.8502739040257945 (RMSE)
 
-_We recommented to use [Tez](http://tez.apache.org/) for running queries having many stages._
+_We recommend to use [Tez](http://tez.apache.org/) for running queries having many stages._
