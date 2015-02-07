@@ -64,6 +64,47 @@ LEFT OUTER JOIN sgd_model p2
 ON (t2.movieid = p2.idx);
 ```
 
+# Item Recommendation
+
+```sql
+set hivevar:userid=1;
+set hivevar:topk=5;
+
+select
+  t1.movieid, 
+  mf_predict(t2.Pu, t1.Qi, t2.Bu, t1.Bi, ${mu}) as predicted
+from (
+  select
+    idx movieid,
+    Qi, 
+    Bi
+  from
+    sgd_model p
+  where
+    p.idx NOT IN 
+      (select movieid from training where userid=${userid})
+) t1 CROSS JOIN (
+  select
+    Pu,
+    Bu
+  from 
+    sgd_model
+  where
+    idx = ${userid}
+) t2
+order by
+  predicted DESC
+limit ${topk};
+```
+
+| movieid | predicted |
+|--------:|----------:|
+| 318     | 4.8051853 |
+| 2503    | 4.788541  |
+| 53      | 4.7518783 |
+| 904     | 4.7463417 |
+| 953     | 4.732769  |
+
 # Evaluate (computes MAE and RMSE)
 ```sql
 select
