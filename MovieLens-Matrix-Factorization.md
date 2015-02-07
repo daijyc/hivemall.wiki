@@ -96,6 +96,7 @@ from (
 
 # Item Recommendation
 
+Recommend top-k movies that a user have not ever seen.
 ```sql
 set hivevar:userid=1;
 set hivevar:topk=5;
