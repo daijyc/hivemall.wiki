@@ -64,6 +64,36 @@ LEFT OUTER JOIN sgd_model p2
 ON (t2.movieid = p2.idx);
 ```
 
+
+
+# Evaluate (computes MAE and RMSE)
+```sql
+select
+  mae(predicted, actual) as mae,
+  rmse(predicted, actual) as rmse
+from (
+  select
+    t2.actual,
+    mf_predict(t2.Pu, p2.Qi, t2.Bu, p2.Bi, ${mu}) as predicted
+  from (
+    select
+      t1.userid, 
+      t1.movieid,
+      t1.rating as actual,
+      p1.Pu,
+      p1.Bu
+    from
+      testing t1 LEFT OUTER JOIN sgd_model p1
+      ON (t1.userid = p1.idx) 
+  ) t2 
+  LEFT OUTER JOIN sgd_model p2
+  ON (t2.movieid = p2.idx)
+) t;
+```
+> 0.6728969407733578 (MAE) 
+
+> 0.8584162122694449 (RMSE)
+
 # Item Recommendation
 
 ```sql
@@ -104,31 +134,3 @@ limit ${topk};
 | 53      | 4.7518783 |
 | 904     | 4.7463417 |
 | 953     | 4.732769  |
-
-# Evaluate (computes MAE and RMSE)
-```sql
-select
-  mae(predicted, actual) as mae,
-  rmse(predicted, actual) as rmse
-from (
-  select
-    t2.actual,
-    mf_predict(t2.Pu, p2.Qi, t2.Bu, p2.Bi, ${mu}) as predicted
-  from (
-    select
-      t1.userid, 
-      t1.movieid,
-      t1.rating as actual,
-      p1.Pu,
-      p1.Bu
-    from
-      testing t1 LEFT OUTER JOIN sgd_model p1
-      ON (t1.userid = p1.idx) 
-  ) t2 
-  LEFT OUTER JOIN sgd_model p2
-  ON (t2.movieid = p2.idx)
-) t;
-```
-> 0.6728969407733578 (MAE) 
-
-> 0.8584162122694449 (RMSE)
