@@ -12,7 +12,7 @@ awk -f conv.awk E2006.train > E2006.train.tsv
 awk -f conv.awk  E2006.test > E2006.test.tsv
 ```
 
-```
+```pig
 register hivemall-0.3-with-dependencies.jar
 
 define addBias HiveUDF('hivemall.ftvec.AddBiasUDF');
