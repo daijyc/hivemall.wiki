@@ -9,6 +9,7 @@ Welcome to the hivemall wiki!
 * [Hadoop tuning for Hivemall](https://github.com/myui/hivemall/wiki/Hadoop-tuning-for-Hivemall)
 * [Compressing a large training table](https://github.com/myui/hivemall/wiki/KDDCup-2012-track-2-CTR-prediction-dataset#compressing-large-training-tables)
 * [Run Hivemall on Amazon Elastic MapReduce](https://github.com/myui/hivemall/wiki/news20-binary-classification-on-Amazon-Elastic-MapReduce)
+* [Run Hivemall with Pig](https://github.com/daijyc/hivemall/wiki/PigHome)
 
 ## Troubleshooting
 * [OutOfMemoryError in training](https://github.com/myui/hivemall/wiki/OutOfMemoryError-in-training)
