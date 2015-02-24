@@ -10,6 +10,7 @@ c = foreach b generate AVG(a.rating);
 dump c;
 ```
 > 3.593565
+
 ## Training
 ```pig
 register hivemall-0.3-with-dependencies.jar
