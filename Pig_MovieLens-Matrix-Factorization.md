@@ -34,8 +34,6 @@ See [OnlineMatrixFactorizationUDTF#getOption()](https://github.com/myui/hivemall
 
 Note that there are no need to set an exact value for $mu. It actually works without setting $mu but recommended to set one for getting a better prediction.
 
-_Due to [a bug](https://issues.apache.org/jira/browse/HIVE-8396) in Hive, do not issue comments in CLI._
-
 Note: Hivemall also provides *train_mf_adagrad* for training using AdaGrad.
 
 # Predict and Evaluate (computes MAE and RMSE)
