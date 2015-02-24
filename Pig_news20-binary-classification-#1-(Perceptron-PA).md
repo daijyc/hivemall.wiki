@@ -51,6 +51,7 @@ f = filter e by a::label == d::label;
 g = group f all;
 h = foreach g generate (double)COUNT(f) / c.count;
 dump h;
+```
 > 0.9459567654123299
 
 ---
