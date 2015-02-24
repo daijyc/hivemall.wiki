@@ -16,11 +16,8 @@ awk -f conv_pig.awk a9a.t | sed -e "s/+1/1/" | sed -e "s/-1/0/" > a9a.test
 
 ## Putting data on HDFS
 ```
-hadoop fs -mkdir /dataset/a9a/train
-hadoop fs -mkdir /dataset/a9a/test
-
-hadoop fs -copyFromLocal a9a.train /dataset/a9a/train
-hadoop fs -copyFromLocal a9a.test /dataset/a9a/test
+hadoop fs -copyFromLocal a9a.train .
+hadoop fs -copyFromLocal a9a.test .
 ```
 
 ## Training/test data prepareation
