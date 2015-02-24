@@ -110,6 +110,7 @@ h = foreach g generate (double)COUNT(f) / c.count;
 dump h;
 ```
 > 0.9603682946357086
+
 ---
 #[Passive Aggressive (PA1)]
 
@@ -165,6 +166,7 @@ h = foreach g generate (double)COUNT(f) / c.count;
 dump h;
 ```
 > 0.9601681345076061
+
 ---
 #[Passive Aggressive (PA2)]
 
