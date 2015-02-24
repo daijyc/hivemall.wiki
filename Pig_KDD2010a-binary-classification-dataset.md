@@ -15,7 +15,7 @@ hadoop fs -put kdd10a_test .
 ```
 
 # Make auxiliary tables
-```
+```pig
 register hivemall-0.3-with-dependencies.jar
 
 %default xtimes 3
