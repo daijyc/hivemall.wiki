@@ -156,7 +156,7 @@ dump h;
 > 0.8676038894615345
 
 # SCW
-```sql
+```pig
 register hivemall-0.3-with-dependencies.jar
 
 define addBias HiveUDF('hivemall.ftvec.AddBiasUDF');
