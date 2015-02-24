@@ -2,262 +2,47 @@ A one-vs-the-rest classifier use the binary classifier for each class.
 
 ## training
 ```pig
-SET mapred.reduce.tasks=4;
+register hivemall-0.3-with-dependencies.jar
 
-drop table news20_onevsrest_arow_model;
-create table news20_onevsrest_arow_model 
-as
-select
-  label,
-  feature,
-  cast(voted_avg(weight) as float) as weight
-from (
-select
-  1 as label,
-  *
-from (
-select 
-  -- train_arow(features, target) as (feature, weight)     -- [hivemall v0.1]
-  train_arow(features, target) as (feature, weight, covar) -- [hivemall v0.2 or later]
-from 
-  news20_onevsrest_train_x3
-where
-  label = 1
-) t1
-union all
-select
-  2 as label,
-  *
-from (
-select 
-  train_arow(features, target) as (feature, weight, covar)
-from 
-  news20_onevsrest_train_x3
-where
-  label = 2
-) t2
-union all
-select
-  3 as label,
-  *
-from (
-select 
-  train_arow(features, target) as (feature, weight, covar)
-from 
-  news20_onevsrest_train_x3
-where
-  label = 3
-) t3
-union all
-select
-  4 as label,
-  *
-from (
-select 
-  train_arow(features, target) as (feature, weight, covar)
-from 
-  news20_onevsrest_train_x3
-where
-  label = 4
-) t4
-union all
-select
-  5 as label,
-  *
-from (
-select 
-  train_arow(features, target) as (feature, weight, covar)
-from 
-  news20_onevsrest_train_x3
-where
-  label = 5
-) t5
-union all
-select
-  6 as label,
-  *
-from (
-select 
-  train_arow(features, target) as (feature, weight, covar)
-from 
-  news20_onevsrest_train_x3
-where
-  label = 6
-) t6
-union all
-select
-  7 as label,
-  *
-from (
-select 
-  train_arow(features, target) as (feature, weight, covar)
-from 
-  news20_onevsrest_train_x3
-where
-  label = 7
-) t7
-union all
-select
-  8 as label,
-  *
-from (
-select 
-  train_arow(features, target) as (feature, weight, covar)
-from 
-  news20_onevsrest_train_x3
-where
-  label = 8
-) t8
-union all
-select
-  9 as label,
-  *
-from (
-select 
-  train_arow(features, target) as (feature, weight, covar)
-from 
-  news20_onevsrest_train_x3
-where
-  label = 9
-) t9
-union all
-select
-  10 as label,
-  *
-from (
-select 
-  train_arow(features, target) as (feature, weight, covar)
-from 
-  news20_onevsrest_train_x3
-where
-  label = 10
-) t10
-union all
-select
-  11 as label,
-  *
-from (
-select 
-  train_arow(features, target) as (feature, weight, covar)
-from 
-  news20_onevsrest_train_x3
-where
-  label = 11
-) t11
-union all
-select
-  12 as label,
-  *
-from (
-select 
-  train_arow(features, target) as (feature, weight, covar)
-from 
-  news20_onevsrest_train_x3
-where
-  label = 12
-) t12
-union all
-select
-  13 as label,
-  *
-from (
-select 
-  train_arow(features, target) as (feature, weight, covar)
-from 
-  news20_onevsrest_train_x3
-where
-  label = 13
-) t13
-union all
-select
-  14 as label,
-  *
-from (
-select 
-  train_arow(features, target) as (feature, weight, covar)
-from 
-  news20_onevsrest_train_x3
-where
-  label = 14
-) t14
-union all
-select
-  15 as label,
-  *
-from (
-select 
-  train_arow(features, target) as (feature, weight, covar)
-from 
-  news20_onevsrest_train_x3
-where
-  label = 15
-) t15
-union all
-select
-  16 as label,
-  *
-from (
-select 
-  train_arow(features, target) as (feature, weight, covar)
-from 
-  news20_onevsrest_train_x3
-where
-  label = 16
-) t16
-union all
-select
-  17 as label,
-  *
-from (
-select 
-  train_arow(features, target) as (feature, weight, covar)
-from 
-  news20_onevsrest_train_x3
-where
-  label = 17
-) t17
-union all
-select
-  18 as label,
-  *
-from (
-select 
-  train_arow(features, target) as (feature, weight, covar)
-from 
-  news20_onevsrest_train_x3
-where
-  label = 18
-) t18
-union all
-select
-  19 as label,
-  *
-from (
-select 
-  train_arow(features, target) as (feature, weight, covar)
-from 
-  news20_onevsrest_train_x3
-where
-  label = 19
-) t19
-union all
-select
-  20 as label,
-  *
-from (
-select 
-  train_arow(features, target) as (feature, weight, covar)
-from 
-  news20_onevsrest_train_x3
-where
-  label = 20
-) t20
-) t
-group by 
-  label, feature;
+define addBias HiveUDF('hivemall.ftvec.AddBiasUDF');
+define voted_avg HiveUDAF('hivemall.ensemble.bagging.VotedAvgUDAF');
 
--- reset to the default
-SET mapred.reduce.tasks=-1;
+define train_arow HiveUDTF('hivemall.classifier.AROWClassifierUDTF');
+
+rmf news20mc_model
+
+DEFINE train(l) RETURNS d {
+  a = load 'news20_onevsrest_train_x3' as (rowid:int, label:int, target:int, features:{(featurepair:chararray)});
+  b = filter a by label == $l;
+  c = foreach b generate rowid, target, addBias(features) as features:{(featurepair:chararray)};
+  $d = foreach c generate $l as label, flatten(train_arow(features, target)) as (feature, weight, covar);
+}
+
+m1 = train(1);
+m2 = train(2);
+m3 = train(3);
+m4 = train(4);
+m5 = train(5);
+m6 = train(6);
+m7 = train(7);
+m8 = train(8);
+m9 = train(9);
+m10 = train(10);
+m11 = train(11);
+m12 = train(12);
+m13 = train(13);
+m14 = train(14);
+m15 = train(15);
+m16 = train(16);
+m17 = train(17);
+m18 = train(18);
+m19 = train(19);
+m20 = train(20);
+
+n = union m1, m2, m3, m4, m5, m6, m7, m8, m9, m10, m11, m12, m13, m14, m15, m16, m17, m18, m19, m20;
+o = group n by (label, feature);
+p = foreach o generate flatten(group) as (label, feature), voted_avg(n.weight) as weight;
+store p into 'news20mc_model';
 ```
 Note that the above query is optimized to scan news20_onevsrest_train_x3 once!
 
