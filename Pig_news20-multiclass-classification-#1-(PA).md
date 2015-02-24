@@ -1,7 +1,3 @@
-Preparation
-=========
-
----
 #[Passive Aggressive (PA2)]
 
 Training
