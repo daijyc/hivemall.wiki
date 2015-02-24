@@ -1,7 +1,7 @@
 # Confidece Weighted (CW)
 
 ## training
-```
+```pig
 register hivemall-0.3-with-dependencies.jar
 
 define addBias HiveUDF('hivemall.ftvec.AddBiasUDF');
@@ -21,7 +21,7 @@ store e into 'news20_model';
 ```
 
 ## prediction
-```
+```pig
 register hivemall-0.3-with-dependencies.jar
 
 rmf news20_predict
@@ -40,7 +40,7 @@ store g into 'news20_predict';
 ```
 
 ## evaluation
-```
+```pig
 a = load 'news20.test.t' as (rowid:int, label:int);
 b = group a all;
 c = foreach b generate COUNT(a) as count;
@@ -59,7 +59,7 @@ dump h;
 # Adaptive Regularization of Weight Vectors (AROW)
 
 ## training
-```
+```pig
 register hivemall-0.3-with-dependencies.jar
 
 define addBias HiveUDF('hivemall.ftvec.AddBiasUDF');
@@ -79,7 +79,7 @@ store e into 'news20_model';
 ```
 
 ## prediction
-```sql
+```pig
 register hivemall-0.3-with-dependencies.jar
 
 rmf news20_predict
@@ -98,7 +98,7 @@ store g into 'news20_predict';
 ```
 
 ## evaluation
-```
+```pig
 a = load 'news20.test.t' as (rowid:int, label:int);
 b = group a all;
 c = foreach b generate COUNT(a) as count;
@@ -116,7 +116,7 @@ dump h;
 # Soft Confidence-Weighted (SCW1)
 
 ## training
-```
+```pig
 register hivemall-0.3-with-dependencies.jar
 
 define addBias HiveUDF('hivemall.ftvec.AddBiasUDF');
@@ -136,7 +136,7 @@ store e into 'news20_model';
 ```
 
 ## prediction
-```
+```pig
 register hivemall-0.3-with-dependencies.jar
 
 rmf news20_predict
@@ -155,7 +155,7 @@ store g into 'news20_predict';
 ```
 
 ## evaluation
-```
+```pig
 a = load 'news20.test.t' as (rowid:int, label:int);
 b = group a all;
 c = foreach b generate COUNT(a) as count;
@@ -173,7 +173,7 @@ dump h;
 # Soft Confidence-Weighted (SCW2)
 
 ## training
-```
+```pig
 register hivemall-0.3-with-dependencies.jar
 
 define addBias HiveUDF('hivemall.ftvec.AddBiasUDF');
@@ -193,7 +193,7 @@ store e into 'news20_model';
 ```
 
 ## prediction
-```
+```pig
 register hivemall-0.3-with-dependencies.jar
 
 rmf news20_predict
@@ -212,7 +212,7 @@ store g into 'news20_predict';
 ```
 
 ## evaluation
-```
+```pig
 a = load 'news20.test.t' as (rowid:int, label:int);
 b = group a all;
 c = foreach b generate COUNT(a) as count;
