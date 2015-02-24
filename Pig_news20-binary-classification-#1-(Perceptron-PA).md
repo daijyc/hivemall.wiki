@@ -1,7 +1,7 @@
 #[Perceptron]
 
 ## model building
-```
+```pig
 egister hivemall-0.3-with-dependencies.jar
 
 define addBias HiveUDF('hivemall.ftvec.AddBiasUDF');
@@ -21,7 +21,7 @@ store e into 'news20_model';
 ```
 
 ## prediction
-```
+```pig
 register hivemall-0.3-with-dependencies.jar
 
 rmf news20_predict
@@ -40,7 +40,7 @@ store g into 'news20_predict';
 ```
 
 ## evaluation
-```
+```pig
 a = load 'news20.test.t' as (rowid:int, label:int);
 b = group a all;
 c = foreach b generate COUNT(a) as count;
@@ -58,7 +58,7 @@ dump h;
 #[Passive Aggressive]
 
 ## model building
-```
+```pig
 register hivemall-0.3-with-dependencies.jar
 
 define addBias HiveUDF('hivemall.ftvec.AddBiasUDF');
@@ -78,7 +78,7 @@ store e into 'news20_model';
 ```
 
 ## prediction
-```
+```pig
 register hivemall-0.3-with-dependencies.jar
 
 rmf news20_predict
@@ -97,7 +97,7 @@ store g into 'news20_predict';
 ```
 
 ## evaluation
-```
+```pig
 a = load 'news20.test.t' as (rowid:int, label:int);
 b = group a all;
 c = foreach b generate COUNT(a) as count;
@@ -115,7 +115,7 @@ dump h;
 #[Passive Aggressive (PA1)]
 
 ## model building
-```
+```pig
 register hivemall-0.3-with-dependencies.jar
 
 define addBias HiveUDF('hivemall.ftvec.AddBiasUDF');
@@ -135,7 +135,7 @@ store e into 'news20_model';
 ```
 
 ## prediction
-```
+```pig
 register hivemall-0.3-with-dependencies.jar
 
 rmf news20_predict
@@ -153,7 +153,7 @@ g = foreach f generate rowid, sum, CASE WHEN sum > 0.0 then 1 else -1 end as lab
 store g into 'news20_predict';
 ```
 ## evaluation
-```
+```pig
 a = load 'news20.test.t' as (rowid:int, label:int);
 b = group a all;
 c = foreach b generate COUNT(a) as count;
@@ -171,7 +171,7 @@ dump h;
 #[Passive Aggressive (PA2)]
 
 ## model building
-```
+```pig
 register hivemall-0.3-with-dependencies.jar
 
 define addBias HiveUDF('hivemall.ftvec.AddBiasUDF');
@@ -191,7 +191,7 @@ store e into 'news20_model';
 ```
 
 ## prediction
-```
+```pig
 register hivemall-0.3-with-dependencies.jar
 
 rmf news20_predict
@@ -210,7 +210,7 @@ store g into 'news20_predict';
 ```
 
 ## evaluation
-```
+```pig
 a = load 'news20.test.t' as (rowid:int, label:int);
 b = group a all;
 c = foreach b generate COUNT(a) as count;
