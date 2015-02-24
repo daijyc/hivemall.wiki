@@ -6,7 +6,7 @@ _Note that the current AdaGradRDA implmenetation can only be applied to classifi
 
 
 ## model building
-```
+```pig
 register hivemall-0.3-with-dependencies.jar
 
 define addBias HiveUDF('hivemall.ftvec.AddBiasUDF');
@@ -26,7 +26,7 @@ store e into 'news20_model';
 ```
 
 ## prediction
-```
+```pig
 register hivemall-0.3-with-dependencies.jar
 
 rmf news20_predict
@@ -45,7 +45,7 @@ store g into 'news20_predict';
 ```
 
 ## evaluation
-```
+```pig
 a = load 'news20.test.t' as (rowid:int, label:int);
 b = group a all;
 c = foreach b generate COUNT(a) as count;
@@ -66,7 +66,7 @@ dump h;
 _Note that AdaGrad is better suited for a regression problem because the current implementation only support logistic loss._
 
 ## model building
-```
+```pig
 register hivemall-0.3-with-dependencies.jar
 
 define addBias HiveUDF('hivemall.ftvec.AddBiasUDF');
@@ -87,7 +87,7 @@ store e into 'news20_model';
 ```
 
 ## prediction
-```
+```pig
 create or replace view news20b_adagrad_predict1 
 as
 select
@@ -101,7 +101,7 @@ group by
 ```
 
 ## evaluation
-```
+```pig
 create or replace view news20b_adagrad_submit1 as
 select 
   t.label as actual, 
@@ -122,7 +122,7 @@ where actual == predicted;
 _Note that AdaDelta is better suited for regression problem because the current implementation only support logistic loss._
 
 ## model building
-```
+```pig
 register hivemall-0.3-with-dependencies.jar
 
 define addBias HiveUDF('hivemall.ftvec.AddBiasUDF');
@@ -143,7 +143,7 @@ store e into 'news20_model';
 ```
 
 ## prediction
-```
+```pig
 register hivemall-0.3-with-dependencies.jar
 
 rmf news20_predict
@@ -162,7 +162,7 @@ store g into 'news20_predict';
 ```
 
 ## evaluation
-```
+```pig
 a = load 'news20.test.t' as (rowid:int, label:int);
 b = group a all;
 c = foreach b generate COUNT(a) as count;
