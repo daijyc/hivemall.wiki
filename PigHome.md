@@ -36,7 +36,6 @@ This is the wiki page for how to use Hivemall with Pig.
 
 ### news20 multiclass classification
 * [Data preparation](https://github.com/daijyc/hivemall/wiki/Pig_news20-multiclass-dataset)
-* [Data preparation for one vs the rest classifiers](https://github.com/daijyc/hivemall/wiki/Pig_news20-multiclass-dataset-(preparation-for-one-vs-the-rest-classifiers))
 
 1. [PA](https://github.com/daijyc/hivemall/wiki/Pig_news20-multiclass-classification-%231-(PA))
 2. [CW, AROW, SCW](https://github.com/daijyc/hivemall/wiki/Pig_news20-multiclass-classification-%232-(CW,-AROW,-SCW))
