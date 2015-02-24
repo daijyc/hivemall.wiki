@@ -33,7 +33,7 @@ hadoop fs -copyFromLocal news20.test.t .
 ```
 
 ## Training/test data prepareation
-```
+```pig
 register hivemall-0.3-with-dependencies.jar
 
 define addBias HiveUDF('hivemall.ftvec.AddBiasUDF');
