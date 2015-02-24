@@ -1,4 +1,4 @@
-This is the wiki for how to use Hivemall with Pig.
+This is the wiki page for how to use Hivemall with Pig.
 
 ## Dataset generation
 
