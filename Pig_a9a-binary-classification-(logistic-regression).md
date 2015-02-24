@@ -8,7 +8,7 @@ _Using amplifier and shuffling inputs is RECOMMENDED in Hivemall._
 ---
 
 ## UDF preparation
-```
+```pig
 a = load 'a9a.train' as (rowid:int, label:float, features:{(featurepair:chararray)});
 b = group a all;
 c = foreach b generate COUNT(a);
@@ -18,7 +18,7 @@ set hivevar:total_steps=32561;
 ```
 
 ## training
-```
+```pig
 register hivemall-0.3-with-dependencies.jar
 
 %default total_steps 32561
@@ -39,7 +39,7 @@ _"-total_steps" option is optional for logress() function._
 _I recommend you NOT to use options (e.g., total_steps and eta0) if you are not familiar with those options. Hivemall then uses an autonomic ETA (learning rate) estimator._
 
 ## prediction
-```
+```pig
 register hivemall-0.3-with-dependencies.jar
 
 define sigmoid HiveUDF('hivemall.tools.math.SigmodUDF');
@@ -60,7 +60,7 @@ store g into 'a9a_predict1';
 ```
 
 ## evaluation
-```
+```pig
 a = load 'a9a.test' as (rowid:int, label:int);
 b = group a all;
 c = foreach b generate COUNT(a) as count;
