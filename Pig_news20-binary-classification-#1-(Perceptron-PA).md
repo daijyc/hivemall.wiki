@@ -2,7 +2,7 @@
 
 ## model building
 ```pig
-egister hivemall-0.3-with-dependencies.jar
+register hivemall-0.3-with-dependencies.jar
 
 define addBias HiveUDF('hivemall.ftvec.AddBiasUDF');
 define voted_avg HiveUDAF('hivemall.ensemble.bagging.VotedAvgUDAF');
