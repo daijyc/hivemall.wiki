@@ -10,7 +10,6 @@ This is the wiki for how to use Hivemall with Pig.
 * [Data preparation](https://github.com/daijyc/hivemall/wiki/Pig_a9a-binary-dataset)
 
 1. [Logistic Regression](https://github.com/daijyc/hivemall/wiki/Pig_a9a-binary-classification-(logistic-regression))
-2. [Iterative training using distributed cache](https://github.com/daijyc/hivemall/wiki/Pig_Iterative-training-using-distributed-cache)
 
 ### news20 binary classification
 * [Data preparation](https://github.com/daijyc/hivemall/wiki/Pig_news20-binary-dataset)
