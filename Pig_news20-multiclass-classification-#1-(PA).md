@@ -8,7 +8,7 @@ Training
 ======
 
 ## model building
-```
+```pig
 register hivemall-0.3-with-dependencies.jar
 
 define addBias HiveUDF('hivemall.ftvec.AddBiasUDF');
@@ -28,7 +28,7 @@ store e into 'news20mc_model';
 ```
 
 ## prediction
-```
+```pig
 register hivemall-0.3-with-dependencies.jar
 
 define maxrow HiveUDAF('hivemall.ensemble.MaxRowUDAF');
@@ -50,7 +50,7 @@ store h into 'news20mc_predict';
 ```
 
 ## evaluation
-```
+```pig
 a = load 'news20_scale.test' as (rowid:int, label:int);
 b = group a all;
 c = foreach b generate COUNT(a) as count;
