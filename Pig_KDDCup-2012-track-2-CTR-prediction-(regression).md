@@ -75,53 +75,51 @@ Passive Aggressive
 ===============
 
 ## Training
-```
-drop table pa_model;
-create table pa_model 
-as
-select 
- feature,
- cast(avg(weight) as float) as weight
-from 
- (select 
-     pa1a_regress(features,label) as (feature,weight)
-  from 
-     training_orcfile
- ) t 
-group by feature;
+```pig
+register hivemall-0.3-with-dependencies.jar
+
+%default total_steps 5000000
+
+--pa1a_regress
+define train HiveUDTF('hivemall.regression.PassiveAggressiveRegressionUDTF\$PA1a');
+
+rmf kdd2012_model
+
+a = load 'kdd2012_train' as (rand:double, rowid:biginteger, label:float, features:{(featurepair:chararray)});
+b = foreach a generate flatten(train(features, label)) as (feature, weight);
+c = group b by feature;
+d = foreach c generate group, AVG(b.weight);
+store d into 'kdd2012_model';
 ```
 _PA1a is recommended when using PA for regression._
 
 ## Prediction
-```
-drop table pa_predict;
-create table pa_predict
-  ROW FORMAT DELIMITED 
-    FIELDS TERMINATED BY "\t"
-    LINES TERMINATED BY "\n"
-  STORED AS TEXTFILE
-as
-select
-  t.rowid, 
-  sum(m.weight) as prob
-from 
-  testing_exploded  t LEFT OUTER JOIN
-  pa_model m ON (t.feature = m.feature)
-group by 
-  t.rowid
-order by 
-  rowid ASC;
+```pig
+register hivemall-0.3-with-dependencies.jar
+
+define sigmoid HiveUDF('hivemall.tools.math.SigmodUDF');
+
+rmf kdd2012_predict
+
+a = load 'kdd2012_test_exploded' as (rowid:int, feature:int);
+b = load 'kdd2012_model' as (feature:int, weight:float);
+c = join a by feature LEFT OUTER, b by feature;
+d = foreach c generate a::rowid as rowid, b::weight as weight;
+e = group d by rowid;
+f = foreach e generate group as rowid, sigmoid(SUM(d.weight)) as prob;
+g = order f by rowid;
+store g into 'kdd2012_predict';
 ```
 _The "prob" of PA can be used only for ranking and can have a negative value. A higher weight means much likely to be clicked. Note that AUC is sort a measure for evaluating ranking accuracy._
 
 ## Evaluation
 
 ```sh
-hadoop fs -getmerge /user/hive/warehouse/kdd12track2.db/pa_predict pa_predict.tbl
+hadoop fs -getmerge kdd2012_predict kdd2012_predict
 
-gawk -F "\t" '{print $2;}' pa_predict.tbl > pa_predict.submit
+gawk -F "\t" '{print $2;}' kdd2012_predict > lr_predict.submit
 
-pypy scoreKDD.py KDD_Track2_solution.csv  pa_predict.submit
+pypy scoreKDD.py KDD_Track2_solution.csv  lr_predict.submit
 ```
 
 | Measure | Score |
