@@ -23,12 +23,13 @@ register hivemall-0.3-with-dependencies.jar
 
 %default total_steps 5000000
 
-define logress HiveUDTF('hivemall.regression.LogressUDTF', '(null, null, "-total_steps ${total_steps}")');
+--logress
+define train HiveUDTF('hivemall.regression.LogressUDTF', '(null, null, "-total_steps ${total_steps}")');
 
 rmf kdd2012_model
 
 a = load 'kdd2012_train' as (rowid:biginteger, label:float, features:{(featurepair:chararray)});
-b = foreach a generate flatten(logress(features, label, '-total_steps ${total_steps}')) as (feature, weight);
+b = foreach a generate flatten(train(features, label, '-total_steps ${total_steps}')) as (feature, weight);
 c = group b by feature;
 d = foreach c generate group, AVG(b.weight);
 store d into 'kdd2012_model';
