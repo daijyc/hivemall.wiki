@@ -124,6 +124,6 @@ pypy scoreKDD.py KDD_Track2_solution.csv  lr_predict.submit
 
 | Measure | Score |
 |:-----------|------------:|
-| AUC  | 0.739722 |
-| NWMAE | 0.049582 |
-| WRMSE | 0.143698 |
+| AUC  | 0.753533 |
+| NWMAE | 0.497703 |
+| WRMSE | 0.500100 |
