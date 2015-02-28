@@ -1,45 +1,63 @@
-Get the dataset from 
-http://www.csie.ntu.edu.tw/~cjlin/libsvmtools/datasets/binary.html#webspam
+# PA1
 
-# Putting data on HDFS
-```
-awk -f conv.awk webspam_wc_normalized_trigram.svm > webspam_raw
-hadoop fs -put webspam_raw .
-```
-
-# Data preparation
 ```pig
-%default xtimes 3
-%default shufflebuffersize 100
-
 register hivemall-0.3-with-dependencies.jar
 
-define addBias HiveUDF('hivemall.ftvec.AddBiasUDF');
-define rand_amplify HiveUDTF('hivemall.ftvec.amplify.RandomAmplifierUDTF', '(${xtimes}, ${shufflebuffersize}, null)');
+define voted_avg HiveUDAF('hivemall.ensemble.bagging.VotedAvgUDAF');
 
-rmf webspam_train_x3
+--train_pa1
+define train HiveUDTF('hivemall.classifier.PassiveAggressiveUDTF\$PA1');
 
-a = load 'webspam_raw' as (rowid:int, label:int, features:{(featurepair:chararray)});
+rmf webspam_model
+
+a = load 'webspam_train_x3' as (rowid:int, label:int, features:{(featurepair:chararray)});
+b = foreach a generate rowid, label, features as features:{(featurepair:chararray)};
+c = foreach b generate flatten(train(features, label)) as (feature, weight);
+d = group c by feature;
+e = foreach d generate group as feature, voted_avg(c.weight);
+store e into 'webspam_model';
+```
+```pig
+register hivemall-0.3-with-dependencies.jar
+
+rmf webspam_predict
+
+a = load 'webspam_test_exploded' as (rowid:int, label:int, feature:int, value:float);
+b = load 'webspam_model' as (feature:int, weight:float);
+c = join a by feature LEFT OUTER, b by feature;
+d = foreach c generate a::rowid as rowid, b::weight as weight, a::value as value;
+e = group d by rowid;
+f = foreach e {
+    sum = foreach d generate weight * value;
+    generate group as rowid, SUM(sum) as sum;
+}
+g = foreach f generate rowid, sum, CASE WHEN sum > 0.0 then 1 else -1 end as label;
+store g into 'webspam_predict';
+```
+```pig
+a = load 'webspam_test' as (rowid:int, label:int);
 b = group a all;
-c = foreach b generate COUNT(a) as cnt;
+c = foreach b generate COUNT(a) as count;
 
-d = foreach a generate RANDOM() as rand, rowid, label, addBias(features) as features:{(featurepair:chararray)};
+d = load 'webspam_predict' as (rowid:int, total_weight:float, label:int);
+e = join a by rowid, d by rowid;
+f = filter e by a::label == d::label;
+g = group f all;
+h = foreach g generate (double)COUNT(f) / c.count;
+dump h;
+```
+> Prediction accuracy: 0.9397321428571429
 
-e = order d by rand;
-f = limit e 70000;
-describe f;
-g = foreach f generate flatten(rand_amplify(${xtimes}, ${shufflebuffersize}, rowid, label, features)) as (rowid:int,label:float,features:{(featurepair:chararray)});
-store g into 'webspam_train_x3';
+# AROW
 
-rmf webspam_test_exploded
+```pig
 
-g = order d by rand desc;
-h = limit g c.cnt-70000;
-i = foreach h generate rowid, label, features;
-store i into 'webspam_test';
+```
+> Prediction accuracy: 0.9747428571428571
 
-j = foreach i generate rowid, label, flatten(features) as featurepair:chararray;
-k = foreach j generate rowid, label, flatten(STRSPLIT(featurepair, ':'));
-store k into 'webspam_test_exploded';
-'''
-*Caution:* For this dataset, use small *shufflebuffersize* because each training example has lots of features though (xtimes * shufflebuffersize * N) training examples are cached in memory.
+# SCW1
+
+```pig
+
+```
+> Prediction accuracy: 0.9778714285714286
