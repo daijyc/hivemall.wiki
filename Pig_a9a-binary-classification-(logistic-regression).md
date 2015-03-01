@@ -7,7 +7,7 @@ _Using amplifier and shuffling inputs is RECOMMENDED in Hivemall._
 
 ---
 
-## UDF preparation
+## Preparation
 ```pig
 a = load 'a9a.train' as (rowid:int, label:float, features:{(featurepair:chararray)});
 b = group a all;
