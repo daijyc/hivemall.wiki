@@ -52,7 +52,7 @@ g = group f all;
 h = foreach g generate (double)COUNT(f) / c.count;
 dump h;
 ```
-> 0.9655724579663731
+> 0.9535628502802241
 
 
 ---
@@ -110,7 +110,7 @@ g = group f all;
 h = foreach g generate (double)COUNT(f) / c.count;
 dump h;
 ```
-> 0.9659727782225781
+> 0.9657726180944756
 
 ---
 # Soft Confidence-Weighted (SCW1)
@@ -167,7 +167,7 @@ g = group f all;
 h = foreach g generate (double)COUNT(f) / c.count;
 dump h;
 ```
-> 0.9661729383506805
+> 0.9395516413130505
 
 ---
 # Soft Confidence-Weighted (SCW2)
@@ -224,7 +224,7 @@ g = group f all;
 h = foreach g generate (double)COUNT(f) / c.count;
 dump h;
 ```
-> 0.9579663730984788
+> 0.9551641313050441
 
 --
 
