@@ -6,10 +6,10 @@
 
 ---
 # Putting data into HDFS
-[conv.awk](https://raw.githubusercontent.com/daijyc/hivemall/master/scripts/misc/conv_pig.awk)
+[conv_pig.awk](https://raw.githubusercontent.com/daijyc/hivemall/master/scripts/misc/conv_pig.awk)
 ```sh
-awk -f conv.awk kdda > kdd10a_train
-awk -f conv.awk kdda.t > kdd10a_test
+awk -f conv_pig.awk kdda > kdd10a_train
+awk -f conv_pig.awk kdda.t > kdd10a_test
 hadoop fs -put kdd10a_train .
 hadoop fs -put kdd10a_test .
 ```
