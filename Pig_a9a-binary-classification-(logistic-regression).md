@@ -14,7 +14,7 @@ b = group a all;
 c = foreach b generate COUNT(a);
 dump c;
 -- set total_steps ideally be "count(a) / #map tasks"
-set hivevar:total_steps=32561;
+set total_steps 32561
 ```
 
 ## training
