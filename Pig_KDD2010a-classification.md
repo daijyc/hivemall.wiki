@@ -51,7 +51,7 @@ g = group f all;
 h = foreach g generate (double)COUNT(f) / c.count;
 dump h;
 ```
-> 0.8677782959894337
+> 0.8503298047038812
 
 # CW
 ```pig
@@ -102,7 +102,7 @@ g = group f all;
 h = foreach g generate (double)COUNT(f) / c.count;
 dump h;
 ```
-> 0.8678037711002504
+> 0.854446974536647
 
 # AROW
 ```pig
@@ -153,7 +153,7 @@ g = group f all;
 h = foreach g generate (double)COUNT(f) / c.count;
 dump h;
 ```
-> 0.8676038894615345
+> 0.8566006012126153
 
 # SCW
 ```pig
@@ -204,13 +204,13 @@ g = group f all;
 h = foreach g generate (double)COUNT(f) / c.count;
 dump h;
 ```
-> 0.8678096499719774
+> 0.8673177843708235
 
 ---
 
 | Algorithm | Accuracy |
 |:-----------|------------:|
-| AROW | 0.8676038894615345 |
-| PA1 | 0.8677782959894337 |
-| CW | 0.8678037711002504 |
-| SCW1 | 0.8678096499719774 |
+| AROW | 0.8566006012126153 |
+| PA1 | 0.8503298047038812 |
+| CW | 0.854446974536647 |
+| SCW1 | 0.8673177843708235 |
