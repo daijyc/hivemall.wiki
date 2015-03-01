@@ -165,7 +165,7 @@ g = group f all;
 h = foreach g generate (double)COUNT(f) / c.count;
 dump h;
 ```
-> 0.9601681345076061
+> 0.9315452361889511
 
 ---
 #[Passive Aggressive (PA2)]
