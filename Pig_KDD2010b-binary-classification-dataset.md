@@ -33,3 +33,11 @@ c = foreach b generate rowid, label, flatten(features) as featurepair:chararray;
 d = foreach c generate rowid, label, flatten(STRSPLIT(featurepair, ':'));
 store d into 'kdd10b_test_exploded';
 ```
+# Putting data into HDFS
+[conv.awk](https://raw.githubusercontent.com/daijyc/hivemall/master/scripts/misc/conv_pig.awk)
+```sh
+awk -f conv_pig.awk kddb > kdd10b_train
+awk -f conv_pig.awk kddb.t > kdd10b_test
+hadoop fs -put kdd10b_train .
+hadoop fs -put kdd10b_test .
+```
