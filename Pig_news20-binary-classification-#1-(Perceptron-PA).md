@@ -52,7 +52,7 @@ g = group f all;
 h = foreach g generate (double)COUNT(f) / c.count;
 dump h;
 ```
-> 0.9459567654123299
+> 0.9477582065652522
 
 ---
 #[Passive Aggressive]
