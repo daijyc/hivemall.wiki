@@ -57,9 +57,9 @@ g = group f all;
 h = foreach g generate (double)COUNT(f) / c.count;
 dump h;
 ```
-> SCW1 0.9661729383506805 
+> SCW1 0.9395516413130505
 
-> ADAGRAD+RDA 0.9677742193755005
+> ADAGRAD+RDA 0.9623698959167334
 
 #[AdaGrad]
 
@@ -118,7 +118,7 @@ g = group f all;
 h = foreach g generate (double)COUNT(f) / c.count;
 dump h;
 ```
-> 0.9549639711769415 (adagrad)
+> 0.933947157726181 (adagrad)
 
 #[AdaDelta]
 
@@ -177,8 +177,6 @@ g = group f all;
 h = foreach g generate (double)COUNT(f) / c.count;
 dump h;
 ```
-> 0.9549639711769415 (adagrad)
+> 0.933947157726181 (adagrad)
 
-> 0.9545636509207366 (adadelta)
-
-_Note that AdaDelta often performs better than AdaGrad._
+> 0.911128903122498 (adadelta)
