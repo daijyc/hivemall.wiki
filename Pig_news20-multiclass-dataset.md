@@ -48,13 +48,12 @@ store e into 'news20mc_train_x3';
 rmf news20_onevsrest_train_x3
 
 a0 = load 'news20_scale.train' as (rowid:int, label:int, features:{(featurepair:chararray)});
-b0 = group a0 all;
-c0 = foreach b0 generate flatten(collect_set(a0.label)) as label;
-d0 = foreach c0 generate 1 as one, (int)label;
+b0 = foreach a0 generate label;
+c0 = distinct b0;
 
 a = load 'news20_scale.train' as (rowid:int, label:int, features:{(featurepair:chararray)});
-b = cross a, d0;
-c = foreach b generate a::rowid as rowid, d0::label as label, (a::label==d0::label?1:-1) as target, a::features as features:{(featurepair:chararray)};
+b = cross a, c0;
+c = foreach b generate a::rowid as rowid, c0::label as label, (a::label==c0::label?1:-1) as target, a::features as features:{(featurepair:chararray)};
 d = foreach c generate flatten(amplify(3, *)) as (rowid:int,label:int,target:int,features:{(featurepair:chararray)});
 e = foreach d generate RANDOM() as rand, rowid, label, target, features;
 f = order e by rand;
