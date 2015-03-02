@@ -53,8 +53,6 @@ This is the wiki page for how to use Hivemall with Pig.
 * [Data preparation](https://github.com/daijyc/hivemall/wiki/Pig_KDDCup-2012-track-2-CTR-prediction-dataset)
 
 1. [Logistic Regression, Passive Aggressive](https://github.com/daijyc/hivemall/wiki/Pig_KDDCup-2012-track-2-CTR-prediction-(regression))
-2. [Logistic Regression with Amplifier](https://github.com/daijyc/hivemall/wiki/Pig_Tips-%231-use-rand_amplify()-instead-of-iterations)
-3. [AdaGrad, AdaDelta](https://github.com/daijyc/hivemall/wiki/Pig_KDDCup-2012-track-2-CTR-prediction-AdaGrad-AdaDelta)
 
 # Recommendation
 
