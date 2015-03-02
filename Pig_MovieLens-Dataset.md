@@ -31,7 +31,7 @@ END{}
 Change column separator as follows:
 ```sh
 sed 's/::/#/g' movies.dat > movies1.t
-awk -f conv.awk movies1.t > movies1.t
+awk -f conv.awk movies1.t > movies.t
 sed 's/::/#/g' ratings.dat > ratings.t
 sed 's/::/#/g' users.dat > users.t
 ```
