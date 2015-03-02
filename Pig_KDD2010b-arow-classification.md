@@ -51,4 +51,4 @@ g = group f all;
 h = foreach g generate (double)COUNT(f) / c.count;
 dump h;
 ```
-> 0.8565808971393678
+> 0.8720926348307926
