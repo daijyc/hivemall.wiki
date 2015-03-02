@@ -13,7 +13,10 @@ rmf news20mc_similar_articles
 a = load 'news20_scale.train' as (rowid:int, label:int, features:{(featurepair:chararray)});
 b = foreach a generate flatten(minhash(rowid, features)) as (clusterId, rowid);
 c = group b by clusterId;
-d = foreach c generate group as clusterId, collect_set(b.rowid) as rowids;
+d = foreach c {
+  d0 = distinct b.rowid;
+  generate group, d0 as rowids;
+}
 store d into 'news20mc_cluster';
 
 e = foreach b generate *;
@@ -21,7 +24,10 @@ f = join b by clusterId left outer, e by clusterId;
 g = filter f by b::rowid != e::rowid;
 h = foreach g generate b::rowid as rowid, e::rowid as similarrowid;
 i = group h by rowid;
-j = foreach i generate group as rowid, collect_set(h.similarrowid);
+j = foreach i {
+  j0 = distinct h.similarrowid;
+  generate group as rowid, j0 as similarrowid;
+}
 k = order j by rowid;
 store k into 'news20mc_similar_articles';
 ```
