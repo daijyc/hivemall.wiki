@@ -17,7 +17,7 @@ define addBias HiveUDF('hivemall.ftvec.AddBiasUDF');
 define voted_avg HiveUDAF('hivemall.ensemble.bagging.VotedAvgUDAF');
 
 --train_multiclass_cw
-define train_multiclass_cw HiveUDTF('hivemall.classifier.multiclass.MulticlassConfidenceWeightedUDTF');
+define train HiveUDTF('hivemall.classifier.multiclass.MulticlassConfidenceWeightedUDTF');
 
 rmf news20mc_model
 
