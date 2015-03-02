@@ -60,6 +60,13 @@ Create a file named occupations.t with the following contents:
 19#unemployed
 20#writer
 ```
+# Put data to hdfs
+```sh
+hadoop fs -put movies.t .
+hadoop fs -put ratings.t .
+hadoop fs -put users.t .
+hadoop fs -put occupations.t .
+```
 # Creating training/testing data 
 ```pig
 %default seed 31
