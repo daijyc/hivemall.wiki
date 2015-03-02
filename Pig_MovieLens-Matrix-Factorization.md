@@ -9,7 +9,7 @@ b = group a all;
 c = foreach b generate AVG(a.rating);
 dump c;
 ```
-> 3.593565
+> 3.58144125
 
 ## Training
 ```pig
