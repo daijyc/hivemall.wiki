@@ -2,14 +2,14 @@ http://www.csie.ntu.edu.tw/~cjlin/libsvmtools/datasets/regression.html#E2006-tfi
 
 Prerequisite
 ============
-* [conv.awk](https://raw.githubusercontent.com/daijyc/hivemall/master/scripts/misc/conv_pig.awk)
+* [conv_pig.awk](https://raw.githubusercontent.com/daijyc/hivemall/master/scripts/misc/conv_pig.awk)
 
 Data preparation
 ================
 
 ```
-awk -f conv.awk E2006.train > E2006.train.tsv
-awk -f conv.awk  E2006.test > E2006.test.tsv
+awk -f conv_pig.awk E2006.train > E2006.train.tsv
+awk -f conv_pig.awk  E2006.test > E2006.test.tsv
 ```
 
 ```pig
