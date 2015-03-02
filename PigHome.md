@@ -1,4 +1,4 @@
-This is the wiki page for how to use Hivemall with Pig. This requires PIG-3294(https://issues.apache.org/jira/browse/PIG-3294) which will be in Pig 0.15. Currently, you can try it by building Pig with PIG-3294:
+This is the wiki page for how to use Hivemall with Pig. This requires [PIG-3294](https://issues.apache.org/jira/browse/PIG-3294) which will be in Pig 0.15. Currently, you can try it by building Pig with PIG-3294:
 ```sh
 svn co http://svn.apache.org/repos/asf/pig/trunk
 wget https://issues.apache.org/jira/secure/attachment/12700900/PIG-3294-3.patch
