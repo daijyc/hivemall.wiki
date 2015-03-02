@@ -104,3 +104,6 @@ o = group n all;
 p = foreach o generate mae(n.(predicted, actual)) as mae, rmse(n.(predicted, actual)) as rmse;
 dump p;
 ```
+
+> 0.6694806149110043 (MAE)
+> 0.8535139613731403 (RMSE)
