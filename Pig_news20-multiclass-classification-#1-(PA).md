@@ -59,8 +59,4 @@ h = foreach g generate (double)COUNT(f) / c.count;
 dump h;
 ```
 
-> 0.7478086651640371 (plain)
-
-> 0.8204357625845229 (x3)
-
-> 0.8204357625845229 (x3 + bagging)
+> 0.8201853243175558 (x3)
