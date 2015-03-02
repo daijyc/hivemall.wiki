@@ -71,7 +71,7 @@ h = foreach g generate (double)COUNT(f) / c.count;
 dump h;
 ```
 
-> 0.8494866015527173
+> 0.8537440520911596
 
 ---
 
@@ -79,10 +79,10 @@ Unfortunately, too many cooks spoil the broth in this case :-(
 
 | Algorithm | Accuracy |
 |:-----------|------------:|
-| AROW | 0.8474830954169797 |
-| SCW2 |  0.8482344102178813 |
-| Ensemble(model) | 0.8494866015527173 |
-| CW |  0.850488354620586 |
+| AROW | 0.8437265214124718 |
+| SCW2 |  0.8549962434259955 |
+| Ensemble(model) | 0.8537440520911596 |
+| CW |  0.8569997495617331 |
 
 
 ---
@@ -159,14 +159,14 @@ h = foreach g generate (double)COUNT(f) / c.count;
 dump h;
 ```
 
-> 0.8499874780866516
+> 0.8467317806160781
 
 Unfortunately, too many cooks spoil the broth in this case too :-(
 
 | Algorithm | Accuracy |
 |:-----------|------------:|
-| AROW | 0.8474830954169797 |
-| SCW2 |  0.8482344102178813 |
-| Ensemble(model) | 0.8494866015527173 |
-| Ensemble(prediction) | 0.8499874780866516 |
-| CW |  0.850488354620586 |
+| AROW | 0.8437265214124718 |
+| SCW2 |  0.8549962434259955 |
+| Ensemble(model) | 0.8537440520911596 |
+| Ensemble(prediction) | 0.8467317806160781 |
+| CW |  0.8569997495617331 |
