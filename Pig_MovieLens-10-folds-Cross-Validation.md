@@ -18,18 +18,16 @@ define rmse HiveUDAF('hivemall.evaluation.RootMeanSquaredErrorUDAF');
 
 rmf sgd_model_10fold
 
-define train(gid) RETURNS void {
-  a = load 'fold10' as (gid:int, userid:int, movieid:int, rating:int);
-  b = filter a by gid != $gid;
+define train(a, gid) RETURNS void {
+  b = filter $a by gid != $gid;
   c = foreach b generate flatten(train_mf_sgd(userid, movieid, rating, '-factor ${factor} -mu ${mu} -iter ${iters}')) as (idx:int, u_rank:{(rank:float)}, m_rank:{(rank:float)}, u_bias:float, m_bias:float);
   d = group c by idx;
   e = foreach d generate group as idx, array_avg(c.u_rank) as Pu, array_avg(c.m_rank) as Qi, AVG(c.u_bias) as Bu, AVG(c.m_bias) as Bi;
   store e into 'sgd_model_10fold/$gid';
 }
 
-define predict(gid) RETURNS f {
-  testing = load 'fold10' as (gid:int, userid:int, movieid:int, rating:int);
-  b = filter testing by gid == $gid;
+define predict(testing, gid) RETURNS f {
+  b = filter $testing by gid == $gid;
   sgd_model = load 'sgd_model_10fold/$gid' as (idx:int, Pu:{(float)}, Qi:{(float)}, Bu:double, Bi:double);
 
   c = join b by userid LEFT OUTER, sgd_model by idx;
@@ -39,65 +37,68 @@ define predict(gid) RETURNS f {
   $f = foreach e generate d::actual as actual, mf_predict(d::Pu, sgd_model::Qi, d::Bu, sgd_model::Bi, ${mu}) as predicted;
 }
 
-train(1);
-m1 = predict(1);
+a = load 'fold10' as (gid:int, userid:int, movieid:int, rating:int);
+testing = load 'fold10' as (gid:int, userid:int, movieid:int, rating:int);
 
-train(2);
-m2 = predict(2);
+train(a, 1);
+m1 = predict(testing, 1);
 
-train(3);
-m3 = predict(3);
+train(a, 2);
+m2 = predict(testing, 2);
 
-train(4);
-m4 = predict(4);
+train(a, 3);
+m3 = predict(testing, 3);
 
-train(5);
-m5 = predict(5);
+train(a, 4);
+m4 = predict(testing, 4);
 
-train(6);
-m6 = predict(6);
+train(a, 5);
+m5 = predict(testing, 5);
 
-train(7);
-m7 = predict(7);
+train(a, 6);
+m6 = predict(testing, 6);
 
-train(8);
-m8 = predict(8);
+train(a, 7);
+m7 = predict(testing, 7);
 
-train(9);
-m9 = predict(9);
+train(a, 8);
+m8 = predict(testing, 8);
 
-train(10);
-m10 = predict(10);
+train(a, 9);
+m9 = predict(testing, 9);
 
-train(11);
-m11 = predict(11);
+train(a, 10);
+m10 = predict(testing, 10);
 
-train(12);
-m12 = predict(12);
+train(a, 11);
+m11 = predict(testing, 11);
 
-train(13);
-m13 = predict(13);
+train(a, 12);
+m12 = predict(testing, 12);
 
-train(14);
-m14 = predict(14);
+train(a, 13);
+m13 = predict(testing, 13);
 
-train(15);
-m15 = predict(15);
+train(a, 14);
+m14 = predict(testing, 14);
 
-train(16);
-m16 = predict(16);
+train(a, 15);
+m15 = predict(testing, 15);
 
-train(17);
-m17 = predict(17);
+train(a, 16);
+m16 = predict(testing, 16);
 
-train(18);
-m18 = predict(18);
+train(a, 17);
+m17 = predict(testing, 17);
 
-train(19);
-m19 = predict(19);
+train(a, 18);
+m18 = predict(testing, 18);
 
-train(20);
-m20 = predict(20);
+train(a, 19);
+m19 = predict(testing, 19);
+
+train(a, 20);
+m20 = predict(testing, 20);
 
 n = union m1, m2, m3, m4, m5, m6, m7, m8, m9, m10, m11, m12, m13, m14, m15, m16, m17, m18, m19, m20;
 o = group n all;
